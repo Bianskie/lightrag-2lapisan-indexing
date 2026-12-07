@@ -1,0 +1,17 @@
+# Python & Cache
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Paket transfer sementara Base64 (tidak perlu di-commit ke Git)
+*.b64
+
+# Log SLURM & output komputasi besar
+*.log
+hasil/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.Zone.Identifier
