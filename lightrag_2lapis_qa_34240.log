@@ -1,0 +1,89 @@
+[INFO] Menyalakan Ollama lokal di compute node (http://127.0.0.1:11840) dengan OLLAMA_MODELS=/home/pharjawirya/task/lightrag_proses/models...
+[INFO] Server Ollama siap di http://127.0.0.1:11840
+=== [TUGAS 5] Uji Tunggal Query LightRAG 2-Lapis (Skenario Kapal Asing ZEEI) ===
+INFO: [] Loaded graph from /home/pharjawirya/task/lightrag_2lapis/hasil/storage_lightrag_2lapis/graph_chunk_entity_relation.graphml with 2635 nodes, 6455 edges
+INFO: Role LLM Configuration (initialized):
+INFO:  - extract: None/None, host=None, max_async=1, timeout=240
+INFO:  - keyword: None/None, host=None, max_async=1, timeout=240
+INFO:  - query: None/None, host=None, max_async=1, timeout=240
+INFO:  - vlm: None/None, host=None, max_async=1, timeout=240
+INFO: [] Process 1347901 KV load full_docs with 143 records
+INFO: [] Process 1347901 KV load text_chunks with 221 records
+INFO: [] Process 1347901 KV load full_entities with 143 records
+INFO: [] Process 1347901 KV load full_relations with 143 records
+INFO: [] Process 1347901 KV load entity_chunks with 1544 records
+INFO: [] Process 1347901 KV load relation_chunks with 1619 records
+INFO:nano-vectordb:Load (2743, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/home/pharjawirya/task/lightrag_2lapis/hasil/storage_lightrag_2lapis/vdb_entities.json'} 2743 data
+INFO:nano-vectordb:Load (1619, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/home/pharjawirya/task/lightrag_2lapis/hasil/storage_lightrag_2lapis/vdb_relationships.json'} 1619 data
+INFO:nano-vectordb:Load (221, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/home/pharjawirya/task/lightrag_2lapis/hasil/storage_lightrag_2lapis/vdb_chunks.json'} 221 data
+INFO: [] Process 1347901 KV load llm_response_cache with 241 records
+INFO: [] Process 1347901 doc status load doc_status with 290 records
+INFO: keyword LLM func: 1 new workers initialized (Timeouts: Func: 240s, Worker: 480s, Health Check: 495s)
+INFO:  == LLM cache == saving: mix:keywords:03f5937ac01f737c88d1c4c2a38e5a8e
+INFO: Embedding func: 1 new workers initialized (Timeouts: Func: 30s, Worker: 60s, Health Check: 75s)
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, Zona Ekonomi Eksklusif Indonesia (ZEEI), Surat Izin Penangkapan Ikan (SIPI), petugas pengawas perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 31 relations
+INFO: Query edges: Skenario Kasus, pelanggaran hukum, ancaman hukuman, pidana, pengawasan perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 36 relations, 25 vector chunks
+INFO: After truncation: 15 entities, 19 relations
+INFO: Selecting 12 from 12 entity-related chunks by vector similarity
+INFO: Find no additional relations-related chunks from 19 relations
+INFO: Round-robin merged chunks: 37 -> 28 (deduplicated 9)
+INFO: Final context: 15 entities, 19 relations, 6 chunks
+INFO: Final chunks S+F/O: E2/1 E1/2 E1/3 E1/4 C1/5 E1/5
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, Zona Ekonomi Eksklusif Indonesia (ZEEI), Surat Izin Penangkapan Ikan (SIPI), petugas pengawas perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 31 relations
+INFO: Query edges: Skenario Kasus, pelanggaran hukum, ancaman hukuman, pidana, pengawasan perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 36 relations, 25 vector chunks
+INFO: After truncation: 15 entities, 19 relations
+INFO: Selecting 12 from 12 entity-related chunks by vector similarity
+INFO: Find no additional relations-related chunks from 19 relations
+INFO: Round-robin merged chunks: 37 -> 28 (deduplicated 9)
+INFO: Final context: 15 entities, 19 relations, 6 chunks
+INFO: Final chunks S+F/O: E2/1 E1/2 E1/3 E1/4 C1/5 E1/5
+INFO: query LLM func: 1 new workers initialized (Timeouts: Func: 240s, Worker: 480s, Health Check: 495s)
+INFO:  == LLM cache == saving: mix:query:d20f5b8f1ad72f31aa06320ef0703ce7
+========================================================================
+[INPUT SKENARIO & PERTANYAAN]
+Skenario Kasus:
+Seorang nakhoda kapal penangkap ikan berbendera asing berlayar di Zona Ekonomi Eksklusif Indonesia (ZEEI) tanpa memiliki Surat Izin Penangkapan Ikan (SIPI). Kapal tersebut terdeteksi oleh petugas pengawas perikanan.
+
+Pertanyaan:
+Kalau saya nakhoda kapal asing dan beroperasi di ZEEI tanpa SIPI, dari pasal mana saja saya bisa dikenai pidana dan berapa ancaman hukumannya?
+========================================================================
+
+[KONTEKS RETRIEVAL LIGHTRAG 2-LAPIS (RINGKASAN 1500 CHAR)]
+
+Knowledge Graph Data (Entity):
+
+```json
+{"entity": "Tindak Pidana Mengoperasikan Kapal Asing Membawa Alat Penangkapan Ikan Lainnya", "type": "tindak_pidana", "description": "Nakhoda mengoperasikan kapal penangkap ikan berbendera asing yang telah memiliki izin penangkapan ikan dengan 1 jenis alat penangkapan ikan tertentu pada bagian tertentu di ZEEI yang membawa alat penangkapan ikan lainnya."}
+{"entity": "Ancaman Pidana Pasal 85 UU Perikanan versi UU Nomor 31 Tahun 2004", "type": "sanksi", "description": "Pidana penjara paling lama 5 (lima) tahun DAN denda paling banyak Rp2.000.000.000,00 (KUMULATIF)."}
+{"entity": "Tindak Pidana Penangkapan Ikan Tanpa SIPI oleh Kapal Berbendera Asing", "type": "tindak_pidana", "description": "Memiliki dan/atau mengoperasikan kapal penangkap ikan berbendera asing melakukan penangkapan ikan di wilayah pengelolaan perikanan Republik Indonesia tanpa memiliki SIPI."}
+{"entity": "Tindak Pidana Memiliki, Menguasai, Membawa, dan/atau Menggunakan Alat Penangkapan Ikan Tidak Sesuai Standar", "type": "tindak_pidana", "description": "Dengan sengaja di wilayah pengelolaan perikanan Republik Indonesia memiliki, menguasai, membawa, dan/atau menggunakan alat penangkapan ikan dan/atau alat bantu penangkapan ikan yang tidak sesuai dengan ukuran, persyaratan, atau standar yang ditetapkan, atau alat penangkapan ikan yang dilarang."}
+{"entity": "Tindak Pidana Penangkapan Ikan dengan Bahan Berbahaya oleh Nakhoda, Pemimpin Kapal, Ahli Penangkapan Ikan, dan Anak B
+------------------------------------------------------------------------
+
+[JAWABAN CHATBOT LIGHTRAG 2-LAPIS (GEMMA 4:12B)]
+Berdasarkan skenario yang Anda sampaikan, tindakan mengoperasikan kapal penangkap ikan berbendera asing di wilayah pengelolaan perikanan Republik Indonesia (termasuk ZEEI) tanpa memiliki Surat Izin Penangkapan Ikan (SIPI) merupakan pelanggaran hukum yang diatur secara spesifik dalam regulasi perikanan.
+
+Anda dapat dikenai pidana berdasarkan ketentuan berikut:
+
+**1. Tindak Pidana Penangkapan Ikan Tanpa SIPI oleh Kapal Berbendera Asing**
+Berdasarkan Pasal 93 ayat (2) UU Nomor 31 Tahun 2004 tentang Perikanan sebagaimana telah diubah dengan UU Nomor 45 Tahun 2009 (dan ketentuan terkait lainnya), setiap orang yang memiliki dan/atau mengoperasikan kapal penangkap ikan berbendera asing yang melakukan penangkapan ikan di wilayah pengelolaan perikanan Republik Indonesia tanpa memiliki SIPI dapat dipidana.
+
+**2. Ancaman Pidana**
+Sesuai dengan rumusan pada Pasal 93 ayat (2) UU Nomor 31 Tahun 2004 tentang Perikanan sebagaimana telah diubah dengan UU Nomor 45 Tahun 2009, ancaman hukuman bagi nakhoda atau operator kapal berbendera asing yang melakukan penangkapan ikan di wilayah pengelolaan perikanan Republik Indonesia tanpa memiliki SIPI adalah:
+*   **Pidana penjara paling lama 6 (enam) tahun**; DAN
+*   **Denda paling banyak Rp20.000.000.000,00 (dua puluh miliar rupiah)**.
+
+**Catatan Yuridis:**
+Kewajiban memiliki SIPI bagi kapal berbendera asing yang beroperasi di wilayah pengelolaan perikanan Republik Indonesia ditegaskan kembali dalam Pasal 27 ayat (2) UU Nomor 31 Tahun 2004 tentang Perikanan sebagaimana telah diubah dengan UU Nomor 45 Tahun 2009. Pelanggaran terhadap kewajiban ini merupakan tindak pidana yang serius karena menyangkut kedaulatan sumber daya ikan di wilayah yurisdiksi negara.
+========================================================================

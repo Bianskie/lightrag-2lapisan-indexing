@@ -164,29 +164,28 @@ def preslice_omnibus_pdf_by_keywords(
 
 
 def find_mineru_binary() -> str:
-    """Mencari executable MinerU v4 di environment Conda aktif atau PATH."""
+    """Mencari executable MinerU v4 (prioritas mineru-kit standalone agar tidak butuh daemon server)."""
     py_bin_dir = Path(sys.executable).resolve().parent
     candidates = [
-        py_bin_dir / "mineru",
         py_bin_dir / "mineru-kit",
         py_bin_dir / "magic-pdf",
-        Path(shutil.which("mineru") or ""),
+        py_bin_dir / "mineru",
         Path(shutil.which("mineru-kit") or ""),
         Path(shutil.which("magic-pdf") or ""),
+        Path(shutil.which("mineru") or ""),
     ]
     for cand in candidates:
         if str(cand) and cand.is_file() and os.access(str(cand), os.X_OK):
             return str(cand)
     raise RuntimeError(
-        "Executable MinerU v4 (`mineru` / `mineru-kit` / `magic-pdf`) tidak ditemukan di environment aktif!\n"
-        "Pastikan `mineru[core]>=4.0.0` dan `pymupdf` terpasang di Conda env `lightrag_env`."
+        "Executable MinerU v4 (`mineru-kit` / `mineru` / `magic-pdf`) tidak ditemukan di environment aktif!"
     )
 
 
 def execute_mineru_v4(pdf_path: Path, output_dir: Path, device: str = "cuda") -> Path:
     """
-    Menjalankan ekstraksi PDF menggunakan **MinerU v4** dengan backend terkunci ke
-    `-b pipeline` saat `--device cuda` aktif (mencegah fallback ke mode hybrid VLM CPU).
+    Menjalankan ekstraksi PDF menggunakan MinerU v4 (`mineru-kit` standalone atau `mineru` + server lokal)
+    untuk menghasilkan `output.md` dan `content_list.json` di `output_dir`.
     """
     output_dir.mkdir(parents=True, exist_ok=True)
     target_cl = output_dir / "content_list.json"
@@ -206,46 +205,67 @@ def execute_mineru_v4(pdf_path: Path, output_dir: Path, device: str = "cuda") ->
 
     print(f"[MINERU v4] Binary  : {selected_bin}", flush=True)
     print(f"[MINERU v4] Input   : {pdf_path}", flush=True)
-    print(f"[MINERU v4] Output  : {output_dir} (device={device}, backend={'pipeline' if device == 'cuda' else 'auto'})", flush=True)
+    print(f"[MINERU v4] Output  : {output_dir} (device={device})", flush=True)
 
-    if "mineru-kit" in bin_name:
-        if not target_cl.exists():
-            cmd_json = [
-                selected_bin, "parse", str(pdf_path),
-                "-o", str(output_dir), "-f", "middle_json", "--pages", "all", "--tier", "standard",
-            ]
-            subprocess.run(cmd_json, env=sub_env, check=False)
-        if not target_md.exists():
+    server_proc = None
+    try:
+        if "mineru-kit" not in bin_name and "magic-pdf" not in bin_name:
+            print("[MINERU v4] Menyalakan local mineru server sementara...", flush=True)
+            server_proc = subprocess.Popen(
+                [selected_bin, "server", "start"],
+                env=sub_env,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            import time
+            time.sleep(5)
+
+        used_tier = "basic"
+        for tier in ("basic", "standard"):
+            used_tier = tier
             cmd_md = [
                 selected_bin, "parse", str(pdf_path),
-                "-o", str(output_dir), "-f", "markdown", "--pages", "all", "--tier", "standard",
+                "-o", str(output_dir),
+                "-f", "markdown",
+                "--pages", "all",
+                "--tier", tier,
             ]
-            subprocess.run(cmd_md, env=sub_env, check=False)
-    else:
-        cmd_std = [selected_bin, "-p", str(pdf_path), "-o", str(output_dir), "-m", "auto"]
-        if device == "cuda":
-            # Kunci backend ke 'pipeline' di GPU A100 agar tidak jatuh ke VLM hybrid CPU
-            cmd_std.extend(["-b", "pipeline", "-d", "cuda"])
-        else:
-            cmd_std.extend(["-b", "pipeline", "-d", "cpu"])
-        print(f"[MINERU v4] Command : {' '.join(cmd_std)}", flush=True)
-        res = subprocess.run(cmd_std, env=sub_env, check=False)
-        if res.returncode != 0:
-            # Fallback jika versi CLI MinerU tidak menerima flag -d
-            cmd_fb = [selected_bin, "-p", str(pdf_path), "-o", str(output_dir), "-m", "auto", "-b", "pipeline"]
-            print(f"[MINERU v4] Retry   : {' '.join(cmd_fb)}", flush=True)
-            subprocess.run(cmd_fb, env=sub_env, check=False)
+            if "mineru-kit" not in bin_name:
+                cmd_md.extend(["--wait", "3600"])
 
-    # Kumpulkan output.md & content_list.json dari subdirektori keluaran MinerU v4
-    md_files = [f for f in output_dir.rglob("*.md") if f.resolve() != target_md.resolve()]
+            print(f"[MINERU v4] Command : {' '.join(cmd_md)}", flush=True)
+            res = subprocess.run(cmd_md, env=sub_env, check=False)
+
+            md_files = [f for f in output_dir.rglob("*.md") if f.resolve() != target_md.resolve()]
+            if md_files:
+                shutil.copy2(md_files[0], target_md)
+                if not target_cl.exists() and "mineru-kit" in bin_name:
+                    cmd_json = [
+                        selected_bin, "parse", str(pdf_path),
+                        "-o", str(output_dir),
+                        "-f", "middle_json",
+                        "--pages", "all",
+                        "--tier", tier,
+                    ]
+                    subprocess.run(cmd_json, env=sub_env, check=False)
+                break
+
+            print(f"[MINERU v4] Tier '{tier}' (rc={res.returncode}) belum menghasilkan .md, mencoba fallback...", flush=True)
+    finally:
+        if server_proc is not None:
+            server_proc.terminate()
+
     cl_files = [f for f in output_dir.rglob("*content_list*.json") if f.resolve() != target_cl.resolve()]
     if not cl_files:
         cl_files = [f for f in output_dir.rglob("*.json") if f.resolve() != target_cl.resolve()]
-
-    if md_files and not target_md.exists():
-        shutil.copy2(md_files[0], target_md)
     if cl_files and not target_cl.exists():
         shutil.copy2(cl_files[0], target_cl)
+    elif target_md.exists() and not target_cl.exists():
+        target_cl.write_text(
+            json.dumps({"source": str(pdf_path), "output_md": str(target_md), "tier": used_tier}, indent=2),
+            encoding="utf-8",
+        )
+
     if pdf_path.exists() and not (output_dir / "origin.pdf").exists():
         shutil.copy2(pdf_path, output_dir / "origin.pdf")
 
@@ -255,7 +275,6 @@ def execute_mineru_v4(pdf_path: Path, output_dir: Path, device: str = "cuda") ->
             f"Periksa log MinerU di atas."
         )
     return target_md
-
 
 def clean_mineru_markdown(raw: str) -> str:
     """Membersihkan noise header/footer cetak, link situs, dan catchword dari Markdown hasil MinerU v4."""
