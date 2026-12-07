@@ -157,15 +157,23 @@ class Lapisan1:
                     if d.get("sumber") == "bpk" and inv[r] in ("mengubah", "diubah_dengan", "mencabut", "dicabut_dengan"):
                         self.issues.append(f"invers tidak tercatat di metadata: {b} {inv[r]} {a} (ditambahkan otomatis)")
 
-    def work(self, nomor, ayat=None, angka=None, huruf=None):
-        wid = work_id(self.induk, nomor, ayat, angka, huruf)
-        self.node(wid, "Pasal", label=work_label(self.alias, nomor, ayat, angka, huruf), induk=self.induk,
+    def _induk_alias(self, induk_id):
+        if induk_id in self.meta:
+            return self.meta[induk_id].get("induk_alias") or self.meta[induk_id]["label"]
+        return induk_id
+
+    def work(self, nomor, ayat=None, angka=None, huruf=None, induk_id=None):
+        target_induk = induk_id or self.induk
+        wid = work_id(target_induk, nomor, ayat, angka, huruf)
+        self.node(wid, "Pasal", label=work_label(self._induk_alias(target_induk), nomor, ayat, angka, huruf), induk=target_induk,
                   nomor=nomor, ayat=ayat, angka=angka, huruf=huruf)
         if ayat or angka or huruf:
-            parent = self.work(nomor)
+            parent = self.work(nomor, induk_id=target_induk)
             self.edge(wid, parent, "bagian_dari_pasal", sumber="parser")
         else:
-            self.edge(self.induk, wid, "memuat_pasal", sumber="parser")
+            if target_induk not in self.G:
+                self.node(target_induk, "Peraturan", label=target_induk, status_verifikasi="perlu_cek")
+            self.edge(target_induk, wid, "memuat_pasal", sumber="parser")
         return wid
 
     def penetap(self, sumber):
@@ -188,13 +196,14 @@ class Lapisan1:
         self.edge(sumber, vid, "menetapkan_versi", sumber="parser")
         return vid
 
-    def references(self, vid, nomor, teks):
+    def references(self, vid, nomor, teks, induk_id=None):
+        target_induk = induk_id or self.induk
         pidana = "dipidana" in teks
         for m in REF_OTHER.finditer(teks):
-            tgt = self.work(m.group(1).upper(), m.group(2), None, m.group(3))
+            tgt = self.work(m.group(1).upper(), m.group(2), None, m.group(3), induk_id=target_induk)
             self.edge(vid, tgt, "merujuk", sumber="parser", jenis="sanksi_atas_norma" if pidana else "norma", frasa=m.group(0))
         for m in REF_SAME.finditer(teks):
-            tgt = self.work(nomor, m.group(1))
+            tgt = self.work(nomor, m.group(1), induk_id=target_induk)
             self.edge(vid, tgt, "merujuk", sumber="parser", jenis="norma", frasa=m.group(0))
 
     # ----------------------------------------------------------------- teks peraturan induk (versi asli)
@@ -247,14 +256,49 @@ class Lapisan1:
     # ----------------------------------------------------------------- teks peraturan pengubah
     def parse_amending(self, sumber, path):
         paras = paragraphs(path)
+        is_omnibus = self.meta[sumber].get("jenis_perubahan") == "omnibus"
+        peta_pengubah = self.meta[sumber].get("pasal_pengubah") or {}
+        # Peta balik: "Pasal 27" -> "uu/2004/31", "Pasal 18" -> "uu/2007/27", "Pasal 19" -> "uu/2014/32"
+        rev_pengubah = {str(v).lower(): k for k, v in peta_pengubah.items()}
+
         pasal_pengubah = "Pasal I" if self.meta[sumber].get("jenis_perubahan") == "perubahan" else \
-            (self.meta[sumber].get("pasal_pengubah") or {}).get(self.induk, "Pasal ?")
+            peta_pengubah.get(self.induk, "Pasal ?")
+        active_induk = self.induk
         i, n_event, last_angka = 0, 0, 0
         stats = collections.Counter()
         while i < len(paras):
             p = paras[i]
             if STOP.match(p):
                 break
+            # Pada dokumen omnibus (UU 11/2020), deteksi perpindahan Pasal Pengubah & UU induk sasaran
+            if is_omnibus:
+                h_omni = HEADING.match(p)
+                if h_omni and h_omni.group(1) not in ROMAN:
+                    cand_label = f"Pasal {h_omni.group(1).upper()}"
+                    next_p = paras[i + 1] if i + 1 < len(paras) else ""
+                    m_uu = re.search(r"Undang-Undang\s+Nomor\s+(\d+)\s+Tahun\s+(\d{4})", next_p, re.I)
+                    if cand_label.lower() in rev_pengubah or m_uu:
+                        pasal_pengubah = cand_label
+                        if m_uu:
+                            active_induk = f"uu/{m_uu.group(2)}/{int(m_uu.group(1))}"
+                        elif cand_label.lower() in rev_pengubah:
+                            active_induk = rev_pengubah[cand_label.lower()]
+                        last_angka = 0
+                        i += 1
+                        continue
+                m_uu_inline = re.search(
+                    r"(?:Beberapa\s+ketentuan\s+dalam\s+|Ketentuan\s+dalam\s+)Undang-Undang\s+Nomor\s+(\d+)\s+Tahun\s+(\d{4})",
+                    p,
+                    re.I,
+                )
+                if m_uu_inline:
+                    active_induk = f"uu/{m_uu_inline.group(2)}/{int(m_uu_inline.group(1))}"
+                    if active_induk in peta_pengubah:
+                        pasal_pengubah = peta_pengubah[active_induk]
+                    last_angka = 0
+                    i += 1
+                    continue
+
             body = ANGKA_PREFIX.sub("", p)
             angka_m = ANGKA_PREFIX.match(p)
             angka = angka_m.group(1) if angka_m else str(last_angka + 1)   # nomor butir hilang di OCR
@@ -278,7 +322,7 @@ class Lapisan1:
                 self.issues.append(f"butir tanpa nomor dianggap angka {angka}: {p[:80]}")
             last_angka = int(angka)
             eid = f"{sumber}/pasal/{pasal_pengubah.split()[-1]}/angka/{angka}"
-            works = [self.work(t) for t in targets]
+            works = [self.work(t, induk_id=active_induk) for t in targets]
             u = self.penetap(sumber)
             alias_id = f"{u}/lampiran/pasal/{pasal_pengubah.split()[-1]}/angka/{angka}" if u else None
             self.node(eid, "PeristiwaPerubahan", label=f"{self.meta[sumber]['label']} {pasal_pengubah} angka {angka}",
@@ -293,7 +337,7 @@ class Lapisan1:
                     self.G.nodes[w]["dihapus"] = True
                 i += 1
                 continue
-            # kumpulkan teks pasal baru sampai kalimat perubahan berikutnya
+            # kumpulkan teks pasal baru sampai kalimat perubahan berikutnya atau pasal omnibus berikutnya
             i += 1
             pending = list(targets)
             current, buf = None, collections.OrderedDict()
@@ -302,6 +346,11 @@ class Lapisan1:
                 qb = ANGKA_PREFIX.sub("", q)
                 if STOP.match(q) or HAPUS.match(qb) or re.match(r"(?i)(ketentuan\s+(ayat\s+\(\w+\)\s+)?pasal\s+\d+\w*\b.*(diubah|ditambah|dihapus)|di\s*antara\s+(pasal|bagian|paragraf)\b.*disisipkan)", qb):
                     break
+                if is_omnibus:
+                    hq = HEADING.match(q)
+                    next_q = paras[i + 1] if i + 1 < len(paras) else ""
+                    if hq and hq.group(1) not in ROMAN and re.search(r"Undang-Undang\s+Nomor\s+\d+\s+Tahun\s+\d{4}", next_q, re.I):
+                        break
                 h = HEADING.match(q)
                 if h and h.group(1) not in ROMAN:
                     current = h.group(1).upper()
@@ -314,24 +363,24 @@ class Lapisan1:
                 i += 1
             for nomor, lines in buf.items():
                 jenis = "diubah" if kind == "ubah" else "disisipkan"
-                w = self.work(nomor)
+                w = self.work(nomor, induk_id=active_induk)
                 self.edge(eid, w, "menyasar", sumber="parser")
                 full = " ".join(lines)
                 v = self.version(w, sumber, jenis, full)
                 self.edge(eid, v, "menghasilkan_versi", sumber="parser")
-                self.references(v, nomor, full)
+                self.references(v, nomor, full, induk_id=active_induk)
                 stats["versi_pasal"] += 1
                 for ln in lines:
                     a = AYAT.match(ln)
                     d = ANGKA_PREFIX.match(ln) if nomor == "1" else None
                     if a:
-                        va = self.version(self.work(nomor, ayat=a.group(1)), sumber, jenis, ln)
+                        va = self.version(self.work(nomor, ayat=a.group(1), induk_id=active_induk), sumber, jenis, ln)
                         self.edge(eid, va, "menghasilkan_versi", sumber="parser")
                         self.edge(va, v, "bagian_dari_versi", sumber="parser")
-                        self.references(va, nomor, ln)
+                        self.references(va, nomor, ln, induk_id=active_induk)
                         stats["versi_ayat"] += 1
                     elif d and (not angka_def or d.group(1) in angka_def):
-                        vd = self.version(self.work(nomor, angka=d.group(1)), sumber, jenis, ln)
+                        vd = self.version(self.work(nomor, angka=d.group(1), induk_id=active_induk), sumber, jenis, ln)
                         self.edge(eid, vd, "menghasilkan_versi", sumber="parser")
                         self.edge(vd, v, "bagian_dari_versi", sumber="parser")
                         stats["versi_angka"] += 1

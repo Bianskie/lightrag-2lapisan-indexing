@@ -4,7 +4,9 @@
   "induk": "uu/2004/31",
   "peraturan": [
    "uu/2004/31",
+   "uu/2007/27",
    "uu/2009/45",
+   "uu/2014/32",
    "uu/2020/11",
    "perpu/2022/2",
    "uu/2023/6",
@@ -175,7 +177,9 @@
     ],
     "mengubah": [
      "uu/2009/45",
-     "uu/2004/31"
+     "uu/2004/31",
+     "uu/2007/27",
+     "uu/2014/32"
     ]
    },
    "_di_luar_lingkup": [
@@ -275,7 +279,9 @@
    ],
    "jenis_perubahan": "omnibus",
    "pasal_pengubah": {
-    "uu/2004/31": "Pasal 27"
+    "uu/2004/31": "Pasal 27",
+    "uu/2007/27": "Pasal 18",
+    "uu/2014/32": "Pasal 19"
    }
   },
   {
@@ -324,7 +330,9 @@
     ],
     "mengubah": [
      "uu/2009/45",
-     "uu/2004/31"
+     "uu/2004/31",
+     "uu/2007/27",
+     "uu/2014/32"
     ]
    },
    "_di_luar_lingkup": [
@@ -412,7 +420,9 @@
    ],
    "jenis_perubahan": "omnibus",
    "pasal_pengubah": {
-    "uu/2004/31": "Pasal 27"
+    "uu/2004/31": "Pasal 27",
+    "uu/2007/27": "Pasal 18",
+    "uu/2014/32": "Pasal 19"
    }
   },
   {
@@ -467,7 +477,9 @@
     ],
     "mengubah": [
      "uu/2009/45",
-     "uu/2004/31"
+     "uu/2004/31",
+     "uu/2007/27",
+     "uu/2014/32"
     ]
    },
    "_di_luar_lingkup": [
@@ -601,6 +613,78 @@
      }
     ]
    }
+  },
+  {
+   "id": "uu/2007/27",
+   "label": "UU Nomor 27 Tahun 2007",
+   "bentuk_singkat": "UU",
+   "nomor": "27",
+   "tahun": 2007,
+   "judul": "Undang-undang (UU) Nomor 27 Tahun 2007 tentang Pengelolaan Wilayah Pesisir dan Pulau-Pulau Kecil",
+   "teu": "Indonesia, Pemerintah Pusat",
+   "tanggal_penetapan": "2007-07-17",
+   "tanggal_pengundangan": "2007-07-17",
+   "tanggal_berlaku": "2007-07-17",
+   "status": "Berlaku",
+   "bahasa": "Bahasa Indonesia",
+   "lokasi": "Pemerintah Pusat",
+   "subjek": [
+    "PERIKANAN DAN KELAUTAN",
+    "PESISIR DAN PULAU-PULAU KECIL"
+   ],
+   "alias": [
+    "UU No. 27 Tahun 2007",
+    "UU 27/2007",
+    "UU Nomor 27 Tahun 2007",
+    "UU PWP3K"
+   ],
+   "url_sumber": "https://peraturan.bpk.go.id/Details/39909/uu-no-27-tahun-2007",
+   "bpk_id": 39909,
+   "relasi": {
+    "diubah_dengan": [
+     "uu/2020/11",
+     "perpu/2022/2",
+     "uu/2023/6"
+    ]
+   },
+   "jenis_perubahan": "induk",
+   "induk_alias": "UU Pengelolaan Wilayah Pesisir dan Pulau-Pulau Kecil"
+  },
+  {
+   "id": "uu/2014/32",
+   "label": "UU Nomor 32 Tahun 2014",
+   "bentuk_singkat": "UU",
+   "nomor": "32",
+   "tahun": 2014,
+   "judul": "Undang-undang (UU) Nomor 32 Tahun 2014 tentang Kelautan",
+   "teu": "Indonesia, Pemerintah Pusat",
+   "tanggal_penetapan": "2014-10-17",
+   "tanggal_pengundangan": "2014-10-17",
+   "tanggal_berlaku": "2014-10-17",
+   "status": "Berlaku",
+   "bahasa": "Bahasa Indonesia",
+   "lokasi": "Pemerintah Pusat",
+   "subjek": [
+    "PERIKANAN DAN KELAUTAN",
+    "KELAUTAN"
+   ],
+   "alias": [
+    "UU No. 32 Tahun 2014",
+    "UU 32/2014",
+    "UU Nomor 32 Tahun 2014",
+    "UU Kelautan"
+   ],
+   "url_sumber": "https://peraturan.bpk.go.id/Details/38767/uu-no-32-tahun-2014",
+   "bpk_id": 38767,
+   "relasi": {
+    "diubah_dengan": [
+     "uu/2020/11",
+     "perpu/2022/2",
+     "uu/2023/6"
+    ]
+   },
+   "jenis_perubahan": "induk",
+   "induk_alias": "UU Kelautan"
   }
  ],
  "putusan": [

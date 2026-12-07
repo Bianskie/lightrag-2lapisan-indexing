@@ -33,26 +33,42 @@ def nkey(s):
 
 
 class Jangkar:
-    def __init__(self, lapisan1, induk):
+    def __init__(self, lapisan1, induk, sumber=None):
         data = json.load(open(lapisan1, encoding="utf-8"))
         self.N = {n["id"]: n for n in data["nodes"]}
         self.induk = induk
+        self.sumber = sumber
+        # Baca peta pasal_pengubah dari node sumber di lapisan1.json (mis. {"uu/2004/31": "Pasal 27", "uu/2007/27": "Pasal 18", ...})
+        self.pasal_pengubah_to_induk = {}
+        if sumber and sumber in self.N:
+            raw_pp = self.N[sumber].get("pasal_pengubah")
+            if isinstance(raw_pp, str):
+                try:
+                    raw_pp = json.loads(raw_pp)
+                except Exception:
+                    raw_pp = {}
+            if isinstance(raw_pp, dict):
+                for ind_id, p_lbl in raw_pp.items():
+                    self.pasal_pengubah_to_induk[str(p_lbl).strip().lower()] = ind_id
 
     def label(self, nid):
         return self.N[nid]["label"]
 
-    def versi(self, sumber, nomor, ayat=None, angka=None):
-        w = f"{self.induk}/pasal/{nomor}" + (f"/ayat/{ayat}" if ayat else "") + (f"/angka/{angka}" if angka else "")
+    def versi(self, sumber, nomor, ayat=None, angka=None, induk_id=None):
+        ind = induk_id or self.induk
+        w = f"{ind}/pasal/{nomor}" + (f"/ayat/{ayat}" if ayat else "") + (f"/angka/{angka}" if angka else "")
         v = f"{w}@{sumber}"
         return v if v in self.N else None
 
-    def sub(self, sumber, nomor, kind):
+    def sub(self, sumber, nomor, kind, induk_id=None):
         """Semua nomor ayat/angka yang punya VersiPasal sendiri untuk pasal ini."""
-        pre = f"{self.induk}/pasal/{nomor}/{kind}/"
+        ind = induk_id or self.induk
+        pre = f"{ind}/pasal/{nomor}/{kind}/"
         return sorted({k[len(pre):].split("@")[0] for k in self.N if k.startswith(pre) and k.endswith("@" + sumber)}, key=nkey)
 
-    def dihapus(self, nomor):
-        w = self.N.get(f"{self.induk}/pasal/{nomor}")
+    def dihapus(self, nomor, induk_id=None):
+        ind = induk_id or self.induk
+        w = self.N.get(f"{ind}/pasal/{nomor}")
         return bool(w and str(w.get("dihapus")) in ("True", "true"))
 
 
@@ -76,36 +92,73 @@ def in_range(x, lo, hi):
     return lo is None or nkey(lo) <= nkey(x) <= nkey(hi)
 
 
-def anchors_for(seg, J, sumber, ringkas):
+def anchors_for(seg, J, sumber, ringkas, induk_id=None):
+    ind = induk_id or J.induk
     nomor = seg["nomor"]
-    if J.dihapus(nomor) and not J.versi(sumber, nomor):
-        return [(f"{J.label(f'{J.induk}/pasal/{nomor}')} (dihapus)", f"{J.induk}/pasal/{nomor}")]
-    pasal_v = J.versi(sumber, nomor)
+    if J.dihapus(nomor, induk_id=ind) and not J.versi(sumber, nomor, induk_id=ind):
+        return [(f"{J.label(f'{ind}/pasal/{nomor}')} (dihapus)", f"{ind}/pasal/{nomor}")]
+    pasal_v = J.versi(sumber, nomor, induk_id=ind)
     if seg["penjelasan"] or ringkas:
         return [("Penjelasan " + J.label(pasal_v) if seg["penjelasan"] else J.label(pasal_v), pasal_v)] if pasal_v else []
     res = []
-    ayat = [a for a in J.sub(sumber, nomor, "ayat") if in_range(a, seg["a_lo"], seg["a_hi"])]
-    angka = [n for n in J.sub(sumber, nomor, "angka") if in_range(n, seg["n_lo"], seg["n_hi"])]
+    ayat = [a for a in J.sub(sumber, nomor, "ayat", induk_id=ind) if in_range(a, seg["a_lo"], seg["a_hi"])]
+    angka = [n for n in J.sub(sumber, nomor, "angka", induk_id=ind) if in_range(n, seg["n_lo"], seg["n_hi"])]
     for a in ayat:
-        v = J.versi(sumber, nomor, ayat=a)
+        v = J.versi(sumber, nomor, ayat=a, induk_id=ind)
         res.append((J.label(v), v))
     for n in angka:
-        v = J.versi(sumber, nomor, angka=n)
+        v = J.versi(sumber, nomor, angka=n, induk_id=ind)
         res.append((J.label(v), v))
     if not ayat and pasal_v:
         res.insert(0, (J.label(pasal_v), pasal_v))   # pasal tanpa ayat, atau angka lain di Pasal 1
     return res
 
 
-def build(chunk, J, sumber, label_sumber, pasal_pengubah):
+def _resolve_chunk_pengubah_and_induk(chunk, J, pasal_pengubah_list):
+    """Menentukan pasal_pengubah aktif & target UU induk untuk sebuah chunk (mendukung multi-pasal omnibus)."""
+    chunk_pp = chunk.get("pasal_pengubah")
+    chunk_induk = chunk.get("target_induk")
+
+    if not chunk_pp and pasal_pengubah_list:
+        if len(pasal_pengubah_list) == 1:
+            chunk_pp = pasal_pengubah_list[0]
+        else:
+            # Cek apakah teks chunk menyebut salah satu pasal pengubah dari daftar
+            txt = chunk.get("content", "")
+            for pp in pasal_pengubah_list:
+                if re.search(rf"\b{re.escape(pp)}\b", txt, re.I):
+                    chunk_pp = pp
+                    break
+            if not chunk_pp:
+                chunk_pp = pasal_pengubah_list[0]
+
+    if not chunk_induk and chunk_pp:
+        chunk_induk = J.pasal_pengubah_to_induk.get(str(chunk_pp).strip().lower())
+
+    return chunk_pp, (chunk_induk or J.induk)
+
+
+def build(chunk, J, sumber, label_sumber, pasal_pengubah_list):
     header, _, rest = chunk["content"].partition("\n")
     segs = segments(header)
-    base = dict(chunk, versi_id=[], peraturan_id=sumber, pasal_pengubah=pasal_pengubah)
+    chunk_pp, active_induk = _resolve_chunk_pengubah_and_induk(chunk, J, pasal_pengubah_list)
+    base = dict(chunk, versi_id=[], peraturan_id=sumber, pasal_pengubah=chunk_pp, target_induk=active_induk)
     if segs is None:
         return dict(base, lapisan2=False, kepala_jangkar=None)
-    pairs = [anchors_for(s, J, sumber, False) for s in segs]
+    pairs = [anchors_for(s, J, sumber, False, induk_id=active_induk) for s in segs]
+    # Fallback ke daftar induk lain milik `sumber` jika segmen tidak ketemu di active_induk
+    if not any(pairs) and J.pasal_pengubah_to_induk:
+        for alt_ind in dict.fromkeys(J.pasal_pengubah_to_induk.values()):
+            if alt_ind == active_induk:
+                continue
+            alt_pairs = [anchors_for(s, J, sumber, False, induk_id=alt_ind) for s in segs]
+            if any(alt_pairs):
+                pairs = alt_pairs
+                active_induk = alt_ind
+                base["target_induk"] = alt_ind
+                break
     if sum(len(p) for p in pairs) > MAKS_JANGKAR:          # pasal utuh diringkas ke tingkat pasal
-        pairs = [anchors_for(s, J, sumber, not s["lanjutan"]) for s in segs]
+        pairs = [anchors_for(s, J, sumber, not s["lanjutan"], induk_id=active_induk) for s in segs]
     labels, ids = [], []
     for s, p in zip(segs, pairs):
         for i, (lab, vid) in enumerate(p):
@@ -115,7 +168,7 @@ def build(chunk, J, sumber, label_sumber, pasal_pengubah):
             ids.append(vid)
     if not labels:
         return dict(base, lapisan2=False, kepala_jangkar=None)
-    kepala = " | ".join([label_sumber] + ([pasal_pengubah] if pasal_pengubah else []) + ["jangkar: " + "; ".join(labels)])
+    kepala = " | ".join([label_sumber] + ([chunk_pp] if chunk_pp else []) + ["jangkar: " + "; ".join(labels)])
     return dict(base, content=kepala + "\n" + rest, versi_id=ids, lapisan2=True, kepala_jangkar=kepala, kepala_lama=header)
 
 
@@ -125,14 +178,28 @@ def main():
     ap.add_argument("--lapisan1", required=True)
     ap.add_argument("--sumber", required=True)
     ap.add_argument("--induk", default="uu/2004/31")
-    ap.add_argument("--pasal-pengubah", default=None)
+    ap.add_argument(
+        "--pasal-pengubah",
+        action="append",
+        default=None,
+        help="Satu atau beberapa pasal pengubah omnibus (boleh dipisah koma, mis. 'Pasal 18,Pasal 19,Pasal 27', atau diulang).",
+    )
     ap.add_argument("--laporan-md", default=None, help="Path output laporan ringkasan injeksi chunk (.md)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    J = Jangkar(a.lapisan1, a.induk)
+
+    pasal_pengubah_list = []
+    if a.pasal_pengubah:
+        for raw_item in a.pasal_pengubah:
+            for part in str(raw_item).split(","):
+                part = part.strip()
+                if part and part not in pasal_pengubah_list:
+                    pasal_pengubah_list.append(part)
+
+    J = Jangkar(a.lapisan1, a.induk, sumber=a.sumber)
     label_sumber = J.label(a.sumber)
     chunks = json.load(open(a.chunks, encoding="utf-8"))
-    out = [build(c, J, a.sumber, label_sumber, a.pasal_pengubah) for c in chunks]
+    out = [build(c, J, a.sumber, label_sumber, pasal_pengubah_list) for c in chunks]
     json.dump(out, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     n2 = sum(c["lapisan2"] for c in out)
     nj = [len(c["versi_id"]) for c in out if c["lapisan2"]]

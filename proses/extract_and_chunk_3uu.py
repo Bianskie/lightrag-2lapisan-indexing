@@ -2,21 +2,30 @@
 """
 extract_and_chunk_3uu.py
 ========================
-Tahap Pra-Pemrosesan 3 Dokumen Perundangan menggunakan **MinerU v4** untuk
+Tahap Pra-Pemrosesan 3 Dokumen Perundangan menggunakan **MinerU v4 (mode `pipeline` GPU A100)**
+dengan **Pra-Pemotongan Halaman PyMuPDF (`fitz`)** khusus Omnibus UU 11/2020 untuk
 LightRAG 2-Lapis Hirarki V1 (Tugas 4 Pabian):
   1. UU Nomor 31 Tahun 2004 (uu/2004/31 — UU Induk Perikanan)
   2. UU Nomor 45 Tahun 2009 (uu/2009/45 — UU Perubahan Perikanan)
-  3. UU Nomor 11 Tahun 2020 (uu/2020/11 — Omnibus Cipta Kerja, KHUSUS Pasal 27 sektor Perikanan)
+  3. UU Nomor 11 Tahun 2020 (uu/2020/11 — Omnibus Cipta Kerja, Filter Pasal Domain Kelautan & Perikanan)
 
-Pengekstrak Dokumen:
-  - 100% menggunakan **MinerU v4** (`mineru-kit` / `mineru` / `magic-pdf`) pada GPU NVIDIA A100
-    (atau CPU jika `--device cpu`) untuk menghasilkan artefak layout-aware
-    (`content_list.json`, `output.md`, `origin.pdf`) di `hasil/mineru_raw/<slug>/`.
-  - Khusus UU Nomor 11 Tahun 2020 (769 halaman), setelah diekstrak oleh MinerU v4,
-    otomatis mengisolasi bagian **Pasal 27** (perubahan atas UU Nomor 31 Tahun 2004
-    tentang Perikanan) beserta Penjelasan Pasal 27 ke `hasil/teks_md/UU_Nomor_11_Tahun_2020_Pasal27.md`.
-  - Melakukan pra-chunking *boundary-aware* (~512 token + 100 overlap) dengan format header
-    pasal kanonik yang 100% kompatibel dengan `kepala_chunk.py`.
+Alur Ekstraksi:
+  1. Dokumen non-omnibus (UU 31/2004 & UU 45/2009):
+     - Langsung diekstrak oleh **MinerU v4 (`-b pipeline` pada GPU A100)**.
+     - Jika `hasil/mineru_raw/uu_31_2004` atau `hasil/mineru_raw/uu_45_2009` sudah memiliki
+       `output.md` & `content_list.json`, otomatis dilewati (`[MINERU SKIP]`).
+  2. Dokumen omnibus (UU 11/2020 — 769 halaman):
+     - **Pra-pemotongan halaman berbasis PyMuPDF (`fitz`)**: memindai setiap halaman untuk kata kunci
+       domain kelautan & perikanan (`kelautan`, `perikanan`, `nelayan`, `pembudi daya ikan`,
+       `sumber daya ikan`, `kapal perikanan`, `wilayah pengelolaan perikanan`, `pesisir`,
+       `pulau-pulau kecil`, `pengawasan perikanan`, `SIUP`, `SIPI`, `SIKPI`, `ZEEI`),
+       menambahkan **buffer ±2 halaman** di sekitar halaman yang cocok, lalu menyimpan PDF
+       potongan sementara sebelum diserahkan ke **MinerU v4 (`-b pipeline` GPU A100)**.
+     - **Filter tingkat Pasal domain kelautan & perikanan**: menyaring hasil `output.md` MinerU v4
+       per Pasal induk secara utuh 100% (judul/nomor Pasal induk, seluruh ayat/huruf/syarat/sanksi)
+       beserta bagian Penjelasan Pasal yang bersesuaian.
+  3. Pra-chunking *boundary-aware* (~512 token + 100 overlap) ber-header pasal kanonik yang
+     kompatibel 100% dengan `kepala_chunk.py` (termasuk deteksi multi-pasal pengubah omnibus).
 """
 
 import argparse
@@ -27,10 +36,41 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 import tiktoken
 
+try:
+    import fitz  # PyMuPDF — dipakai khusus untuk pra-pemotongan halaman PDF omnibus (bukan pengekstrak teks final)
+except ImportError:
+    fitz = None
+
+
+# Kata kunci domain kelautan & perikanan untuk pra-pemotongan & penyaringan pasal UU 11/2020
+MARITIME_PHRASE_KEYWORDS = [
+    "kelautan",
+    "perikanan",
+    "nelayan",
+    "pembudi daya ikan",
+    "pembudi daya-ikan",
+    "pembudidaya ikan",
+    "sumber daya ikan",
+    "kapal perikanan",
+    "wilayah pengelolaan perikanan",
+    "pesisir",
+    "pulau-pulau kecil",
+    "pengawasan perikanan",
+]
+MARITIME_ACRONYM_KEYWORDS = ["siup", "sipi", "sikpi", "zeei"]
+
+MARITIME_KEYWORD_RE = re.compile(
+    r"(?:"
+    + "|".join(re.escape(k) for k in MARITIME_PHRASE_KEYWORDS)
+    + r"|"
+    + "|".join(rf"\b{re.escape(a)}\b" for a in MARITIME_ACRONYM_KEYWORDS)
+    + r")",
+    re.IGNORECASE,
+)
 
 DOCS_CONFIG = [
     {
@@ -39,8 +79,7 @@ DOCS_CONFIG = [
         "slug": "uu_31_2004",
         "md_name": "UU_Nomor_31_Tahun_2004.md",
         "pdf_candidates": ["UU Nomor 31 Tahun 2004.pdf", "UU_Nomor_31_Tahun_2004.pdf"],
-        "pasal_pengubah": None,
-        "omnibus_pasal": None,
+        "is_omnibus": False,
     },
     {
         "id": "uu/2009/45",
@@ -48,34 +87,91 @@ DOCS_CONFIG = [
         "slug": "uu_45_2009",
         "md_name": "UU_Nomor_45_Tahun_2009.md",
         "pdf_candidates": ["UU Nomor 45 Tahun 2009.pdf", "UU_Nomor_45_Tahun_2009.pdf"],
-        "pasal_pengubah": None,
-        "omnibus_pasal": None,
+        "is_omnibus": False,
     },
     {
         "id": "uu/2020/11",
         "label": "UU Nomor 11 Tahun 2020",
-        "slug": "uu_11_2020_pasal27",
-        "md_name": "UU_Nomor_11_Tahun_2020_Pasal27.md",
+        "slug": "uu_11_2020_kelautan_perikanan",
+        "md_name": "UU_Nomor_11_Tahun_2020_Kelautan_Perikanan.md",
         "pdf_candidates": [
             "UU_Nomor_11_Tahun_2020-compressed.pdf",
             "UU Nomor 11 Tahun 2020.pdf",
             "UU_Nomor_11_Tahun_2020.pdf",
         ],
-        "pasal_pengubah": "Pasal 27",
-        "omnibus_pasal": 27,
+        "is_omnibus": True,
     },
 ]
+
+
+def preslice_omnibus_pdf_by_keywords(
+    pdf_path: Path,
+    sliced_pdf_path: Path,
+    buffer_pages: int = 2,
+) -> Path:
+    """
+    Memindai halaman PDF omnibus (UU 11/2020) menggunakan PyMuPDF (`fitz`) untuk mencari
+    halaman yang mengandung kata kunci domain kelautan & perikanan, menambahkan buffer
+    ±`buffer_pages` halaman di sekitar setiap kecocokan, lalu menyimpannya menjadi PDF
+    sementara agar MinerU v4 hanya memproses halaman relevan.
+    """
+    if fitz is None:
+        raise ImportError(
+            "PyMuPDF (`fitz`) belum terinstal! Jalankan di env lightrag_env: pip install pymupdf"
+        )
+
+    sliced_pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    src_doc = fitz.open(str(pdf_path))
+    total_pages = len(src_doc)
+    matched_pages: List[int] = []
+
+    for idx in range(total_pages):
+        txt = src_doc[idx].get_text("text") or ""
+        if MARITIME_KEYWORD_RE.search(txt):
+            matched_pages.append(idx)
+
+    if not matched_pages:
+        src_doc.close()
+        raise RuntimeError(
+            f"Tidak ditemukan satu pun halaman yang cocok dengan kata kunci kelautan/perikanan di {pdf_path.name}!"
+        )
+
+    # Tambahkan buffer ±2 halaman di sekitar setiap halaman yang cocok
+    selected_set: Set[int] = set()
+    for p in matched_pages:
+        lo = max(0, p - buffer_pages)
+        hi = min(total_pages - 1, p + buffer_pages)
+        for q in range(lo, hi + 1):
+            selected_set.add(q)
+
+    selected_pages = sorted(selected_set)
+
+    # Susun PDF potongan sementara untuk diproses MinerU v4
+    out_doc = fitz.open()
+    for p in selected_pages:
+        out_doc.insert_pdf(src_doc, from_page=p, to_page=p)
+    out_doc.save(str(sliced_pdf_path))
+    out_doc.close()
+    src_doc.close()
+
+    print(
+        f"[PRE-SLICE OMNIBUS] {pdf_path.name}: {len(matched_pages)} halaman cocok "
+        f"-> {len(selected_pages)}/{total_pages} halaman (buffer ±{buffer_pages}) "
+        f"disimpan ke {sliced_pdf_path.name}",
+        flush=True,
+    )
+    return sliced_pdf_path
 
 
 def find_mineru_binary() -> str:
     """Mencari executable MinerU v4 di environment Conda aktif atau PATH."""
     py_bin_dir = Path(sys.executable).resolve().parent
     candidates = [
-        py_bin_dir / "mineru-kit",
         py_bin_dir / "mineru",
+        py_bin_dir / "mineru-kit",
         py_bin_dir / "magic-pdf",
-        Path(shutil.which("mineru-kit") or ""),
         Path(shutil.which("mineru") or ""),
+        Path(shutil.which("mineru-kit") or ""),
         Path(shutil.which("magic-pdf") or ""),
     ]
     for cand in candidates:
@@ -83,21 +179,21 @@ def find_mineru_binary() -> str:
             return str(cand)
     raise RuntimeError(
         "Executable MinerU v4 (`mineru` / `mineru-kit` / `magic-pdf`) tidak ditemukan di environment aktif!\n"
-        "Pastikan `mineru[core]>=4.0.0` (dan `pymupdf`) terpasang di Conda env `lightrag_env`."
+        "Pastikan `mineru[core]>=4.0.0` dan `pymupdf` terpasang di Conda env `lightrag_env`."
     )
 
 
 def execute_mineru_v4(pdf_path: Path, output_dir: Path, device: str = "cuda") -> Path:
     """
-    Menjalankan ekstraksi PDF menggunakan MinerU v4 untuk menghasilkan
-    `output.md`, `content_list.json`, dan `origin.pdf` di `output_dir`.
+    Menjalankan ekstraksi PDF menggunakan **MinerU v4** dengan backend terkunci ke
+    `-b pipeline` saat `--device cuda` aktif (mencegah fallback ke mode hybrid VLM CPU).
     """
     output_dir.mkdir(parents=True, exist_ok=True)
     target_cl = output_dir / "content_list.json"
     target_md = output_dir / "output.md"
 
     if target_md.exists() and target_cl.exists():
-        print(f"[MINERU SKIP] Artefak MinerU v4 sudah tersedia di: {output_dir}")
+        print(f"[MINERU SKIP] Artefak MinerU v4 sudah tersedia di: {output_dir}", flush=True)
         return target_md
 
     selected_bin = find_mineru_binary()
@@ -108,9 +204,9 @@ def execute_mineru_v4(pdf_path: Path, output_dir: Path, device: str = "cuda") ->
     if device == "cuda":
         sub_env["CUDA_VISIBLE_DEVICES"] = os.environ.get("CUDA_VISIBLE_DEVICES", "0")
 
-    print(f"[MINERU v4] Binary : {selected_bin}")
-    print(f"[MINERU v4] Input  : {pdf_path}")
-    print(f"[MINERU v4] Output : {output_dir} (device={device})")
+    print(f"[MINERU v4] Binary  : {selected_bin}", flush=True)
+    print(f"[MINERU v4] Input   : {pdf_path}", flush=True)
+    print(f"[MINERU v4] Output  : {output_dir} (device={device}, backend={'pipeline' if device == 'cuda' else 'auto'})", flush=True)
 
     if "mineru-kit" in bin_name:
         if not target_cl.exists():
@@ -127,10 +223,18 @@ def execute_mineru_v4(pdf_path: Path, output_dir: Path, device: str = "cuda") ->
             subprocess.run(cmd_md, env=sub_env, check=False)
     else:
         cmd_std = [selected_bin, "-p", str(pdf_path), "-o", str(output_dir), "-m", "auto"]
+        if device == "cuda":
+            # Kunci backend ke 'pipeline' di GPU A100 agar tidak jatuh ke VLM hybrid CPU
+            cmd_std.extend(["-b", "pipeline", "-d", "cuda"])
+        else:
+            cmd_std.extend(["-b", "pipeline", "-d", "cpu"])
+        print(f"[MINERU v4] Command : {' '.join(cmd_std)}", flush=True)
         res = subprocess.run(cmd_std, env=sub_env, check=False)
         if res.returncode != 0:
-            cmd_fallback = [selected_bin, "parse", str(pdf_path), "-o", str(output_dir)]
-            subprocess.run(cmd_fallback, env=sub_env, check=False)
+            # Fallback jika versi CLI MinerU tidak menerima flag -d
+            cmd_fb = [selected_bin, "-p", str(pdf_path), "-o", str(output_dir), "-m", "auto", "-b", "pipeline"]
+            print(f"[MINERU v4] Retry   : {' '.join(cmd_fb)}", flush=True)
+            subprocess.run(cmd_fb, env=sub_env, check=False)
 
     # Kumpulkan output.md & content_list.json dari subdirektori keluaran MinerU v4
     md_files = [f for f in output_dir.rglob("*.md") if f.resolve() != target_md.resolve()]
@@ -158,79 +262,186 @@ def clean_mineru_markdown(raw: str) -> str:
     text = raw.replace("\r\n", "\n").replace("\r", "\n")
     text = re.sub(r"(?m)^\s*-\s*\d+\s*-\s*$", "", text)
     text = re.sub(r"(?m)^\s*#*\s*PRESIDEN\s+REPUBLIK\s+INDONESIA\s*$", "", text)
-    text = re.sub(r"(?im)^.*(?:www\.djpp|peraturan\.bpk\.go\.id|jdih\.setneg|lembaran\s+negara\s+republik\s+indonesia).*$", "", text)
+    text = re.sub(
+        r"(?im)^.*(?:www\.djpp|peraturan\.bpk\.go\.id|jdih\.setneg|lembaran\s+negara\s+republik\s+indonesia).*$",
+        "",
+        text,
+    )
     text = re.sub(r"(?m)^[^\n]{0,70}\.\s*\.\s*\.(?:\*\*)?\s*$", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 
 
-def isolate_omnibus_pasal(full_md: str, omnibus_pasal: int) -> str:
+def _split_top_level_omnibus_articles(section_text: str) -> List[Tuple[str, str]]:
     """
-    Mengisolasi khusus Pasal `omnibus_pasal` (Pasal 27 sektor Perikanan) beserta
-    Penjelasannya dari naskah Markdown UU Nomor 11 Tahun 2020 hasil ekstraksi MinerU v4.
+    Memecah teks omnibus UU 11/2020 menjadi daftar `(nomor_pasal_induk, blok_teks_utuh)`
+    pada batas Pasal induk omnibus (misal Pasal 18, Pasal 19, Pasal 27), BUKAN pada
+    nomor pasal yang dikutip di dalam perubahan UU lain (`Ketentuan Pasal 26 diubah...`).
     """
-    p_num = omnibus_pasal
-    next_num = omnibus_pasal + 1
+    paras = [p.strip() for p in section_text.split("\n\n") if p.strip()]
+    top_articles: List[Tuple[str, List[str]]] = []
+    curr_num: Optional[str] = None
+    curr_buf: List[str] = []
 
-    body_pat = re.compile(
-        rf"(?is)((?:#+\s*|\*\*)?Pasal\s+{p_num}(?:\*\*)?\s*\n+.*?Ketentuan\s+dalam\s+Undang-Undang\s+Nomor\s+31\s+Tahun\s+2004.*?)"
-        rf"(?=\n+\s*(?:#+\s*|\*\*)?Pasal\s+{next_num}\b|\n+\s*(?:#+\s*|\*\*)?Bagian\s+Ketiga\b|\n+\s*(?:#+\s*|\*\*)?Paragraf\s+3\b)",
+    pasal_head_re = re.compile(r"^(?:#+\s*|\*\*)?Pasal\s+(\d+[A-Z]?)(?:\*\*)?\s*$", re.I)
+    omnibus_intro_re = re.compile(
+        r"^(?:Beberapa\s+ketentuan\s+dalam\s+Undang-Undang|Ketentuan\s+dalam\s+Undang-Undang|"
+        r"Dalam\s+Undang-Undang\s+Nomor|Undang-Undang\s+Nomor\s+\d+\s+Tahun\s+\d{4}|"
+        r"Untuk\s+memberikan\s+kemudahan|Pemerintah\s+Pusat\s+)",
+        re.I,
     )
-    m_body = body_pat.search(full_md)
-    if not m_body:
-        m_body = re.search(
-            rf"(?is)((?:#+\s*|\*\*)?Pasal\s+{p_num}\b[^\n]*\n+.*?31\s+Tahun\s+2004.*?)"
-            rf"(?=\n+\s*(?:#+\s*|\*\*)?Pasal\s+{next_num}\b)",
-            full_md,
+    quoted_sub_re = re.compile(r"^(?:\(\d+[a-z]?\)|\d+\.\s+|[a-z]\.\s+|Ketentuan\s+Pasal\s+\d+|Di\s+antara\s+Pasal)", re.I)
+
+    for idx, p in enumerate(paras):
+        m_head = pasal_head_re.match(p)
+        is_top_pasal = False
+        if m_head:
+            cand_num = m_head.group(1).upper()
+            next_p = paras[idx + 1] if idx + 1 < len(paras) else ""
+            prev_p = paras[idx - 1] if idx > 0 else ""
+            # Heading Pasal induk omnibus biasanya diikuti kalimat pengantar UU yang diubah,
+            # ATAU didahului heading Bagian/Paragraf, dan BUKAN didahului kalimat "diubah sehingga berbunyi sebagai berikut:"
+            is_after_amend_quote = bool(
+                re.search(r"(?:berbunyi\s+sebagai\s+berikut|disisipkan\s+\d*\s*pasal|sebagai\s+berikut)\s*:?\s*$", prev_p, re.I)
+            )
+            if not is_after_amend_quote and (
+                omnibus_intro_re.match(next_p)
+                or re.search(r"^(?:#+\s*|\*\*)?(?:Bagian|Paragraf|BAB)\b", prev_p, re.I)
+                or (curr_num is None and not quoted_sub_re.match(next_p))
+            ):
+                is_top_pasal = True
+
+        if is_top_pasal and m_head:
+            if curr_num is not None and curr_buf:
+                top_articles.append((curr_num, curr_buf))
+            curr_num = m_head.group(1).upper()
+            curr_buf = [f"Pasal {curr_num}"]
+        else:
+            if curr_num is not None:
+                curr_buf.append(p)
+
+    if curr_num is not None and curr_buf:
+        top_articles.append((curr_num, curr_buf))
+
+    return [(num, "\n\n".join(buf)) for num, buf in top_articles]
+
+
+def filter_omnibus_maritime_articles(full_md: str) -> Tuple[str, List[str]]:
+    """
+    Menyaring hasil `output.md` MinerU v4 untuk UU 11/2020 di tingkat **Pasal induk**
+    berdasarkan kata kunci domain kelautan & perikanan.
+    Setiap Pasal yang lolos diambil 100% utuh (judul, seluruh ayat/huruf, syarat, sanksi)
+    ditambah Penjelasan Pasal yang bersesuaian.
+    """
+    m_penj = re.search(r"(?im)^(?:#+\s*|\*\*)?PENJELASAN\s+ATAS\s+UNDANG-UNDANG\b", full_md)
+    if m_penj:
+        body_part = full_md[: m_penj.start()].strip()
+        penj_part = full_md[m_penj.start() :].strip()
+    else:
+        body_part = full_md
+        penj_part = ""
+
+    body_articles = _split_top_level_omnibus_articles(body_part)
+    kept_blocks: List[str] = []
+    kept_pasal_nums: List[str] = []
+
+    for num, block in body_articles:
+        if MARITIME_KEYWORD_RE.search(block):
+            kept_blocks.append(block)
+            if num not in kept_pasal_nums:
+                kept_pasal_nums.append(num)
+
+    # Jika pola splitting top-level tidak menemukan blok (misal format heading MinerU berbeda),
+    # fallback ke pemisahan berdasarkan "Pasal <N>" diikuti "Undang-Undang Nomor"
+    if not kept_blocks:
+        raw_splits = re.split(
+            r"(?im)(?=^(?:#+\s*|\*\*)?Pasal\s+\d+[A-Z]?(?:\*\*)?\s*\n+(?:Beberapa\s+ketentuan|Ketentuan\s+dalam\s+Undang-Undang))",
+            body_part,
         )
-    body_text = m_body.group(1).strip() if m_body else ""
-    if not body_text:
+        for blk in raw_splits:
+            blk = blk.strip()
+            if not blk or not MARITIME_KEYWORD_RE.search(blk):
+                continue
+            m_n = re.match(r"^(?:#+\s*|\*\*)?Pasal\s+(\d+[A-Z]?)\b", blk, re.I)
+            if m_n:
+                kept_blocks.append(blk)
+                num = m_n.group(1).upper()
+                if num not in kept_pasal_nums:
+                    kept_pasal_nums.append(num)
+
+    if not kept_blocks:
         raise RuntimeError(
-            f"Gagal mengisolasi Pasal {p_num} (sektor Perikanan) dari hasil MinerU UU 11/2020. "
-            f"Periksa format heading pada output.md MinerU."
+            "Tidak ada Pasal domain kelautan/perikanan yang berhasil disaring dari output.md MinerU UU 11/2020!"
         )
 
-    penj_text = ""
-    m_penj_sec = re.search(r"(?is)\bPENJELASAN\s+ATAS\s+UNDANG-UNDANG\b.*", full_md)
-    if m_penj_sec:
-        penj_all = m_penj_sec.group(0)
-        m_p27 = re.search(
-            rf"(?is)((?:#+\s*|\*\*)?Pasal\s+{p_num}\b.*?)(?=\n+\s*(?:#+\s*|\*\*)?Pasal\s+{next_num}\b)",
-            penj_all,
-        )
-        if m_p27:
-            penj_text = "\n\nPENJELASAN\n\n" + m_p27.group(1).strip()
+    # Ambil bagian Penjelasan Pasal yang bersesuaian untuk setiap Pasal yang lolos
+    penj_blocks: List[str] = []
+    if penj_part and kept_pasal_nums:
+        # Pecah penjelasan per "Pasal <N>"
+        penj_splits = re.split(r"(?im)(?=^(?:#+\s*|\*\*)?Pasal\s+\d+[A-Z]?(?:\*\*)?\b)", penj_part)
+        kept_set = set(kept_pasal_nums)
+        for pblk in penj_splits:
+            pblk = pblk.strip()
+            m_pn = re.match(r"^(?:#+\s*|\*\*)?Pasal\s+(\d+[A-Z]?)\b", pblk, re.I)
+            if m_pn and m_pn.group(1).upper() in kept_set:
+                penj_blocks.append(pblk)
 
-    return (body_text + penj_text).strip()
+    result_parts = list(kept_blocks)
+    if penj_blocks:
+        result_parts.append("PENJELASAN\n\n" + "\n\n".join(penj_blocks))
+
+    print(
+        f"[FILTER OMNIBUS] Lolos {len(kept_pasal_nums)} Pasal induk kelautan/perikanan: "
+        f"{', '.join('Pasal ' + n for n in kept_pasal_nums)} "
+        f"(+ {len(penj_blocks)} blok penjelasan)",
+        flush=True,
+    )
+    return "\n\n".join(result_parts).strip(), kept_pasal_nums
 
 
-def detect_segment_info(para: str, current_pasal: str, in_penjelasan: bool) -> Tuple[str, bool, Optional[str]]:
-    """Mendeteksi pasal aktif, status penjelasan, dan nomor ayat dari satu paragraf."""
+def detect_segment_info(
+    para: str,
+    current_pasal: str,
+    in_penjelasan: bool,
+    current_omnibus_pengubah: Optional[str] = None,
+    current_target_induk: Optional[str] = None,
+) -> Tuple[str, bool, Optional[str], Optional[str], Optional[str]]:
+    """Mendeteksi pasal aktif, status penjelasan, nomor ayat, serta pasal pengubah & UU induk sasaran."""
     clean_p = re.sub(r"^(?:#+\s*|\*\*)", "", para).strip()
     p_low = clean_p.lower()
     if re.match(r"^penjelasan\b", p_low):
         in_penjelasan = True
 
+    # Deteksi perpindahan UU induk sasaran di dalam omnibus ("Undang-Undang Nomor 27 Tahun 2007", "32 Tahun 2014", "31 Tahun 2004")
+    m_uu_target = re.search(
+        r"(?:Beberapa\s+ketentuan\s+dalam\s+|Ketentuan\s+dalam\s+)Undang-Undang\s+Nomor\s+(\d+)\s+Tahun\s+(\d{4})",
+        clean_p,
+        re.I,
+    )
+    if m_uu_target:
+        current_target_induk = f"uu/{m_uu_target.group(2)}/{int(m_uu_target.group(1))}"
+
     if not in_penjelasan:
         if any(k in p_low for k in ["menimbang", "mengingat", "memutuskan"]) and not re.search(r"pasal\s+\d+", p_low):
-            return "Pembukaan", False, None
+            return "Pembukaan", False, None, current_omnibus_pengubah, current_target_induk
         m_ins = re.search(r"disisipkan[^\n.]+?(?:yakni|yaitu)\s+Pasal\s+(\d+[A-Z]?)", clean_p, re.I)
         if m_ins:
-            return f"Pasal {m_ins.group(1).upper()}", False, None
+            return f"Pasal {m_ins.group(1).upper()}", False, None, current_omnibus_pengubah, current_target_induk
         m_ubah = re.search(r"(?:Ketentuan\s+(?:ayat\s+\(\w+\)\s+)?|Angka\s+\d+\s+)Pasal\s+(\d+[A-Z]?)", clean_p, re.I)
         if m_ubah:
-            return f"Pasal {m_ubah.group(1).upper()}", False, None
+            return f"Pasal {m_ubah.group(1).upper()}", False, None, current_omnibus_pengubah, current_target_induk
         m_head = re.match(r"^Pasal\s+(\d+[A-Z]?)\b", clean_p, re.I)
         if m_head and m_head.group(1).upper() not in {"I", "II", "III"}:
-            return f"Pasal {m_head.group(1).upper()}", False, None
+            pnum = m_head.group(1).upper()
+            return f"Pasal {pnum}", False, None, current_omnibus_pengubah, current_target_induk
     else:
         m_head = re.match(r"^(?:Angka\s+\d+\s+)?Pasal\s+(\d+[A-Z]?)\b", clean_p, re.I)
         if m_head and m_head.group(1).upper() not in {"I", "II", "III"}:
-            return f"Penjelasan Pasal {m_head.group(1).upper()}", True, None
+            return f"Penjelasan Pasal {m_head.group(1).upper()}", True, None, current_omnibus_pengubah, current_target_induk
 
     m_ayat = re.match(r"^\((\d+[a-z]?)\)\s+", clean_p)
     ayat = m_ayat.group(1) if m_ayat else None
-    return current_pasal, in_penjelasan, ayat
+    return current_pasal, in_penjelasan, ayat, current_omnibus_pengubah, current_target_induk
 
 
 def format_chunk_header(label_uu: str, items: List[Tuple[str, str, Optional[str]]], prev_last_pasal: Optional[str]) -> str:
@@ -273,6 +484,7 @@ def chunk_document(
     label_uu: str,
     chunk_size: int = 512,
     overlap: int = 100,
+    is_omnibus: bool = False,
 ) -> List[Dict]:
     """Memecah teks Markdown MinerU v4 menjadi chunk ~512 token ber-header pasal kompatibel `kepala_chunk.py`."""
     enc = tiktoken.get_encoding("cl100k_base")
@@ -283,8 +495,10 @@ def chunk_document(
     curr_tokens = 0
     current_pasal = "Pembukaan"
     in_penjelasan = False
+    current_omnibus_pengubah: Optional[str] = None
+    current_target_induk: Optional[str] = None
     prev_last_pasal: Optional[str] = None
-    effective_limit = chunk_size - 24  # cadangan header
+    effective_limit = chunk_size - 24
 
     def flush_chunk():
         nonlocal prev_last_pasal
@@ -294,15 +508,19 @@ def chunk_document(
         body = "\n\n".join(x[0] for x in curr_items)
         full_content = f"{header}\n{body}"
         cid = f"{sumber_id}/chunk/{len(chunks) + 1:04d}"
-        chunks.append(
-            {
-                "chunk_id": cid,
-                "sumber_id": sumber_id,
-                "tokens": len(enc.encode(full_content)),
-                "pasal_ref": curr_items[0][1],
-                "content": full_content,
-            }
-        )
+        rec: Dict = {
+            "chunk_id": cid,
+            "sumber_id": sumber_id,
+            "tokens": len(enc.encode(full_content)),
+            "pasal_ref": curr_items[0][1],
+            "content": full_content,
+        }
+        if is_omnibus:
+            if current_omnibus_pengubah:
+                rec["pasal_pengubah"] = current_omnibus_pengubah
+            if current_target_induk:
+                rec["target_induk"] = current_target_induk
+        chunks.append(rec)
         prev_last_pasal = curr_items[-1][1]
 
     def build_overlap(items: List[Tuple[str, str, Optional[str]]]) -> Tuple[List[Tuple[str, str, Optional[str]]], int]:
@@ -317,8 +535,31 @@ def chunk_document(
                 break
         return ov, ov_toks
 
-    for p in paragraphs:
-        current_pasal, in_penjelasan, ayat = detect_segment_info(p, current_pasal, in_penjelasan)
+    for idx_p, p in enumerate(paragraphs):
+        # Untuk omnibus, lacak perpindahan Pasal pengubah induk (mis. Pasal 18, Pasal 19, Pasal 27)
+        if is_omnibus and not in_penjelasan:
+            m_top = re.match(r"^(?:#+\s*|\*\*)?Pasal\s+(\d+[A-Z]?)(?:\*\*)?\s*$", p, re.I)
+            next_p = paragraphs[idx_p + 1] if idx_p + 1 < len(paragraphs) else ""
+            if m_top and re.search(r"Undang-Undang\s+Nomor\s+\d+\s+Tahun\s+\d{4}", next_p, re.I):
+                if curr_items:
+                    flush_chunk()
+                    curr_items, curr_tokens = [], 0
+                    prev_last_pasal = None
+                current_omnibus_pengubah = f"Pasal {m_top.group(1).upper()}"
+
+        (
+            current_pasal,
+            in_penjelasan,
+            ayat,
+            current_omnibus_pengubah,
+            current_target_induk,
+        ) = detect_segment_info(
+            p,
+            current_pasal,
+            in_penjelasan,
+            current_omnibus_pengubah,
+            current_target_induk,
+        )
         p_tokens = len(enc.encode(p))
         units = re.split(r"(?<=[.;])\s+", p) if p_tokens > 420 else [p]
         for u in units:
@@ -337,12 +578,15 @@ def chunk_document(
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Ekstraksi MinerU v4 & Chunking 3 UU Perikanan (LightRAG 2-Lapis V1)")
+    ap = argparse.ArgumentParser(
+        description="Ekstraksi MinerU v4 (pipeline GPU) + Pre-Slice Omnibus & Chunking 3 UU (LightRAG 2-Lapis V1)"
+    )
     ap.add_argument("--input-dir", default="../input", help="Folder berisi 3 file PDF regulasi")
-    ap.add_argument("--mineru-dir", default="../hasil/mineru_raw", help="Folder output mentah MinerU v4 (content_list.json & output.md)")
+    ap.add_argument("--mineru-dir", default="../hasil/mineru_raw", help="Folder output mentah MinerU v4")
     ap.add_argument("--out-md-dir", default="../hasil/teks_md", help="Folder output teks Markdown bersih untuk Lapisan 1")
     ap.add_argument("--out-chunk-dir", default="../hasil/chunks_mentah", help="Folder output JSON chunks mentah")
     ap.add_argument("--device", default="cuda", choices=["cuda", "cpu"], help="Device untuk MinerU v4 (default: cuda)")
+    ap.add_argument("--buffer-pages", type=int, default=2, help="Buffer ±halaman untuk pra-pemotongan PDF omnibus (default: 2)")
     ap.add_argument("--chunk-size", type=int, default=512)
     ap.add_argument("--overlap", type=int, default=100)
     ap.add_argument("--force-extract", action="store_true", help="Jalankan ulang MinerU v4 meski output.md sudah ada")
@@ -358,9 +602,9 @@ def main():
     chunk_dir.mkdir(parents=True, exist_ok=True)
 
     print("=" * 72)
-    print("EKSTRAKSI MINERU v4 & CHUNKING 3 UU PERIKANAN (LIGHTRAG 2-LAPIS V1)")
+    print("EKSTRAKSI MINERU v4 (PIPELINE GPU) & CHUNKING 3 UU (LIGHTRAG 2-LAPIS V1)")
     print(f"Input PDF Dir   : {in_dir}")
-    print(f"MinerU Raw Dir  : {mineru_root} (device={args.device})")
+    print(f"MinerU Raw Dir  : {mineru_root} (device={args.device}, backend=pipeline)")
     print(f"Output MD Dir   : {md_dir}")
     print(f"Output Chunks   : {chunk_dir}")
     print("=" * 72)
@@ -370,7 +614,7 @@ def main():
         doc_mineru_dir = mineru_root / cfg["slug"]
 
         if md_path.exists() and not args.force_extract:
-            print(f"[SKIP] Memakai Markdown bersih yang sudah ada: {md_path.name}")
+            print(f"[SKIP] Memakai Markdown bersih yang sudah ada: {md_path.name}", flush=True)
             md_text = md_path.read_text(encoding="utf-8")
         else:
             pdf_path = next((in_dir / cand for cand in cfg["pdf_candidates"] if (in_dir / cand).exists()), None)
@@ -380,12 +624,35 @@ def main():
                 )
             if args.force_extract and doc_mineru_dir.exists():
                 shutil.rmtree(doc_mineru_dir)
-            raw_md_path = execute_mineru_v4(pdf_path, doc_mineru_dir, device=args.device)
+
+            pdf_for_mineru = pdf_path
+            if cfg["is_omnibus"]:
+                sliced_pdf = doc_mineru_dir / "omnibus_kelautan_perikanan_presliced.pdf"
+                if not (doc_mineru_dir / "output.md").exists() or args.force_extract:
+                    pdf_for_mineru = preslice_omnibus_pdf_by_keywords(
+                        pdf_path=pdf_path,
+                        sliced_pdf_path=sliced_pdf,
+                        buffer_pages=args.buffer_pages,
+                    )
+
+            raw_md_path = execute_mineru_v4(pdf_for_mineru, doc_mineru_dir, device=args.device)
             raw_md = clean_mineru_markdown(raw_md_path.read_text(encoding="utf-8"))
-            if cfg["omnibus_pasal"] is not None:
-                md_text = isolate_omnibus_pasal(raw_md, cfg["omnibus_pasal"])
+
+            if cfg["is_omnibus"]:
+                md_text, kept_pasals = filter_omnibus_maritime_articles(raw_md)
+                # Simpan ringkasan pasal omnibus yang terjaring untuk audit & kepala_chunk.py
+                meta_out = md_dir / "uu_11_2020_pasal_terjaring.json"
+                meta_out.write_text(
+                    json.dumps(
+                        {"pasal_pengubah": [f"Pasal {n}" for n in kept_pasals]},
+                        ensure_ascii=False,
+                        indent=2,
+                    ),
+                    encoding="utf-8",
+                )
             else:
                 md_text = raw_md
+
             md_path.write_text(md_text, encoding="utf-8")
 
         chunks = chunk_document(
@@ -394,17 +661,19 @@ def main():
             label_uu=cfg["label"],
             chunk_size=args.chunk_size,
             overlap=args.overlap,
+            is_omnibus=cfg["is_omnibus"],
         )
         chunk_out = chunk_dir / f"chunks_{cfg['slug']}.json"
         chunk_out.write_text(json.dumps(chunks, ensure_ascii=False, indent=2), encoding="utf-8")
         avg_tok = sum(c["tokens"] for c in chunks) / max(1, len(chunks))
         print(
             f"[OK] {cfg['label']:<24} | MD: {len(md_text):>7,} char | "
-            f"Chunks: {len(chunks):>3} (avg {avg_tok:.1f} tok) -> {chunk_out.name}"
+            f"Chunks: {len(chunks):>3} (avg {avg_tok:.1f} tok) -> {chunk_out.name}",
+            flush=True,
         )
 
     print("=" * 72)
-    print("[SELESAI] Ekstraksi MinerU v4 & pra-chunking 3 dokumen selesai.")
+    print("[SELESAI] Ekstraksi MinerU v4 (pipeline) & pra-chunking 3 dokumen selesai.")
 
 
 if __name__ == "__main__":

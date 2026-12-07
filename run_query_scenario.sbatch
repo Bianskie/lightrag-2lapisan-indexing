@@ -39,22 +39,29 @@ mkdir -p hasil
 [ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"
 source "$HOME/miniconda3/etc/profile.d/conda.sh"
 conda activate lightrag_env
-export PATH="$HOME/bin:$PATH"
+export PATH="$HOME/ollama_local/bin:$HOME/bin:$PATH"
 
 export LLM_MODEL="gemma4:12b"
 export EMBED_MODEL="bge-m3:latest"
 export NUM_CTX=12288
 export NUM_PREDICT=1500
 
-export OLLAMA_HOST="http://127.0.0.1:11435"
-if ! curl -s "$OLLAMA_HOST/api/tags" >/dev/null 2>&1; then
-    ssh -f -N -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -L 11435:127.0.0.1:11435 mahoni01 || true
-    sleep 3
-fi
-if ! curl -s "$OLLAMA_HOST/api/tags" >/dev/null 2>&1; then
-    OLLAMA_HOST=127.0.0.1:11435 ollama serve >/dev/null 2>&1 &
-    sleep 5
-fi
+export OLLAMA_MODELS="$HOME/task/lightrag_proses/models"
+PORT=$((11600 + ($SLURM_JOB_ID % 1000)))
+export OLLAMA_HOST="http://127.0.0.1:$PORT"
+
+echo "[INFO] Menyalakan Ollama lokal di compute node ($OLLAMA_HOST) dengan OLLAMA_MODELS=$OLLAMA_MODELS..."
+OLLAMA_HOST="127.0.0.1:$PORT" ollama serve >"/tmp/ollama_${SLURM_JOB_ID}.log" 2>&1 &
+OLLAMA_PID=$!
+trap 'kill $OLLAMA_PID 2>/dev/null || true' EXIT
+
+for i in $(seq 1 30); do
+    if curl -sf "$OLLAMA_HOST/api/tags" >/dev/null 2>&1; then
+        echo "[INFO] Server Ollama siap di $OLLAMA_HOST"
+        break
+    fi
+    sleep 1
+done
 
 if [ -n "$CSV_IN" ]; then
     EXTRA_FLAGS=""
