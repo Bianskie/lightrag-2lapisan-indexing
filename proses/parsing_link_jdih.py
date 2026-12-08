@@ -31,7 +31,10 @@ STATUS = {"Diubah dengan": "diubah_dengan", "Mengubah": "mengubah", "Dicabut den
           "Mencabut sebagian": "mencabut_sebagian", "Menetapkan": "menetapkan",
           "Ditetapkan dengan": "ditetapkan_dengan"}
 END_STATUS = re.compile(r"^(TENTANG DATABASE PERATURAN|KONTAK)$")
-ENTRY = re.compile(r"^(UU|PERPU|Perpu|PP|Perpres|Permen\w*|Perda\w*)\s+No\.\s*(\d+)\s+Tahun\s+(\d{4})\s+tentang\s+(.+)$")
+ENTRY = re.compile(
+    r"^(UU(?:\s+Darurat|\s+Drt|Drt)?|PERPU|Perpu|PP|Perpres|Permen(?:\s+KKP|\s+KP|\w*)|Perda\w*)"
+    r"\s+No\.\s*(\d+(?:/[\w-]+)?)\s+Tahun\s+(\d{4})\s+tentang\s+(.+)$"
+)
 SUMBER = re.compile(r"LN\.?\s*(\d{4})\s*/\s*No\.?\s*(\d+),\s*TLN\s*No\.?\s*(\d+),\s*([^:]+?)\s*:\s*(\d+)\s*hlm", re.I)
 
 
@@ -41,7 +44,17 @@ def tanggal(s):
 
 
 def pid(bentuk, nomor, tahun):
-    return f"{bentuk.lower()}/{tahun}/{nomor}"
+    b_raw = re.sub(r"\s+", " ", str(bentuk).strip().lower())
+    if b_raw in ("permen kkp", "permen kp", "permen-kp", "permenkkp"):
+        b_slug = "permen-kp"
+    elif b_raw in ("uudrt", "uu drt", "uu darurat", "uu-drt"):
+        b_slug = "uu-drt"
+    else:
+        b_slug = re.sub(r"\s+", "-", b_raw)
+    n_raw = str(nomor).strip()
+    m_num = re.match(r"^(?:PER\.?\s*)?0*(\d+)", n_raw, re.I)
+    n_slug = m_num.group(1) if m_num else re.sub(r"[^\w-]+", "-", n_raw).strip("-")
+    return f"{b_slug}/{tahun}/{n_slug}"
 
 
 def parse(text, url=None, lingkup=None):
@@ -77,7 +90,9 @@ def parse(text, url=None, lingkup=None):
                                  "penerbit": m.group(4).strip(), "halaman": int(m.group(5))}
     if out.get("bentuk_singkat") and out.get("nomor"):
         out["id"] = pid(out["bentuk_singkat"], out["nomor"], out["tahun"])
-        out["label"] = f"{out['bentuk_singkat']} Nomor {out['nomor']} Tahun {out['tahun']}"
+        m_num = re.match(r"^(?:PER\.?\s*)?0*(\d+)", str(out["nomor"]).strip(), re.I)
+        nomor_label = m_num.group(1) if (m_num and "/" in str(out["nomor"])) else out["nomor"]
+        out["label"] = f"{out['bentuk_singkat']} Nomor {nomor_label} Tahun {out['tahun']}"
     if url:
         out["url_sumber"] = url
         m = re.search(r"/Details/(\d+)", url)

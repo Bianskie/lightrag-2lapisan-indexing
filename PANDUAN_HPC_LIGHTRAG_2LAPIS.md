@@ -1,89 +1,39 @@
 # Panduan Lengkap Hulu ke Hilir — LightRAG 2-Lapis Hirarki V1 di Server HPC BRIN
 
-Dokumen ini memandu seluruh proses dari awal sampai akhir (100% via `sbatch` di HPC BRIN Mahameru-AI):
-1. Transfer skema, metadata, & seluruh skrip via GitHub Gist (`lightrag_2lapis_v1.b64`).
-2. Persiapan folder kerja & 3 file PDF regulasi di HPC.
-3. Aktivasi Conda (`lightrag_env`), verifikasi lokasi Ollama (`~/bin/ollama`, `~/.ollama/models`, `mahoni01:11435`), dan MinerU v4.
-4. Eksekusi **Tugas 4** (Indexing LightRAG 2-Lapis untuk 3 UU) & **Tugas 5** (Query Skenario) via `sbatch`.
-5. Panduan lengkap **Troubleshooting** (jika muncul `not found`, `Connection refused`, `404 model not found`, dsb.).
+Dokumen ini memandu seluruh proses dari awal sampai akhir (100% via `sbatch` di HPC BRIN Mahameru-AI) untuk **korpus 6 dokumen aktif (tanpa UU 11/2020)**:
+1. Sinkronisasi kode, input PDF (6 dokumen), & data mentah metadata (`input/data_mentah/`) via Git (`git pull origin main`).
+2. Verifikasi 6 file PDF regulasi di `input/` dan `input/perikanan/`.
+3. Aktivasi Conda (`lightrag_env`), verifikasi lokasi Ollama (`~/ollama_local/bin/ollama` / `~/bin/ollama`), dan MinerU v4.
+4. Eksekusi **Indexing LightRAG 2-Lapis (Tahap 0–6 untuk 6 Dokumen)** & **Query Skenario** via `sbatch`.
+5. Panduan lengkap **Troubleshooting**.
 
 ---
 
-## TAHAP 1: Upload Paket Skema & Skrip (`lightrag_2lapis_v1.b64`) ke GitHub Gist
+## TAHAP 1: Tarik Pembaruan Terbaru dari GitHub di HPC
 
-File **`d:\magang brin\lightrag_ragas\lightrag_2lapis_v1.b64`** sudah berisi **16 file lengkap berformat Linux (LF)** (skema YAML, `metadata_regulasi.json`, seluruh skrip `proses/*.py`, `run_lightrag_2lapis.sbatch`, `run_query_scenario.sbatch`, dan `README_LIGHTRAG_2LAPIS.md`) yang dikompres `tar.xz` + dipotong 76 karakter/baris (ukuran sangat ringan ~40–50 KB, **dijamin tidak Error 500** di Gist).
-
-1. Di VS Code laptop Anda, buka **`d:\magang brin\lightrag_ragas\lightrag_2lapis_v1.b64`**.
-2. Tekan **`Ctrl + A`** lalu **`Ctrl + C`**.
-3. Buka **[https://gist.github.com/](https://gist.github.com/)** di browser.
-4. Isi nama file: `lightrag_2lapis_v1.b64`, paste isinya, lalu klik **Create secret gist**.
-5. Klik tombol **Raw** di pojok kanan atas Gist, lalu salin URL Raw dari *address bar* browser Anda.
-
----
-
-## TAHAP 2: Login ke HPC & Pembuatan Folder Kerja (Hulu)
-
-1. Login ke server HPC:
-   ```bash
-   ssh pharjawirya@<alamat-hpc>
-   ```
-2. Cek dulu isi folder `~/task/` agar tidak bentrok dengan folder `ragas_task` atau `lightrag_testing` yang lama:
-   ```bash
-   ls -la ~/task/
-   ```
-3. Buat folder kerja baru khusus LightRAG 2-Lapis (misalnya `~/task/lightrag_2lapis`) beserta subfolder `input/` dan `hasil/`:
-   ```bash
-   mkdir -p ~/task/lightrag_2lapis/input
-   mkdir -p ~/task/lightrag_2lapis/hasil
-   cd ~/task/lightrag_2lapis
-   pwd
-   # Output: /home/pharjawirya/task/lightrag_2lapis
-   ```
-   *(Jika folder `~/task/lightrag_2lapis` sudah pernah ada sebelumnya dan ingin dibersihkan dari file lama, amankan dulu dengan `mkdir -p arsip_lama && mv *.sbatch proses/ arsip_lama/ 2>/dev/null || true`.)*
-
----
-
-## TAHAP 3: Ekstrak Paket Gist ke Folder `~/task/lightrag_2lapis`
-
-Masih di dalam `~/task/lightrag_2lapis`, jalankan perintah ini (perhatikan huruf **`-xJvf`** dengan **`J` besar** untuk `tar.xz`):
+Masuk ke folder repositori Anda di HPC lalu tarik commit terbaru dari branch `main`:
 
 ```bash
-cd ~/task/lightrag_2lapis
-curl -sL "<TEMPEL_URL_RAW_GIST_DI_SINI>" | base64 -d | tar -xJvf -
+cd ~/task/lightrag_2lapis   # atau lokasi clone repo lightrag-2lapisan-indexing Anda
+git pull origin main
 chmod +x *.sbatch proses/*.py
-ls -lh
-ls -lh proses/
 ```
 
-*(Cadangan tanpa Gist: karena ukurannya hanya ~40–50 KB, Anda bisa ketik `cat << 'EOF' | base64 -d | tar -xJvf -`, paste isi `lightrag_2lapis_v1.b64`, Enter, ketik `EOF`, lalu Enter.)*
+Verifikasi seluruh **6 file PDF regulasi** (UU 11/2020 sudah dihapus) dan data mentah metadata tersedia:
 
----
-
-## TAHAP 4: Memasukkan 3 File PDF Regulasi ke `~/task/lightrag_2lapis/input/`
-
-File PDF **tidak** dimasukkan ke Gist karena `UU_Nomor_11_Tahun_2020-compressed.pdf` berukuran ~15 MB (terlalu besar untuk Gist). Masukkan ketiga PDF ke `~/task/lightrag_2lapis/input/` dengan salah satu cara berikut:
-
-- **Cara A (Dari PowerShell Laptop via `scp`):**
-  ```powershell
-  scp "d:\magang brin\lightrag_ragas\input\*.pdf" pharjawirya@<alamat-hpc>:~/task/lightrag_2lapis/input/
-  ```
-- **Cara B (Drag & Drop di VS Code Remote-SSH / MobaXterm):**
-  Tarik ketiga file PDF dari `d:\magang brin\lightrag_ragas\input\` ke `/home/pharjawirya/task/lightrag_2lapis/input/`.
-- **Cara C (Cek jika PDF sudah ada di folder lain di HPC):**
-  ```bash
-  find ~ -name "*45*2009*.pdf" -o -name "*31*2004*.pdf" -o -name "*11*2020*.pdf" 2>/dev/null
-  ```
-
-**Verifikasi kelengkapan 3 PDF di HPC:**
 ```bash
-ls -lh ~/task/lightrag_2lapis/input/
+ls -lh input/*.pdf input/perikanan/*.pdf input/data_mentah/*.txt
 ```
-Pastikan ketiga file ini muncul dan ukurannya tidak 0 byte:
-1. `UU Nomor 31 Tahun 2004.pdf` (~401 KB)
-2. `UU Nomor 45 Tahun 2009.pdf` (~188 KB)
-3. `UU_Nomor_11_Tahun_2020-compressed.pdf` (~15 MB)
 
-*(Bonus Hemat Waktu: Jika Anda sudah punya hasil ekstraksi MinerU v4 `UU Nomor 45 Tahun 2009` dari eksperimen sebelumnya di `~/task/lightrag_testing/data/UU_Nomor_45_Tahun_2009/`, salin ke `~/task/lightrag_2lapis/hasil/mineru_raw/uu_45_2009/` agar MinerU otomatis melewati UU 45/2009!)*
+Pastikan 6 PDF ini muncul dan ukurannya tidak 0 byte:
+1. `input/UU Nomor 31 Tahun 2004.pdf` (`uu/2004/31`)
+2. `input/UU Nomor 45 Tahun 2009.pdf` (`uu/2009/45`)
+3. `input/perikanan/2005permenkp005.pdf` (`permen-kp/2005/5`)
+4. `input/perikanan/Permen KKP Nomor 56 Tahun 2016.pdf` (`permen-kp/2016/56`)
+5. `input/perikanan/UU Darurat Nomor 12 Tahun 1951.pdf` (`uu-drt/1951/12`)
+6. `input/perikanan/UU Nomor 1 Tahun 2023.pdf` (`uu/2023/1`)
+
+*(Catatan: `run_lightrag_2lapis.sbatch` akan otomatis membersihkan artefak lama `uu_11_2020` bila masih tersisa di folder `hasil/`, sementara hasil MinerU `uu_31_2004` & `uu_45_2009` tetap dipertahankan agar otomatis di-skip.)*
 
 ---
 
@@ -119,9 +69,9 @@ sbatch --account=student --partition=a100-short --qos=a100_1gpu --gres=gpu:1 \
 
 ---
 
-## TAHAP 6: Eksekusi Tugas 4 (Indexing LightRAG 2-Lapis 3 UU) via `sbatch`
+## TAHAP 6: Eksekusi Indexing LightRAG 2-Lapis (6 Dokumen) via `sbatch`
 
-Jalankan seluruh 6 tahapan Tugas 4 (Ekstraksi MinerU v4 $\rightarrow$ Lapisan 1 $\rightarrow$ Jangkar Chunk $\rightarrow$ LightRAG Lapisan 2 $\rightarrow$ Penautan $\rightarrow$ Re-Embed Lapisan 1 ke LightRAG) melalui SLURM:
+Jalankan seluruh tahapan (Tahap 0 Kompilasi Metadata $\rightarrow$ Tahap 1 Ekstraksi MinerU v4 $\rightarrow$ Tahap 2 Lapisan 1 $\rightarrow$ Tahap 3 Jangkar Chunk $\rightarrow$ Tahap 4 LightRAG Lapisan 2 $\rightarrow$ Tahap 5 Penautan $\rightarrow$ Tahap 6 Re-Embed Lapisan 1 ke LightRAG) melalui SLURM:
 
 ```bash
 cd ~/task/lightrag_2lapis
@@ -135,7 +85,7 @@ tail -f lightrag_2lapis_<JOB_ID>.log
 ```
 *(Tekan `Ctrl + C` untuk keluar dari `tail -f` tanpa mematikan job).*
 
-Setelah selesai (`[SELESAI] Pipeline Indexing LightRAG 2-Lapis (3 UU) Selesai 100%!`), periksa laporan audit:
+Setelah selesai (`[SELESAI] Pipeline Indexing LightRAG 2-Lapis (6 Dokumen) Selesai 100%!`), periksa laporan audit:
 ```bash
 cat hasil/lapisan1/laporan_validasi_lapisan1.md
 cat hasil/graf_gabungan/laporan_penautan.md

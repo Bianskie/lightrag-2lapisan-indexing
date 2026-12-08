@@ -3,10 +3,13 @@
 index_layer2_hpc.py
 ===================
 Engine Indexing LightRAG Lapisan 2 (Gemma 4:12B `think: false` + BGE-M3) untuk
-Arsitektur Knowledge Graph 2-Lapis Hirarki — Tugas 4 Pabian (3 Dokumen UU Perikanan):
-  1. UU Nomor 31 Tahun 2004 (uu/2004/31)
-  2. UU Nomor 45 Tahun 2009 (uu/2009/45)
-  3. UU Nomor 11 Tahun 2020 Pasal 27 (uu/2020/11)
+Arsitektur Knowledge Graph 2-Lapis Hirarki — 6 Dokumen Korpus Aktif (Tanpa UU 11/2020):
+  1. UU Nomor 31 Tahun 2004 (uu/2004/31 — Induk UU Perikanan)
+  2. UU Nomor 45 Tahun 2009 (uu/2009/45 — Perubahan atas UU 31/2004)
+  3. Permen KP Nomor PER.05/MEN/2005 (permen-kp/2005/5 — Tindakan Karantina Ikan)
+  4. Permen KKP Nomor 56 Tahun 2016 (permen-kp/2016/56 — Larangan Penangkapan/Pengeluaran Lobster, Kepiting, Rajungan)
+  5. UU Darurat Nomor 12 Tahun 1951 (uu-drt/1951/12 — Senjata Api & Bahan Peledak)
+  6. UU Nomor 1 Tahun 2023 (uu/2023/1 — Kitab Undang-Undang Hukum Pidana / KUHP)
 
 Fitur Utama:
   - Menggantikan skrip MiniRAG (dan file HTML korup) dengan engine **LightRAG (`lightrag-hku`)**
@@ -125,7 +128,7 @@ async def embedding_func(texts: List[str]) -> np.ndarray:
 
 
 def load_anchored_chunks(chunk_files: List[str]) -> List[Dict[str, Any]]:
-    """Memuat seluruh chunk berjangkar dari 3 dokumen dan menyaring hanya `lapisan2 == True`."""
+    """Memuat seluruh chunk berjangkar dari dokumen korpus dan menyaring hanya `lapisan2 == True`."""
     selected: List[Dict[str, Any]] = []
     skipped = 0
     for cf in chunk_files:
@@ -262,12 +265,12 @@ async def run_indexing(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Engine Indexing LightRAG Lapisan 2 (3 UU Perikanan — Tugas 4 Pabian)")
+    ap = argparse.ArgumentParser(description="Engine Indexing LightRAG Lapisan 2 (6 Dokumen Korpus — LightRAG 2-Lapis)")
     ap.add_argument(
         "--chunks",
         action="append",
         required=True,
-        help="Path file JSON chunk berjangkar dari kepala_chunk.py (boleh diulang untuk 3 dokumen UU).",
+        help="Path file JSON chunk berjangkar dari kepala_chunk.py (boleh diulang untuk seluruh dokumen korpus).",
     )
     ap.add_argument(
         "--working-dir",
@@ -276,7 +279,7 @@ def main() -> None:
     )
     ap.add_argument(
         "--mapped-chunks-out",
-        default="../hasil/chunks_berjangkar/chunks_all_3uu_mapped.json",
+        default="../hasil/chunks_berjangkar/chunks_all_6doc_mapped.json",
         help="Output JSON gabungan chunk berjangkar terpetakan ke chunk-<md5> LightRAG untuk tautkan_layer_hirarki.py.",
     )
     args = ap.parse_args()

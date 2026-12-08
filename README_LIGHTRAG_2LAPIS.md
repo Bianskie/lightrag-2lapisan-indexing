@@ -1,34 +1,40 @@
-# LightRAG 2-Lapis Hirarki V1
+# LightRAG 2-Lapis Hirarki V1 (Korpus 6 Dokumen Regulasi)
 
-Dokumentasi implementasi **Knowledge Graph 2-Lapis Hirarki V1 berbasis LightRAG (`lightrag-hku`)** dengan ekstraktor **MinerU v4**, LLM **Gemma 4:12B (`think: false`)**, dan Embedding **BGE-M3 (`bge-m3:latest`)** untuk memenuhi **Tugas 4 dan Tugas 5 Pabian**:
+Dokumentasi implementasi **Knowledge Graph 2-Lapis Hirarki V1 berbasis LightRAG (`lightrag-hku`)** dengan ekstraktor **MinerU v4**, LLM **Gemma 4:12B (`think: false`)**, dan Embedding **BGE-M3 (`bge-m3:latest`)**:
 
-- **Tugas 4:** Pembangunan indeks graph **LightRAG** dengan 2 tahapan:
-  1. **Lapisan 1 (Graf Relasi Regulasi):** Dibangun secara deterministik oleh kode dari metadata JDIH BPK (`metadata_regulasi.json`), ontologi `skema_relasi_regulasi.yaml` v1.2, serta naskah 3 dokumen perundangan.
-  2. **Lapisan 2 (Graf Konten Norma berbasis LightRAG):** Diekstrak oleh **LightRAG** (Gemma 4:12B + BGE-M3) menggunakan **3 dokumen**:
-     - `UU Nomor 31 Tahun 2004` (`uu/2004/31` — UU Induk Perikanan)
-     - `UU Nomor 45 Tahun 2009` (`uu/2009/45` — UU Perubahan Perikanan)
-     - `UU Nomor 11 Tahun 2020` (`uu/2020/11` — Omnibus Cipta Kerja, khusus **Pasal 27** sektor Perikanan)
+- **Indexing 2-Lapis (6 Dokumen Korpus Aktif — Tanpa UU 11/2020):**
+  1. **Lapisan 1 (Graf Relasi Regulasi):** Dibangun secara deterministik dari kompilasi otomatis metadata JDIH BPK (`input/data_mentah/*.txt` + fallback terverifikasi $\rightarrow$ `hasil/metadata_regulasi.json`), ontologi `skema_relasi_regulasi.yaml` v1.2, serta naskah 6 dokumen perundangan.
+  2. **Lapisan 2 (Graf Konten Norma berbasis LightRAG):** Diekstrak oleh **LightRAG** (Gemma 4:12B + BGE-M3) menggunakan **6 dokumen**:
+     - `input/UU Nomor 31 Tahun 2004.pdf` (`uu/2004/31` — UU Induk Perikanan)
+     - `input/UU Nomor 45 Tahun 2009.pdf` (`uu/2009/45` — UU Perubahan atas UU 31/2004)
+     - `input/perikanan/2005permenkp005.pdf` (`permen-kp/2005/5` — Permen KP Nomor PER.05/MEN/2005 tentang Tindakan Karantina Ikan)
+     - `input/perikanan/Permen KKP Nomor 56 Tahun 2016.pdf` (`permen-kp/2016/56` — Larangan Penangkapan/Pengeluaran Lobster, Kepiting, Rajungan)
+     - `input/perikanan/UU Darurat Nomor 12 Tahun 1951.pdf` (`uu-drt/1951/12` — Senjata Api & Bahan Peledak)
+     - `input/perikanan/UU Nomor 1 Tahun 2023.pdf` (`uu/2023/1` — Kitab Undang-Undang Hukum Pidana / KUHP)
   3. **Penautan & Re-Indexing Embedding:** Menggabungkan Lapisan 1 + Lapisan 2 menjadi `gabungan.graphml` dan menanamkan ulang vektor node Lapisan 1 (`entitas_baru_embed.json`) ke `vdb_entities.json` LightRAG.
-- **Tugas 5:** Menjalankan **LightRAG 2-Lapis** dengan input **pertanyaan skenario** (`Background_Scenario` + `Question`) hingga menghasilkan output jawaban chatbot/LLM (`Answer`) beserta konteks retrieval (`Context`) yang siap disambungkan ke evaluasi RAGAS di tahap berikutnya.
+- **Query Skenario:** Menjalankan **LightRAG 2-Lapis** dengan input **pertanyaan skenario** (`Background_Scenario` + `Question`) hingga menghasilkan output jawaban chatbot/LLM (`Answer`) beserta konteks retrieval (`Context`) yang siap dievaluasi dengan RAGAS.
 
 ---
 
-## 1. Alur Pipeline 2-Lapis LightRAG (6 Tahap Indexing + Query Skenario)
+## 1. Alur Pipeline 2-Lapis LightRAG (Tahap 0–6 Indexing + Query Skenario)
 
 ```text
-input/ (3 PDF: UU 31/2004, UU 45/2009, UU 11/2020)
+input/ (6 PDF di input/ & input/perikanan/) + input/data_mentah/ (*.txt JDIH BPK)
+   │
+   ▼ [Tahap 0] proses/kompilasi_metadata.py
+hasil/metadata_regulasi.json (otomatis, tanpa mengubah proses/metadata_regulasi.json)
    │
    ▼ [Tahap 1] proses/extract_and_chunk_3uu.py (MinerU v4 di GPU A100)
 hasil/mineru_raw/ + hasil/teks_md/*.md + hasil/chunks_mentah/chunks_*.json
    │
-   ▼ [Tahap 2] proses/graf_relasi_uu_asli.py (+ metadata_regulasi.json)
+   ▼ [Tahap 2] proses/graf_relasi_uu_asli.py (+ hasil/metadata_regulasi.json)
 hasil/lapisan1/ (lapisan1.graphml, lapisan1.json, jangkar.json)
    │
-   ▼ [Tahap 3] proses/kepala_chunk.py
-hasil/chunks_berjangkar/ (chunks_uu31, chunks_uu45, chunks_uu11_pasal27)
+   ▼ [Tahap 3] proses/kepala_chunk.py (untuk 6 dokumen)
+hasil/chunks_berjangkar/ (chunks_*_berjangkar.json)
    │
    ▼ [Tahap 4] proses/index_layer2_hpc.py (LightRAG + prompt_lightrag_layer2_v1.py + Gemma 4:12B)
-hasil/storage_lightrag_lapisan2/ + chunks_all_3uu_mapped.json
+hasil/storage_lightrag_lapisan2/ + chunks_all_6doc_mapped.json
    │
    ▼ [Tahap 5] proses/tautkan_layer_hirarki.py
 hasil/graf_gabungan/ (gabungan.graphml, entitas_baru_embed.json, laporan_penautan.md)
@@ -36,41 +42,39 @@ hasil/graf_gabungan/ (gabungan.graphml, entitas_baru_embed.json, laporan_penauta
    ▼ [Tahap 6] proses/sync_gabungan_to_lightrag.py
 hasil/storage_lightrag_2lapis/  <-- Storage Final LightRAG 2-Lapis (GraphML + VDB BGE-M3)
    │
-   ▼ [Tugas 5] proses/query_lightrag_scenario.py (Mode Tunggal CLI atau Mode Batch CSV)
+   ▼ [Query] proses/query_lightrag_scenario.py (Mode Tunggal CLI atau Mode Batch CSV)
 hasil/hasil_query_lightrag_2lapis.csv (Question, Background_Scenario, Ground_Truth, Answer, Context)
 ```
 
 ---
 
-## 2. Daftar Perubahan & File Baru yang Ditambahkan
+## 2. Daftar Skrip & Peran Masing-Masing
 
-| File | Status | Fungsi & Penyesuaian |
-| :--- | :---: | :--- |
-| `proses/extract_and_chunk_3uu.py` | **BARU** | Mengekstrak 3 PDF di `input/` menggunakan **MinerU v4** (`mineru-kit` / `mineru`, GPU A100) ke `hasil/mineru_raw/`, otomatis mengisolasi **Pasal 27** (sektor Perikanan) dari UU 11/2020 ke `hasil/teks_md/`, lalu memecahnya menjadi chunk ~512 token ber-header pasal kanonik kompatibel `kepala_chunk.py`. |
-| `proses/graf_relasi_uu_asli.py` | **DIPERBARUI** | Mengaktifkan metode **`parse_induk()`** yang sebelumnya belum diaktifkan, sehingga naskah asli `UU Nomor 31 Tahun 2004` (`uu/2004/31`) kini diparsing penuh menjadi node `Pasal` & `VersiPasal` asli sebelum ditimpa versi perubahan `UU 45/2009` dan `UU 11/2020`. |
-| `proses/prompt_lightrag_layer2_v1.py` | **BARU** | Prompt LightRAG 2-Lapis **V1** (`v1.0-lightrag-2lapis`) yang mengadaptasi ontologi 2-Lapis (`skema_relasi_regulasi.yaml` v1.2) ke format tuple native **LightRAG (`lightrag-hku`)**: 8 jenis entitas, aturan jangkar Lapisan 1, 18 kata kunci relasi skema, contoh 3 UU, dan `rag_response` multi-versi. |
-| `proses/index_layer2_hpc.py` | **DIGANTI TOTAL** | File sebelumnya berupa halaman HTML GitHub korup (455 KB). Diganti total dengan engine **LightRAG (`lightrag-hku`)** V1 + Gemma 4:12B (`think: false`, `NUM_CTX=16384`, `NUM_PREDICT=3072`, `CONCURRENCY=1`, 5x retry) + pemetaan otomatis `chunk-<md5>` -> `versi_id` (`chunks_all_3uu_mapped.json`) agar 100% cocok dengan `tautkan_layer_hirarki.py`. |
-| `proses/sync_gabungan_to_lightrag.py` | **BARU** | Memasang `gabungan.graphml` ke storage final `hasil/storage_lightrag_2lapis/` dan melakukan re-indexing vektor (`vdb_entities.json`) untuk seluruh node Lapisan 1 dari `entitas_baru_embed.json` menggunakan `bge-m3:latest`. |
-| `proses/query_lightrag_scenario.py` | **BARU** | Implementasi **Tugas 5**: Menjalankan query LightRAG 2-Lapis (`mode="mix"`, `top_k=6`, `chunk_top_k=25`, `max_total_tokens=7000`, `NUM_CTX=12288`) untuk input skenario tunggal maupun batch CSV (`Background_Scenario` + `Question` -> `Answer` + `Context`). |
-| `run_lightrag_2lapis.sbatch` | **BARU** | Skrip SLURM HPC A100 untuk menjalankan seluruh 6 tahapan **Tugas 4** otomatis dalam 1 job `sbatch`. |
-| `run_query_scenario.sbatch` | **BARU** | Skrip SLURM HPC A100 untuk menjalankan **Tugas 5** (uji skenario tunggal maupun batch CSV) via `sbatch`. |
+| File | Fungsi & Penyesuaian |
+| :--- | :--- |
+| `proses/parsing_link_jdih.py` | Parser halaman salinan JDIH BPK (`.txt`). Mendukung normalisasi ID `UU`, `UUDrt`/`UU Darurat` (`uu-drt`), dan `Permen KKP`/`Permen KP` (`permen-kp`). |
+| `proses/kompilasi_metadata.py` | Mengompilasi `input/data_mentah/*.txt` menjadi `hasil/metadata_regulasi.json` untuk 6 dokumen aktif (tanpa UU 11/2020), lengkap dengan deteksi ketidakcocokan isi `.txt` dan fallback metadata terverifikasi. |
+| `proses/extract_and_chunk_3uu.py` | Mengekstrak 6 PDF di `input/` dan `input/perikanan/` menggunakan **MinerU v4** (`mineru-kit` / `mineru`, GPU A100) ke `hasil/mineru_raw/`, membersihkan Markdown ke `hasil/teks_md/`, dan melakukan pra-chunking ~512 token ber-header pasal kanonik ke `hasil/chunks_mentah/`. |
+| `proses/graf_relasi_uu_asli.py` | Membangun graf Lapisan 1 dari `hasil/metadata_regulasi.json` dan 6 naskah Markdown. Mendukung multi-regulasi induk mandiri (`uu/2004/31`, `permen-kp/2005/5`, `permen-kp/2016/56`, `uu-drt/1951/12`, `uu/2023/1`) serta peraturan perubahan (`uu/2009/45`). |
+| `proses/kepala_chunk.py` | Menyuntikkan header jangkar `VersiPasal` Lapisan 1 ke seluruh chunk 6 dokumen. |
+| `proses/prompt_lightrag_layer2_v1.py` | Prompt LightRAG 2-Lapis V1 (`v1.0-lightrag-2lapis`) yang diperbarui untuk korpus 6 dokumen (tanpa UU 11/2020) dengan contoh ekstraksi UU Perikanan & Permen KKP 56/2016. |
+| `proses/index_layer2_hpc.py` | Engine **LightRAG (`lightrag-hku`)** Lapisan 2 (Gemma 4:12B `think: false` + BGE-M3) + pemetaan `chunk-<md5>` $\rightarrow$ `versi_id` (`chunks_all_6doc_mapped.json`). |
+| `proses/tautkan_layer_hirarki.py` | Menautkan graf Lapisan 2 ke Lapisan 1 menjadi `gabungan.graphml` & `entitas_baru_embed.json`. |
+| `proses/sync_gabungan_to_lightrag.py` | Memasang `gabungan.graphml` ke `hasil/storage_lightrag_2lapis/` dan re-embed seluruh node Lapisan 1 ke `vdb_entities.json`. |
+| `run_lightrag_2lapis.sbatch` | Skrip SLURM HPC A100 untuk menjalankan seluruh Tahap 0–6 otomatis dalam 1 job `sbatch` (termasuk pembersihan otomatis artefak lama UU 11/2020). |
+| `run_query_scenario.sbatch` | Skrip SLURM HPC A100 untuk menjalankan query skenario tunggal maupun batch CSV via `sbatch`. |
 
 ---
 
-## 3. Cara Menjalankan di Server HPC (100% via `sbatch`)
+## 3. Cara Menjalankan di Server HPC (via `git pull` + `sbatch`)
 
-1. **Upload folder `lightrag_ragas/` ke HPC** (misal ke `~/task/lightrag_ragas/`), lalu rapikan format baris & izin file:
+1. **Tarik pembaruan terbaru dari GitHub di HPC:**
    ```bash
-   cd ~/task/lightrag_ragas
-   sed -i 's/\r$//' *.sbatch proses/*.py
+   cd ~/task/lightrag_2lapis   # sesuaikan dengan folder repo Anda di HPC
+   git pull origin main
    chmod +x *.sbatch proses/*.py
    ```
-2. **Pastikan `mineru[core]>=4.0.0`, `pymupdf`, dan dependensi pendukung terpasang di `lightrag_env`** (jalankan via `sbatch` jika belum ada):
-   ```bash
-   sbatch --account=student --partition=a100-short --qos=a100_1gpu --gres=gpu:1 \
-     --wrap="source ~/miniconda3/etc/profile.d/conda.sh && conda activate lightrag_env && pip install -q 'mineru[core]>=4.0.0' pymupdf pyyaml tiktoken pandas tqdm httpx"
-   ```
-3. **Jalankan Tugas 4 (Indexing LightRAG 2-Lapis untuk 3 UU) via `sbatch`:**
+2. **Jalankan Indexing LightRAG 2-Lapis (6 Dokumen) via `sbatch`:**
    ```bash
    sbatch run_lightrag_2lapis.sbatch
    ```
@@ -80,21 +84,14 @@ hasil/hasil_query_lightrag_2lapis.csv (Question, Background_Scenario, Ground_Tru
    cat hasil/lapisan1/laporan_validasi_lapisan1.md
    cat hasil/graf_gabungan/laporan_penautan.md
    ```
-4. **Jalankan Tugas 5 (Query LightRAG 2-Lapis pada Pertanyaan Skenario) via `sbatch`:**
-   - **Uji 1 pertanyaan skenario default:**
-     ```bash
-     sbatch run_query_scenario.sbatch
-     ```
-   - **Jalankan batch CSV pertanyaan skenario** (misal menggunakan CSV `Scenario-Perikanan-QA` yang disalin ke `input/`):
-     ```bash
-     # Uji coba 3 baris dulu:
-     sbatch run_query_scenario.sbatch input/perikanan_federated_eval_gemma3judge.csv hasil/test_qa_lightrag.csv 3
-
-     # Jalankan 100 baris penuh:
-     sbatch run_query_scenario.sbatch input/perikanan_federated_eval_gemma3judge.csv hasil/hasil_query_lightrag_2lapis.csv
-     ```
-5. *(Opsional)* **Buat Visualisasi Graf Interaktif HTML** dari `gabungan.graphml`:
+3. **Jalankan Query LightRAG 2-Lapis pada Pertanyaan Skenario via `sbatch`:**
    ```bash
-   sbatch --account=student --partition=a100-short --qos=a100_1gpu --gres=gpu:1 \
-     --wrap="source ~/miniconda3/etc/profile.d/conda.sh && conda activate lightrag_env && python proses/generate_html_graph.py --input hasil/graf_gabungan/gabungan.graphml --output hasil/graf_gabungan/visualisasi_lightrag_2lapis.html"
+   # Uji 1 pertanyaan skenario default:
+   sbatch run_query_scenario.sbatch
+
+   # Uji coba 3 baris CSV:
+   sbatch run_query_scenario.sbatch input/perikanan_federated_eval_gemma3judge.csv hasil/test_qa_lightrag.csv 3
+
+   # Jalankan batch penuh:
+   sbatch run_query_scenario.sbatch input/perikanan_federated_eval_gemma3judge.csv hasil/hasil_query_lightrag_2lapis.csv
    ```

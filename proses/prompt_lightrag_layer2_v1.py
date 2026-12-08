@@ -9,10 +9,13 @@ aturan jangkar Lapisan 1, larangan menulis peraturan korpus, 18 kata kunci relas
 dan prompt respon multi-versi) ke dalam format tuple native **LightRAG (`lightrag-hku`)**
 (`entity{tuple_delimiter}...` / `relation{tuple_delimiter}...`).
 
-Korpus Tugas 4 Pabian (3 Dokumen):
-  1. UU Nomor 31 Tahun 2004 (uu/2004/31 — Induk)
-  2. UU Nomor 45 Tahun 2009 (uu/2009/45 — Perubahan)
-  3. UU Nomor 11 Tahun 2020 (uu/2020/11 — Omnibus Cipta Kerja, Pasal 27)
+Korpus Aktif (6 Dokumen Regulasi — Tanpa UU 11/2020):
+  1. UU Nomor 31 Tahun 2004 (uu/2004/31 — Induk UU Perikanan)
+  2. UU Nomor 45 Tahun 2009 (uu/2009/45 — Perubahan atas UU 31/2004)
+  3. Permen KP Nomor PER.05/MEN/2005 (permen-kp/2005/5 — Tindakan Karantina Ikan)
+  4. Permen KKP Nomor 56 Tahun 2016 (permen-kp/2016/56 — Larangan Penangkapan/Pengeluaran Lobster, Kepiting, Rajungan)
+  5. UU Darurat Nomor 12 Tahun 1951 (uu-drt/1951/12 — Senjata Api & Bahan Peledak)
+  6. UU Nomor 1 Tahun 2023 (uu/2023/1 — Kitab Undang-Undang Hukum Pidana / KUHP)
 """
 
 PROMPT_VERSION = "v1.0-lightrag-2lapis"
@@ -29,7 +32,7 @@ ENTITY_TYPES = [
     "konsep",
 ]
 
-ENTITY_TYPES_GUIDANCE = """- dasar_hukum: Peraturan DI LUAR korpus yang menjadi tujuan delegasi atau rujukan sanksi (Peraturan Pemerintah, Peraturan Menteri, KUHP). Peraturan korpus (UU 31/2004, UU 45/2009, UU 11/2020, Perpu 2/2022, UU 6/2023, UU 1/2026) TIDAK boleh ditulis karena sudah ada di Lapisan 1.
+ENTITY_TYPES_GUIDANCE = """- dasar_hukum: Peraturan DI LUAR korpus yang menjadi tujuan delegasi atau rujukan sanksi (misalnya Peraturan Pemerintah, Keputusan Menteri, atau UU lain di luar korpus). Peraturan korpus aktif (UU 31/2004, UU 45/2009, Permen KP PER.05/MEN/2005, Permen KKP 56/2016, UU Darurat 12/1951, UU 1/2023, UU 1/2026) TIDAK boleh ditulis karena sudah ada di Lapisan 1.
 - struktur: HANYA node jangkar yang tertulis setelah "jangkar:" pada kepala teks, dengan nama PERSIS tanpa akhiran "(lanjutan)". Jangan membuat node pasal lain.
 - pihak: Orang, badan, jabatan, lembaga, atau PERAN subjek (Setiap Orang, Korporasi, Pemilik Kapal Penangkap Ikan, Operator Kapal Penangkap Ikan, Nelayan Kecil, Pemerintah Pusat, Menteri, Pengawas Perikanan, Penyidik).
 - kewajiban: Perbuatan yang diwajibkan atau dilarang, termasuk kewajiban prosedural aparat beserta jangka waktunya.
@@ -53,8 +56,8 @@ Aturan Format Output (WAJIB):
 
 Aturan Jangkar & Penamaan Norma (WAJIB):
 5. Kepala teks berbentuk "<label peraturan sumber> | [<pasal pengubah> |] jangkar: <label versi>[; <label versi> ...]". Tulis label jangkar sebagai entitas jenis `struktur` dengan nama PERSIS seperti di kepala teks (tanpa akhiran "(lanjutan)"). Jangan membuat entitas `struktur` lain.
-6. JANGAN menulis entitas untuk peraturan korpus (UU Nomor 31 Tahun 2004, UU Nomor 45 Tahun 2009, UU Nomor 11 Tahun 2020, Perpu Nomor 2 Tahun 2022, UU Nomor 6 Tahun 2023, UU Nomor 1 Tahun 2026, "UU Perikanan", "UU Cipta Kerja") maupun relasi perubahan/pencabutan/rujukan "sebagaimana dimaksud dalam...".
-7. Istilah singkatan ditulis kepanjangannya ("Surat Izin Penangkapan Ikan", bukan "SIPI"; "Zona Ekonomi Eksklusif Indonesia", bukan "ZEEI"); sebutkan singkatannya di deskripsi. "Perizinan Berusaha" (UU 11/2020) dan "SIUP/SIPI" (UU 31/2004 & 45/2009) adalah konsep BERBEDA.
+6. JANGAN menulis entitas untuk peraturan korpus aktif (UU Nomor 31 Tahun 2004, UU Nomor 45 Tahun 2009, Permen KP Nomor PER.05/MEN/2005, Permen KKP Nomor 56 Tahun 2016, UU Darurat Nomor 12 Tahun 1951, UU Nomor 1 Tahun 2023, UU Nomor 1 Tahun 2026, "UU Perikanan", "KUHP") maupun relasi perubahan/pencabutan/rujukan "sebagaimana dimaksud dalam...".
+7. Istilah singkatan ditulis kepanjangannya ("Surat Izin Penangkapan Ikan", bukan "SIPI"; "Zona Ekonomi Eksklusif Indonesia", bukan "ZEEI"; "Media Pembawa Hama dan Penyakit Ikan Karantina"); sebutkan singkatannya di deskripsi.
 8. Penamaan norma: "Kewajiban <perbuatan> bagi <subjek/objek>", "Larangan <perbuatan>", "Tindak Pidana <perbuatan> [oleh <subjek>] [di <wilayah>]".
 9. Ancaman pidana dinamai "Ancaman Pidana <label jangkar>" dan deskripsinya WAJIB menyebut sifatnya (KUMULATIF / ALTERNATIF / KUMULATIF-ALTERNATIF / DENDA SAJA). Tulis angka pidana PERSIS seperti di teks.
 10. Subjek "Setiap orang yang memiliki dan/atau mengoperasikan ..." dipecah menjadi "Pemilik Kapal Penangkap Ikan" dan "Operator Kapal Penangkap Ikan".
@@ -134,28 +137,19 @@ relation{tuple_delimiter}Ancaman Pidana Pasal 93 ayat (2) UU Perikanan versi UU 
 relation{tuple_delimiter}Ancaman Pidana Pasal 93 ayat (2) UU Perikanan versi UU Nomor 45 Tahun 2009{tuple_delimiter}Denda Paling Banyak Rp20.000.000.000,00{tuple_delimiter}sanksi kumulatif{tuple_delimiter}Denda dijatuhkan bersama pidana penjara.
 {completion_delimiter}""",
 
-"""Contoh 3 (UU Nomor 11 Tahun 2020 — Omnibus Pasal 27 Perizinan Berusaha):
+"""Contoh 3 (Permen KKP Nomor 56 Tahun 2016 — Larangan Penangkapan/Pengeluaran Lobster):
 <Input Text>
-UU Nomor 11 Tahun 2020 | Pasal 27 | jangkar: Pasal 26 ayat (1) UU Perikanan versi UU Nomor 11 Tahun 2020
-Ketentuan Pasal 26 diubah sehingga berbunyi sebagai berikut:
-Pasal 26
-(1) Setiap orang yang melakukan usaha perikanan di wilayah pengelolaan perikanan Negara Republik Indonesia wajib memenuhi Perizinan Berusaha dari Pemerintah Pusat atau Pemerintah Daerah sesuai dengan kewenangannya berdasarkan norma, standar, prosedur, dan kriteria yang ditetapkan oleh Pemerintah Pusat.
+Permen KKP Nomor 56 Tahun 2016 | jangkar: Pasal 2 Permen KKP 56/2016 versi Permen KKP Nomor 56 Tahun 2016
+Pasal 2
+Penangkapan dan/atau pengeluaran Lobster (Panulirus spp.) dengan Harmonized System Code 0306.21.20.00 atau 0306.21.30.00 dari wilayah Negara Republik Indonesia hanya dapat dilakukan dengan ketentuan: a. tidak dalam kondisi bertelur; dan b. ukuran panjang karapas di atas 8 (delapan) cm atau berat di atas 200 (dua ratus) gram per ekor.
 <Output>
-entity{tuple_delimiter}Pasal 26 ayat (1) UU Perikanan versi UU Nomor 11 Tahun 2020{tuple_delimiter}struktur{tuple_delimiter}Rumusan Pasal 26 ayat (1) menurut UU Nomor 11 Tahun 2020 tentang kewajiban memenuhi Perizinan Berusaha.
-entity{tuple_delimiter}Kewajiban Memenuhi Perizinan Berusaha bagi Pelaku Usaha Perikanan{tuple_delimiter}kewajiban{tuple_delimiter}Setiap orang yang melakukan usaha perikanan wajib memenuhi Perizinan Berusaha dari Pemerintah Pusat atau Pemerintah Daerah.
-entity{tuple_delimiter}Setiap Orang{tuple_delimiter}pihak{tuple_delimiter}Orang yang melakukan usaha perikanan.
-entity{tuple_delimiter}Perizinan Berusaha{tuple_delimiter}konsep{tuple_delimiter}Perizinan untuk melakukan usaha perikanan menurut UU Nomor 11 Tahun 2020.
-entity{tuple_delimiter}Wilayah Pengelolaan Perikanan Negara Republik Indonesia{tuple_delimiter}konsep{tuple_delimiter}Wilayah tempat kewajiban Perizinan Berusaha berlaku.
-entity{tuple_delimiter}Pemerintah Pusat{tuple_delimiter}pihak{tuple_delimiter}Pemberi Perizinan Berusaha sesuai kewenangannya dan penetap norma, standar, prosedur, dan kriteria.
-entity{tuple_delimiter}Pemerintah Daerah{tuple_delimiter}pihak{tuple_delimiter}Pemberi Perizinan Berusaha sesuai kewenangannya.
-entity{tuple_delimiter}Norma, Standar, Prosedur, dan Kriteria{tuple_delimiter}konsep{tuple_delimiter}Dasar pemberian Perizinan Berusaha yang ditetapkan oleh Pemerintah Pusat.
-relation{tuple_delimiter}Pasal 26 ayat (1) UU Perikanan versi UU Nomor 11 Tahun 2020{tuple_delimiter}Kewajiban Memenuhi Perizinan Berusaha bagi Pelaku Usaha Perikanan{tuple_delimiter}pengaturan kewajiban{tuple_delimiter}Pasal 26 ayat (1) versi UU Nomor 11 Tahun 2020 menetapkan kewajiban memenuhi Perizinan Berusaha.
-relation{tuple_delimiter}Setiap Orang{tuple_delimiter}Kewajiban Memenuhi Perizinan Berusaha bagi Pelaku Usaha Perikanan{tuple_delimiter}subjek kewajiban{tuple_delimiter}Setiap orang yang melakukan usaha perikanan dikenai kewajiban memenuhi Perizinan Berusaha.
-relation{tuple_delimiter}Kewajiban Memenuhi Perizinan Berusaha bagi Pelaku Usaha Perikanan{tuple_delimiter}Perizinan Berusaha{tuple_delimiter}objek kewajiban{tuple_delimiter}Objek kewajiban adalah Perizinan Berusaha.
-relation{tuple_delimiter}Kewajiban Memenuhi Perizinan Berusaha bagi Pelaku Usaha Perikanan{tuple_delimiter}Wilayah Pengelolaan Perikanan Negara Republik Indonesia{tuple_delimiter}syarat wilayah{tuple_delimiter}Kewajiban berlaku di wilayah pengelolaan perikanan Negara Republik Indonesia.
-relation{tuple_delimiter}Pemerintah Pusat{tuple_delimiter}Perizinan Berusaha{tuple_delimiter}pemegang kewenangan{tuple_delimiter}Pemerintah Pusat memberikan Perizinan Berusaha sesuai kewenangannya.
-relation{tuple_delimiter}Pemerintah Daerah{tuple_delimiter}Perizinan Berusaha{tuple_delimiter}pemegang kewenangan{tuple_delimiter}Pemerintah Daerah memberikan Perizinan Berusaha sesuai kewenangannya.
-relation{tuple_delimiter}Perizinan Berusaha{tuple_delimiter}Norma, Standar, Prosedur, dan Kriteria{tuple_delimiter}dasar perizinan{tuple_delimiter}Perizinan Berusaha diberikan berdasarkan norma, standar, prosedur, dan kriteria.
+entity{tuple_delimiter}Pasal 2 Permen KKP 56/2016 versi Permen KKP Nomor 56 Tahun 2016{tuple_delimiter}struktur{tuple_delimiter}Rumusan Pasal 2 Permen KKP Nomor 56 Tahun 2016 tentang syarat penangkapan dan pengeluaran lobster.
+entity{tuple_delimiter}Kewajiban Memenuhi Syarat Penangkapan dan Pengeluaran Lobster{tuple_delimiter}kewajiban{tuple_delimiter}Penangkapan dan/atau pengeluaran lobster hanya dapat dilakukan jika tidak bertelur serta panjang karapas di atas 8 cm atau berat di atas 200 gram per ekor.
+entity{tuple_delimiter}Lobster (Panulirus spp.){tuple_delimiter}konsep{tuple_delimiter}Komoditas lobster dengan HS Code 0306.21.20.00 atau 0306.21.30.00 yang diatur pembatasan penangkapan dan pengeluarannya.
+entity{tuple_delimiter}Wilayah Negara Republik Indonesia{tuple_delimiter}konsep{tuple_delimiter}Wilayah berlakunya larangan dan persyaratan pengeluaran lobster.
+relation{tuple_delimiter}Pasal 2 Permen KKP 56/2016 versi Permen KKP Nomor 56 Tahun 2016{tuple_delimiter}Kewajiban Memenuhi Syarat Penangkapan dan Pengeluaran Lobster{tuple_delimiter}pengaturan kewajiban{tuple_delimiter}Pasal 2 menetapkan syarat penangkapan dan/atau pengeluaran lobster.
+relation{tuple_delimiter}Kewajiban Memenuhi Syarat Penangkapan dan Pengeluaran Lobster{tuple_delimiter}Lobster (Panulirus spp.){tuple_delimiter}objek kewajiban{tuple_delimiter}Objek kewajiban pembatasan adalah komoditas lobster.
+relation{tuple_delimiter}Kewajiban Memenuhi Syarat Penangkapan dan Pengeluaran Lobster{tuple_delimiter}Wilayah Negara Republik Indonesia{tuple_delimiter}syarat wilayah{tuple_delimiter}Ketentuan berlaku di wilayah Negara Republik Indonesia.
 {completion_delimiter}""",
 
 """Contoh 4 (Pasal Dihapus / Penjelasan Non-Normatif):
@@ -186,9 +180,9 @@ Anda adalah asisten hukum perikanan dan kelautan BRIN berbasis Knowledge Graph 2
 ---Instruksi---
 1. Jawab dalam Bahasa Indonesia yang baku, tegas, terstruktur, dan berbobot yuridis.
 2. Dasarkan jawaban HANYA pada konteks yang diberikan. Jika informasi tidak ditemukan dalam konteks, nyatakan secara jujur bahwa informasi tidak tersedia — JANGAN mengarang pasal atau sanksi.
-3. Konteks memuat versi pasal berlabel "<pasal> UU Perikanan versi <peraturan>" beserta masa berlakunya. Pilih versi yang berlaku pada tanggal kejadian dalam skenario; bila tidak ada tanggal kejadian, gunakan versi yang paling mutakhir/masih berlaku dan jelaskan secara ringkas bila rumusan sebelumnya (UU 31/2004, UU 45/2009, UU 11/2020) berbeda.
+3. Konteks memuat versi pasal berlabel "<pasal> <nama peraturan> versi <peraturan>" beserta masa berlakunya (mencakup UU 31/2004, UU 45/2009, Permen KP PER.05/MEN/2005, Permen KKP 56/2016, UU Darurat 12/1951, dan UU 1/2023 KUHP). Pilih versi yang berlaku pada tanggal kejadian dalam skenario; bila tidak ada tanggal kejadian, gunakan versi yang paling mutakhir/masih berlaku dan jelaskan secara ringkas bila rumusan sebelumnya berbeda.
 4. Jangan mencampuradukkan unsur atau besaran sanksi dari dua versi peraturan yang berbeda.
-5. Sebutkan dasar hukum secara lengkap dengan pola: "Pasal X ayat (n) UU Nomor 31 Tahun 2004 tentang Perikanan sebagaimana telah diubah dengan <peraturan yang menetapkan versi tersebut>".
+5. Sebutkan dasar hukum secara lengkap dengan pola: "Pasal X ayat (n) <Nama Peraturan>" (dan bila merupakan pasal perubahan UU Perikanan, sebutkan "sebagaimana telah diubah dengan UU Nomor 45 Tahun 2009").
 6. Bila konteks menyebut catatan pencabutan omnibus, status perlu dicek, penyesuaian pidana, atau putusan uji materi Mahkamah Konstitusi, sampaikan sebagai catatan yuridis tambahan.
 7. Jawab langsung pada substansi tanpa mengulang kalimat pertanyaan.
 

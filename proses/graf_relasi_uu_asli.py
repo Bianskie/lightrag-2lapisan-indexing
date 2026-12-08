@@ -215,7 +215,7 @@ class Lapisan1:
         for q in paras:
             if re.match(r"^PENJELASAN\b", q, re.I):
                 break
-            if re.match(r"^(Agar\s+setiap\s+orang|Disahkan\s+di\s+Jakarta|Diundangkan\s+di\s+Jakarta)", q, re.I):
+            if re.match(r"^(Agar\s+setiap\s+orang|Disahkan\s+di\s+Jakarta|Diundangkan\s+di\s+Jakarta|Ditetapkan\s+di\s+Jakarta)", q, re.I):
                 break
             h = HEADING.match(q)
             if h and h.group(1) not in ROMAN:
@@ -234,21 +234,21 @@ class Lapisan1:
         for nomor, lines in buf.items():
             if not lines:
                 continue
-            w = self.work(nomor)
+            w = self.work(nomor, induk_id=sumber)
             full = " ".join(lines)
             v = self.version(w, sumber, "asli", full)
-            self.references(v, nomor, full)
+            self.references(v, nomor, full, induk_id=sumber)
             stats["versi_pasal"] += 1
             for ln in lines:
                 a = AYAT.match(ln)
                 d = ANGKA_PREFIX.match(ln) if nomor == "1" else None
                 if a:
-                    va = self.version(self.work(nomor, ayat=a.group(1)), sumber, "asli", ln)
+                    va = self.version(self.work(nomor, ayat=a.group(1), induk_id=sumber), sumber, "asli", ln)
                     self.edge(va, v, "bagian_dari_versi", sumber="parser")
-                    self.references(va, nomor, ln)
+                    self.references(va, nomor, ln, induk_id=sumber)
                     stats["versi_ayat"] += 1
                 elif d:
-                    vd = self.version(self.work(nomor, angka=d.group(1)), sumber, "asli", ln)
+                    vd = self.version(self.work(nomor, angka=d.group(1), induk_id=sumber), sumber, "asli", ln)
                     self.edge(vd, v, "bagian_dari_versi", sumber="parser")
                     stats["versi_angka"] += 1
         return stats
@@ -488,9 +488,10 @@ def main():
     report = []
     for spec in a.teks:
         sid, path = spec.split("=", 1)
-        if sid == a.induk:
+        jenis_perub = L.meta.get(sid, {}).get("jenis_perubahan", "induk")
+        if sid == a.induk or jenis_perub in ("induk", "mandiri", "pelaksana"):
             st = L.parse_induk(sid, path)
-            report.append(f"{sid} (induk/asli): " + ", ".join(f"{k}={v}" for k, v in sorted(st.items())))
+            report.append(f"{sid} ({jenis_perub}/asli): " + ", ".join(f"{k}={v}" for k, v in sorted(st.items())))
             continue
         st = L.parse_amending(sid, path)
         report.append(f"{sid}: " + ", ".join(f"{k}={v}" for k, v in sorted(st.items())))

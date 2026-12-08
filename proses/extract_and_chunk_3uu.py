@@ -2,30 +2,22 @@
 """
 extract_and_chunk_3uu.py
 ========================
-Tahap Pra-Pemrosesan 3 Dokumen Perundangan menggunakan **MinerU v4 (mode `pipeline` GPU A100)**
-dengan **Pra-Pemotongan Halaman PyMuPDF (`fitz`)** khusus Omnibus UU 11/2020 untuk
-LightRAG 2-Lapis Hirarki V1 (Tugas 4 Pabian):
+Tahap Pra-Pemrosesan 6 Dokumen Perundangan Korpus Aktif menggunakan **MinerU v4 (mode `pipeline` GPU A100)**
+untuk LightRAG 2-Lapis Hirarki V1 (tanpa UU 11/2020):
   1. UU Nomor 31 Tahun 2004 (uu/2004/31 — UU Induk Perikanan)
   2. UU Nomor 45 Tahun 2009 (uu/2009/45 — UU Perubahan Perikanan)
-  3. UU Nomor 11 Tahun 2020 (uu/2020/11 — Omnibus Cipta Kerja, Filter Pasal Domain Kelautan & Perikanan)
+  3. Permen KP Nomor PER.05/MEN/2005 (permen-kp/2005/5 — Tindakan Karantina Ikan)
+  4. Permen KKP Nomor 56/PERMEN-KP/2016 (permen-kp/2016/56 — Larangan Penangkapan/Pengeluaran Lobster, Kepiting, Rajungan)
+  5. UU Darurat Nomor 12 Tahun 1951 (uu-drt/1951/12 — Senjata Api & Bahan Peledak)
+  6. UU Nomor 1 Tahun 2023 (uu/2023/1 — Kitab Undang-Undang Hukum Pidana / KUHP)
 
 Alur Ekstraksi:
-  1. Dokumen non-omnibus (UU 31/2004 & UU 45/2009):
-     - Langsung diekstrak oleh **MinerU v4 (`-b pipeline` pada GPU A100)**.
-     - Jika `hasil/mineru_raw/uu_31_2004` atau `hasil/mineru_raw/uu_45_2009` sudah memiliki
-       `output.md` & `content_list.json`, otomatis dilewati (`[MINERU SKIP]`).
-  2. Dokumen omnibus (UU 11/2020 — 769 halaman):
-     - **Pra-pemotongan halaman berbasis PyMuPDF (`fitz`)**: memindai setiap halaman untuk kata kunci
-       domain kelautan & perikanan (`kelautan`, `perikanan`, `nelayan`, `pembudi daya ikan`,
-       `sumber daya ikan`, `kapal perikanan`, `wilayah pengelolaan perikanan`, `pesisir`,
-       `pulau-pulau kecil`, `pengawasan perikanan`, `SIUP`, `SIPI`, `SIKPI`, `ZEEI`),
-       menambahkan **buffer ±2 halaman** di sekitar halaman yang cocok, lalu menyimpan PDF
-       potongan sementara sebelum diserahkan ke **MinerU v4 (`-b pipeline` GPU A100)**.
-     - **Filter tingkat Pasal domain kelautan & perikanan**: menyaring hasil `output.md` MinerU v4
-       per Pasal induk secara utuh 100% (judul/nomor Pasal induk, seluruh ayat/huruf/syarat/sanksi)
-       beserta bagian Penjelasan Pasal yang bersesuaian.
+  1. Setiap dokumen diekstrak oleh **MinerU v4 (`mineru-kit` / `mineru` pada GPU A100)**.
+     Jika `hasil/mineru_raw/<slug>` sudah memiliki `output.md` & `content_list.json` (atau `hasil/teks_md/<md_name>`
+     sudah tersedia tanpa `--force-extract`), otomatis dilewati (`[SKIP]` / `[MINERU SKIP]`).
+  2. Pembersihan noise header/footer cetak & catchword Markdown hasil MinerU v4.
   3. Pra-chunking *boundary-aware* (~512 token + 100 overlap) ber-header pasal kanonik yang
-     kompatibel 100% dengan `kepala_chunk.py` (termasuk deteksi multi-pasal pengubah omnibus).
+     kompatibel 100% dengan `kepala_chunk.py`.
 """
 
 import argparse
@@ -78,7 +70,11 @@ DOCS_CONFIG = [
         "label": "UU Nomor 31 Tahun 2004",
         "slug": "uu_31_2004",
         "md_name": "UU_Nomor_31_Tahun_2004.md",
-        "pdf_candidates": ["UU Nomor 31 Tahun 2004.pdf", "UU_Nomor_31_Tahun_2004.pdf"],
+        "pdf_candidates": [
+            "UU Nomor 31 Tahun 2004.pdf",
+            "UU_Nomor_31_Tahun_2004.pdf",
+            "perikanan/UU Nomor 31 Tahun 2004.pdf",
+        ],
         "is_omnibus": False,
     },
     {
@@ -86,20 +82,56 @@ DOCS_CONFIG = [
         "label": "UU Nomor 45 Tahun 2009",
         "slug": "uu_45_2009",
         "md_name": "UU_Nomor_45_Tahun_2009.md",
-        "pdf_candidates": ["UU Nomor 45 Tahun 2009.pdf", "UU_Nomor_45_Tahun_2009.pdf"],
+        "pdf_candidates": [
+            "UU Nomor 45 Tahun 2009.pdf",
+            "UU_Nomor_45_Tahun_2009.pdf",
+            "perikanan/UU Nomor 45 Tahun 2009.pdf",
+        ],
         "is_omnibus": False,
     },
     {
-        "id": "uu/2020/11",
-        "label": "UU Nomor 11 Tahun 2020",
-        "slug": "uu_11_2020_kelautan_perikanan",
-        "md_name": "UU_Nomor_11_Tahun_2020_Kelautan_Perikanan.md",
+        "id": "permen-kp/2005/5",
+        "label": "Permen KP Nomor PER.05/MEN/2005",
+        "slug": "permen_kp_05_2005",
+        "md_name": "Permen_KP_Nomor_05_Tahun_2005.md",
         "pdf_candidates": [
-            "UU_Nomor_11_Tahun_2020-compressed.pdf",
-            "UU Nomor 11 Tahun 2020.pdf",
-            "UU_Nomor_11_Tahun_2020.pdf",
+            "perikanan/2005permenkp005.pdf",
+            "2005permenkp005.pdf",
         ],
-        "is_omnibus": True,
+        "is_omnibus": False,
+    },
+    {
+        "id": "permen-kp/2016/56",
+        "label": "Permen KKP Nomor 56 Tahun 2016",
+        "slug": "permen_kkp_56_2016",
+        "md_name": "Permen_KKP_Nomor_56_Tahun_2016.md",
+        "pdf_candidates": [
+            "perikanan/Permen KKP Nomor 56 Tahun 2016.pdf",
+            "Permen KKP Nomor 56 Tahun 2016.pdf",
+        ],
+        "is_omnibus": False,
+    },
+    {
+        "id": "uu-drt/1951/12",
+        "label": "UU Darurat Nomor 12 Tahun 1951",
+        "slug": "uu_darurat_12_1951",
+        "md_name": "UU_Darurat_Nomor_12_Tahun_1951.md",
+        "pdf_candidates": [
+            "perikanan/UU Darurat Nomor 12 Tahun 1951.pdf",
+            "UU Darurat Nomor 12 Tahun 1951.pdf",
+        ],
+        "is_omnibus": False,
+    },
+    {
+        "id": "uu/2023/1",
+        "label": "UU Nomor 1 Tahun 2023",
+        "slug": "uu_1_2023",
+        "md_name": "UU_Nomor_1_Tahun_2023.md",
+        "pdf_candidates": [
+            "perikanan/UU Nomor 1 Tahun 2023.pdf",
+            "UU Nomor 1 Tahun 2023.pdf",
+        ],
+        "is_omnibus": False,
     },
 ]
 
@@ -598,9 +630,9 @@ def chunk_document(
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Ekstraksi MinerU v4 (pipeline GPU) + Pre-Slice Omnibus & Chunking 3 UU (LightRAG 2-Lapis V1)"
+        description="Ekstraksi MinerU v4 (pipeline GPU) & Chunking 6 Dokumen Regulasi (LightRAG 2-Lapis V1)"
     )
-    ap.add_argument("--input-dir", default="../input", help="Folder berisi 3 file PDF regulasi")
+    ap.add_argument("--input-dir", default="../input", help="Folder berisi 6 file PDF regulasi (termasuk subfolder perikanan/)")
     ap.add_argument("--mineru-dir", default="../hasil/mineru_raw", help="Folder output mentah MinerU v4")
     ap.add_argument("--out-md-dir", default="../hasil/teks_md", help="Folder output teks Markdown bersih untuk Lapisan 1")
     ap.add_argument("--out-chunk-dir", default="../hasil/chunks_mentah", help="Folder output JSON chunks mentah")
@@ -621,7 +653,7 @@ def main():
     chunk_dir.mkdir(parents=True, exist_ok=True)
 
     print("=" * 72)
-    print("EKSTRAKSI MINERU v4 (PIPELINE GPU) & CHUNKING 3 UU (LIGHTRAG 2-LAPIS V1)")
+    print(f"EKSTRAKSI MINERU v4 (PIPELINE GPU) & CHUNKING {len(DOCS_CONFIG)} DOKUMEN (LIGHTRAG 2-LAPIS V1)")
     print(f"Input PDF Dir   : {in_dir}")
     print(f"MinerU Raw Dir  : {mineru_root} (device={args.device}, backend=pipeline)")
     print(f"Output MD Dir   : {md_dir}")
@@ -692,7 +724,7 @@ def main():
         )
 
     print("=" * 72)
-    print("[SELESAI] Ekstraksi MinerU v4 (pipeline) & pra-chunking 3 dokumen selesai.")
+    print(f"[SELESAI] Ekstraksi MinerU v4 (pipeline) & pra-chunking {len(DOCS_CONFIG)} dokumen selesai.")
 
 
 if __name__ == "__main__":
