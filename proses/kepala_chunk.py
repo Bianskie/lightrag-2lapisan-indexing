@@ -24,7 +24,28 @@ import re
 SEG = re.compile(r"^(Penjelasan\s+)?Pasal\s+(\d+[A-Z]?)(?:\s+ayat\s+\((\w+)\)(?:-\((\w+)\))?)?"
                  r"(?:\s+angka\s+(\d+)(?:-(\d+))?)?(\s+\(lanjutan\))?$")
 TANPA_NORMA = re.compile(r"^(Pembukaan|Penutup|Penjelasan Umum|Konsiderans)", re.I)
+CUKUP_JELAS_LINE = re.compile(
+    r"^(?:(?:#+\s*|\*\*)?(?:Pasal\s+\d+[A-Z]?|Ayat\s*\(\d+[a-z]?\)|Huruf\s+[a-z]|Angka\s+\d+)(?:\*\*)?\.?\s*)?"
+    r"(?:Cukup\s+jelas\.?)\s*$",
+    re.I,
+)
 MAKS_JANGKAR = 6
+
+
+def is_cukup_jelas_only(body_text: str) -> bool:
+    """True jika seluruh isi chunk hanya berisi frasa 'Cukup jelas.' / heading pasal tanpa norma substantif."""
+    lines = [ln.strip() for ln in (body_text or "").splitlines() if ln.strip()]
+    if not lines:
+        return True
+    has_cukup_jelas = False
+    for ln in lines:
+        if CUKUP_JELAS_LINE.match(ln):
+            has_cukup_jelas = True
+            continue
+        if re.match(r"^(?:#+\s*|\*\*)?(?:Pasal\s+\d+[A-Z]?|Ayat\s*\(\d+[a-z]?\)|Huruf\s+[a-z]|Angka\s+\d+)(?:\*\*)?\.?$", ln, re.I):
+            continue
+        return False
+    return has_cukup_jelas
 
 
 def nkey(s):
@@ -143,7 +164,7 @@ def build(chunk, J, sumber, label_sumber, pasal_pengubah_list):
     segs = segments(header)
     chunk_pp, active_induk = _resolve_chunk_pengubah_and_induk(chunk, J, pasal_pengubah_list)
     base = dict(chunk, versi_id=[], peraturan_id=sumber, pasal_pengubah=chunk_pp, target_induk=active_induk)
-    if segs is None:
+    if segs is None or is_cukup_jelas_only(rest):
         return dict(base, lapisan2=False, kepala_jangkar=None)
     pairs = [anchors_for(s, J, sumber, False, induk_id=active_induk) for s in segs]
     # Fallback ke daftar induk lain milik `sumber` jika segmen tidak ketemu di active_induk

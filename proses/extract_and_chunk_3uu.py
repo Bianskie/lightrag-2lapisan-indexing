@@ -309,8 +309,13 @@ def execute_mineru_v4(pdf_path: Path, output_dir: Path, device: str = "cuda") ->
     return target_md
 
 def clean_mineru_markdown(raw: str) -> str:
-    """Membersihkan noise header/footer cetak, link situs, dan catchword dari Markdown hasil MinerU v4."""
+    """Membersihkan gambar base64/markdown, noise header/footer cetak, link situs, dan catchword dari Markdown MinerU v4."""
     text = raw.replace("\r\n", "\n").replace("\r", "\n")
+    # Hapus gambar inline base64 maupun link gambar markdown/HTML (sering dihasilkan MinerU v4 dari stempel/lampiran scan)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    text = re.sub(r"(?is)<img\b[^>]*>", "", text)
+    text = re.sub(r"(?i)data:image/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=\s]+", "", text)
+    text = re.sub(r"(?m)^\s*SK\s+No\s+\d+\s*[A-Z]?\s*$", "", text)
     text = re.sub(r"(?m)^\s*-\s*\d+\s*-\s*$", "", text)
     text = re.sub(r"(?m)^\s*#*\s*PRESIDEN\s+REPUBLIK\s+INDONESIA\s*$", "", text)
     text = re.sub(
@@ -462,6 +467,8 @@ def detect_segment_info(
     p_low = clean_p.lower()
     if re.match(r"^penjelasan\b", p_low):
         in_penjelasan = True
+        if not re.match(r"^penjelasan\s+pasal\s+\d+", p_low):
+            current_pasal = "Penjelasan Umum"
 
     # Deteksi perpindahan UU induk sasaran di dalam omnibus ("Undang-Undang Nomor 27 Tahun 2007", "32 Tahun 2014", "31 Tahun 2004")
     m_uu_target = re.search(
@@ -612,7 +619,31 @@ def chunk_document(
             current_target_induk,
         )
         p_tokens = len(enc.encode(p))
-        units = re.split(r"(?<=[.;])\s+", p) if p_tokens > 420 else [p]
+        if p_tokens > 420:
+            raw_units = []
+            for line_part in p.split("\n"):
+                line_part = line_part.strip()
+                if not line_part:
+                    continue
+                if len(enc.encode(line_part)) > 420:
+                    raw_units.extend(re.split(r"(?<=[.;])\s+", line_part))
+                else:
+                    raw_units.append(line_part)
+            units = []
+            for ru in raw_units:
+                ru = ru.strip()
+                if not ru:
+                    continue
+                ru_toks = enc.encode(ru)
+                if len(ru_toks) > effective_limit:
+                    # Hard token-limit split agar tidak pernah menghasilkan chunk > 512 token
+                    step = max(256, effective_limit - 32)
+                    for start_i in range(0, len(ru_toks), step):
+                        units.append(enc.decode(ru_toks[start_i : start_i + step]))
+                else:
+                    units.append(ru)
+        else:
+            units = [p]
         for u in units:
             u = u.strip()
             if not u:
@@ -666,7 +697,15 @@ def main():
 
         if md_path.exists() and not args.force_extract:
             print(f"[SKIP] Memakai Markdown bersih yang sudah ada: {md_path.name}", flush=True)
-            md_text = md_path.read_text(encoding="utf-8")
+            raw_existing = md_path.read_text(encoding="utf-8")
+            md_text = clean_mineru_markdown(raw_existing)
+            if md_text != raw_existing:
+                print(
+                    f"[CLEAN] Membersihkan noise/base64 pada {md_path.name}: "
+                    f"{len(raw_existing):,} -> {len(md_text):,} char",
+                    flush=True,
+                )
+                md_path.write_text(md_text, encoding="utf-8")
         else:
             pdf_path = next((in_dir / cand for cand in cfg["pdf_candidates"] if (in_dir / cand).exists()), None)
             if pdf_path is None:

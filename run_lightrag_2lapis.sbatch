@@ -53,6 +53,12 @@ if [ -f "hasil/storage_lightrag_lapisan2/kv_store_doc_status.json" ] && grep -q 
     mkdir -p hasil/lapisan1 hasil/storage_lightrag_lapisan2 hasil/graf_gabungan hasil/storage_lightrag_2lapis
 fi
 
+if [ -f "hasil/storage_lightrag_lapisan2/kv_store_text_chunks.json" ] && grep -q "data:image/" "hasil/storage_lightrag_lapisan2/kv_store_text_chunks.json" 2>/dev/null; then
+    echo "[INFO] Terdeteksi chunk gambar base64 (data:image/) di storage Lapisan 2 — mereset storage untuk rebuild bersih..."
+    rm -rf hasil/storage_lightrag_lapisan2 hasil/storage_lightrag_2lapis hasil/graf_gabungan
+    mkdir -p hasil/storage_lightrag_lapisan2 hasil/graf_gabungan hasil/storage_lightrag_2lapis
+fi
+
 # 1. Aktifkan Environment Conda & PATH Ollama (v0.40.16 di ollama_local)
 [ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"
 source "$HOME/miniconda3/etc/profile.d/conda.sh"
