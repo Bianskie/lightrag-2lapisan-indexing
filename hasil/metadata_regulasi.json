@@ -1,0 +1,370 @@
+{
+ "diambil_pada": "2026-12-09",
+ "ruang_lingkup": {
+  "induk": "uu/2004/31",
+  "peraturan": [
+   "uu/2004/31",
+   "uu/2009/45",
+   "permen-kp/2005/5",
+   "permen-kp/2016/56",
+   "uu-drt/1951/12",
+   "uu/2023/1",
+   "uu/2026/1"
+  ]
+ },
+ "peraturan": [
+  {
+   "tipe_dokumen": "Peraturan Perundang-undangan",
+   "judul": "Undang-undang (UU) Nomor 31 Tahun 2004 tentang Perikanan",
+   "teu": "Indonesia, Pemerintah Pusat",
+   "nomor": "31",
+   "bentuk": "Undang-undang (UU)",
+   "bentuk_singkat": "UU",
+   "tahun": 2004,
+   "tempat_penetapan": "Jakarta",
+   "tanggal_penetapan": "2004-10-06",
+   "tanggal_pengundangan": "2004-10-06",
+   "tanggal_berlaku": "2004-10-06",
+   "sumber": "LN. 2004/ No. 118, TLN NO. 4433, LL SETNEG : 51 HLM",
+   "subjek": [
+    "PERIKANAN DAN KELAUTAN"
+   ],
+   "status": "Berlaku",
+   "bahasa": "Bahasa Indonesia",
+   "lokasi": "Pemerintah Pusat",
+   "bidang": [],
+   "alias": [
+    "UU No. 31 Tahun 2004",
+    "UU 31/2004",
+    "UU Nomor 31 Tahun 2004"
+   ],
+   "sumber_terurai": {
+    "ln_tahun": 2004,
+    "ln_nomor": 118,
+    "tln": 4433,
+    "penerbit": "LL SETNEG",
+    "halaman": 51
+   },
+   "id": "uu/2004/31",
+   "label": "UU Nomor 31 Tahun 2004",
+   "url_sumber": "https://peraturan.bpk.go.id/Details/28551/uu-no-31-tahun-2004",
+   "bpk_id": 28551,
+   "relasi": {
+    "diubah_dengan": [
+     "uu/2009/45"
+    ]
+   },
+   "_di_luar_lingkup": [
+    "diubah_dengan: uu/2023/6",
+    "diubah_dengan: perpu/2022/2",
+    "diubah_dengan: uu/2020/11",
+    "mencabut: uu/1985/9"
+   ],
+   "jenis_perubahan": "induk",
+   "induk_alias": "UU Perikanan"
+  },
+  {
+   "tipe_dokumen": "Peraturan Perundang-undangan",
+   "judul": "Undang-undang (UU) Nomor 45 Tahun 2009 tentang Perubahan Atas Undang-Undang Nomor 31 Tahun 2004 Tentang Perikanan",
+   "teu": "Indonesia, Pemerintah Pusat",
+   "nomor": "45",
+   "bentuk": "Undang-undang (UU)",
+   "bentuk_singkat": "UU",
+   "tahun": 2009,
+   "tempat_penetapan": "Jakarta",
+   "tanggal_penetapan": "2009-10-29",
+   "tanggal_pengundangan": "2009-10-29",
+   "tanggal_berlaku": "2009-10-29",
+   "sumber": "LN. 2009/ No. 154, TLN NO. 5073, LL SETNEG : 33 HLM",
+   "subjek": [
+    "PERIKANAN DAN KELAUTAN"
+   ],
+   "status": "Berlaku",
+   "bahasa": "Bahasa Indonesia",
+   "lokasi": "Pemerintah Pusat",
+   "bidang": [],
+   "alias": [
+    "UU No. 45 Tahun 2009",
+    "UU 45/2009",
+    "UU Nomor 45 Tahun 2009"
+   ],
+   "sumber_terurai": {
+    "ln_tahun": 2009,
+    "ln_nomor": 154,
+    "tln": 5073,
+    "penerbit": "LL SETNEG",
+    "halaman": 33
+   },
+   "id": "uu/2009/45",
+   "label": "UU Nomor 45 Tahun 2009",
+   "url_sumber": "https://peraturan.bpk.go.id/Details/38790/uu-no-45-tahun-2009",
+   "bpk_id": 38790,
+   "relasi": {
+    "mengubah": [
+     "uu/2004/31"
+    ]
+   },
+   "jenis_perubahan": "perubahan"
+  },
+  {
+   "tipe_dokumen": "Peraturan Perundang-undangan",
+   "judul": "Peraturan Menteri Kelautan dan Perikanan Nomor PER. 05/MEN/2005 tentang Tindakan Karantina Ikan untuk Pengeluaran Media Pembawa Hama dan Penyakit Ikan Karantina",
+   "teu": "Indonesia, Kementerian Kelautan dan Perikanan",
+   "nomor": "PER. 05/MEN/2005",
+   "bentuk": "Peraturan Menteri Kelautan dan Perikanan",
+   "bentuk_singkat": "Permen KP",
+   "tahun": 2005,
+   "tempat_penetapan": "Jakarta",
+   "tanggal_penetapan": null,
+   "tanggal_pengundangan": null,
+   "tanggal_berlaku": null,
+   "sumber": "jdih.kkp.go.id : 13 hlm.",
+   "subjek": [
+    "PERIKANAN DAN KELAUTAN",
+    "KARANTINA IKAN"
+   ],
+   "status": "Berlaku",
+   "bahasa": "Bahasa Indonesia",
+   "lokasi": "Kementerian Kelautan dan Perikanan",
+   "bidang": [],
+   "alias": [
+    "Permen KP Nomor PER.05/MEN/2005",
+    "Permen KP No. PER. 05/MEN/2005",
+    "Permen KP 5/2005",
+    "PER. 05/MEN/2005"
+   ],
+   "id": "permen-kp/2005/5",
+   "label": "Permen KP Nomor PER.05/MEN/2005",
+   "relasi": {},
+   "jenis_perubahan": "induk",
+   "induk_alias": "Permen KP Karantina Ikan 05/2005"
+  },
+  {
+   "tipe_dokumen": "Peraturan Perundang-undangan",
+   "judul": "Peraturan Menteri Kelautan dan Perikanan Nomor 56/PERMEN-KP/2016 Tahun 2016 tentang Larangan Penangkapan Dan/Atau Pengeluaran Lobster (Panulirus Spp.), Kepiting (Scylla Spp.), Dan Rajungan (Portunus Spp.) Dari Wilayah Negara Republik Indonesia",
+   "teu": "Indonesia, Kementerian Kelautan dan Perikanan",
+   "nomor": "56/PERMEN-KP/2016",
+   "bentuk": "Peraturan Menteri Kelautan dan Perikanan",
+   "bentuk_singkat": "Permen KKP",
+   "tahun": 2016,
+   "tempat_penetapan": "Jakarta",
+   "tanggal_penetapan": "2016-12-23",
+   "tanggal_pengundangan": "2016-12-27",
+   "tanggal_berlaku": "2016-12-27",
+   "sumber": "BN.2016 No. 1999, jdih.kkp.go.id",
+   "subjek": [
+    "PERIKANAN DAN KELAUTAN"
+   ],
+   "status": "Tidak Berlaku",
+   "bahasa": "Bahasa Indonesia",
+   "lokasi": "Kementerian Kelautan dan Perikanan",
+   "bidang": [],
+   "alias": [
+    "Permen KKP No. 56/PERMEN-KP/2016 Tahun 2016",
+    "Permen KKP 56/PERMEN-KP/2016/2016",
+    "Permen KKP Nomor 56/PERMEN-KP/2016 Tahun 2016"
+   ],
+   "id": "permen-kp/2016/56",
+   "label": "Permen KKP Nomor 56 Tahun 2016",
+   "url_sumber": "https://peraturan.bpk.go.id/Details/159718/permen-kkp-no-56permen-kp2016-tahun-2016",
+   "bpk_id": 159718,
+   "relasi": {},
+   "jenis_perubahan": "induk",
+   "induk_alias": "Permen KKP 56/2016",
+   "relasi_manual": {
+    "melaksanakan": [
+     {
+      "id": "uu/2004/31",
+      "catatan": "Melaksanakan Pasal 7 ayat (1) huruf q dan huruf t UU 31/2004 jo. UU 45/2009"
+     }
+    ]
+   }
+  },
+  {
+   "tipe_dokumen": "Peraturan Perundang-undangan",
+   "judul": "Undang-Undang Darurat Republik Indonesia Nomor 12 Tahun 1951 tentang Mengubah \"Ordonnantie Tijdelijke Bijzondere Strafbepalingen\" (Stbl. 1948 No. 17) dan Undang-Undang R.I. Dahulu NR 8 Tahun 1948",
+   "teu": "Indonesia, Pemerintah Pusat",
+   "nomor": "12",
+   "bentuk": "Undang-undang Darurat (UU Drt)",
+   "bentuk_singkat": "UU Darurat",
+   "tahun": 1951,
+   "tempat_penetapan": "Jakarta",
+   "tanggal_penetapan": "1951-09-01",
+   "tanggal_pengundangan": "1951-09-04",
+   "tanggal_berlaku": "1951-09-04",
+   "sumber": "LN. 1951/ No. 78",
+   "subjek": [
+    "HUKUM PIDANA",
+    "SENJATA API DAN BAHAN PELEDAK"
+   ],
+   "status": "Dicabut Sebagian",
+   "bahasa": "Bahasa Indonesia",
+   "lokasi": "Pemerintah Pusat",
+   "bidang": [
+    "HUKUM PIDANA"
+   ],
+   "alias": [
+    "UU Darurat No. 12 Tahun 1951",
+    "UU Darurat 12/1951",
+    "UUDrt No. 12 Tahun 1951",
+    "UU Drt 12/1951",
+    "UU Darurat Nomor 12 Tahun 1951"
+   ],
+   "id": "uu-drt/1951/12",
+   "label": "UU Darurat Nomor 12 Tahun 1951",
+   "relasi": {
+    "dicabut_sebagian_dengan": [
+     {
+      "id": "uu/2023/1",
+      "catatan": "Pasal 1 dan Pasal 2 dicabut oleh Pasal 622 ayat (1) huruf c UU Nomor 1 Tahun 2023 (KUHP), berlaku 2 Januari 2026"
+     }
+    ]
+   },
+   "jenis_perubahan": "induk",
+   "induk_alias": "UU Darurat 12/1951"
+  },
+  {
+   "tipe_dokumen": "Peraturan Perundang-undangan",
+   "judul": "Undang-undang (UU) Nomor 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana",
+   "teu": "Indonesia, Pemerintah Pusat",
+   "nomor": "1",
+   "bentuk": "Undang-undang (UU)",
+   "bentuk_singkat": "UU",
+   "tahun": 2023,
+   "tempat_penetapan": "Jakarta",
+   "tanggal_penetapan": "2023-01-02",
+   "tanggal_pengundangan": "2023-01-02",
+   "tanggal_berlaku": "2026-01-02",
+   "sumber": "LN.2023/No.1, TLN No.6842 , jdih.setneg.go.id: 229 hlm.",
+   "subjek": [
+    "HUKUM PIDANA, PERDATA, DAN DAGANG",
+    "TINDAK PIDANA"
+   ],
+   "status": "Berlaku",
+   "bahasa": "Bahasa Indonesia",
+   "lokasi": "Pemerintah Pusat",
+   "bidang": [
+    "HUKUM PIDANA"
+   ],
+   "alias": [
+    "UU No. 1 Tahun 2023",
+    "UU 1/2023",
+    "UU Nomor 1 Tahun 2023"
+   ],
+   "id": "uu/2023/1",
+   "label": "UU Nomor 1 Tahun 2023",
+   "url_sumber": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023",
+   "bpk_id": 234935,
+   "uji_materi": [
+    "putusan/mk/27-puu-xxiv-2026",
+    "putusan/mk/275-puu-xxiii-2025"
+   ],
+   "relasi": {
+    "diubah_dengan": [
+     "uu/2026/1"
+    ],
+    "mencabut_sebagian": [
+     {
+      "id": "uu-drt/1951/12",
+      "catatan": "Pasal 1 dan Pasal 2 Undang-Undang Darurat Nomor 12 Tahun 1951"
+     }
+    ]
+   },
+   "_di_luar_lingkup": [
+    "mencabut: uu/1999/27",
+    "mencabut: uu/1976/4",
+    "mencabut: uu/1974/7",
+    "mencabut: perpu/1960/18",
+    "mencabut: perpu/1960/16",
+    "mencabut: uu/1960/1",
+    "mencabut: uu/1958/73",
+    "mencabut: uu/1946/1",
+    "mencabut_sebagian: uu/2018/5",
+    "mencabut_sebagian: uu/2016/19",
+    "mencabut_sebagian: uu/2016/17",
+    "mencabut_sebagian: uu/2014/35",
+    "mencabut_sebagian: uu/2014/31",
+    "mencabut_sebagian: uu/2013/9",
+    "mencabut_sebagian: uu/2012/18",
+    "mencabut_sebagian: uu/2011/7",
+    "mencabut_sebagian: uu/2011/6",
+    "mencabut_sebagian: uu/2010/8",
+    "mencabut_sebagian: uu/2009/36",
+    "mencabut_sebagian: uu/2009/35",
+    "mencabut_sebagian: uu/2009/24",
+    "mencabut_sebagian: uu/2008/44",
+    "mencabut_sebagian: uu/2008/40",
+    "mencabut_sebagian: uu/2008/11",
+    "mencabut_sebagian: uu/2007/21",
+    "mencabut_sebagian: uu/2006/13",
+    "mencabut_sebagian: uu/2003/20",
+    "mencabut_sebagian: uu/2003/15",
+    "mencabut_sebagian: uu/2002/23",
+    "mencabut_sebagian: uu/2001/20",
+    "mencabut_sebagian: uu/2000/26",
+    "mencabut_sebagian: uu/1999/31",
+    "mencabut_sebagian: uu-drt/1951/1"
+   ],
+   "jenis_perubahan": "induk",
+   "induk_alias": "KUHP (UU 1/2023)"
+  },
+  {
+   "id": "uu/2026/1",
+   "label": "UU Nomor 1 Tahun 2026",
+   "bentuk_singkat": "UU",
+   "nomor": "1",
+   "tahun": 2026,
+   "judul": "Penyesuaian Pidana",
+   "teu": "Indonesia, Pemerintah Pusat",
+   "tanggal_penetapan": "2026-01-02",
+   "tanggal_pengundangan": "2026-01-02",
+   "tanggal_berlaku": "2026-01-02",
+   "status": "Berlaku",
+   "jenis_perubahan": "penyesuaian_umum",
+   "alias": [
+    "UU Penyesuaian Pidana",
+    "UU 1/2026"
+   ],
+   "relasi_manual": {
+    "menyesuaikan_pidana": [
+     {
+      "id": "uu/2004/31",
+      "berlaku": "2026-01-02"
+     }
+    ]
+   }
+  }
+ ],
+ "putusan": [
+  {
+   "id": "putusan/mk/27-puu-xxiv-2026",
+   "label": "Putusan MK Nomor 27/PUU-XXIV/2026",
+   "lembaga": "MK",
+   "menguji": [
+    {
+     "id": "uu/2023/1",
+     "sasaran": null,
+     "unsur": "pasal",
+     "jenis_amar": "tidak_mengikat",
+     "tafsir": null
+    }
+   ],
+   "url_sumber": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023"
+  },
+  {
+   "id": "putusan/mk/275-puu-xxiii-2025",
+   "label": "Putusan MK Nomor 275/PUU-XXIII/2025",
+   "lembaga": "MK",
+   "menguji": [
+    {
+     "id": "uu/2023/1",
+     "sasaran": null,
+     "unsur": "pasal",
+     "jenis_amar": "inkonstitusional_bersyarat",
+     "tafsir": "(1) Tindak Pidana sebagaimana dimaksud dalam Pasal 218 dan Pasal 219 hanya dapat dituntut berdasarkan aduan oleh Presiden dan/atau Wakil Presiden"
+    }
+   ],
+   "url_sumber": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023"
+  }
+ ]
+}

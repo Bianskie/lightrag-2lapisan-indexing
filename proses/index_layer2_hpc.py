@@ -179,7 +179,11 @@ def export_mapped_chunks_for_linker(
     if kv_chunks_path.exists():
         kv_chunks = json.loads(kv_chunks_path.read_text(encoding="utf-8"))
         # Indeks berdasarkan file_path yang kita kirim saat ainsert (memuat orig_chunk_id)
-        by_orig_id = {str(c.get("chunk_id")): c for c in selected_chunks}
+        by_orig_id = {}
+        for c in selected_chunks:
+            cid = str(c.get("chunk_id"))
+            by_orig_id[cid] = c
+            by_orig_id[cid.replace("/", "_")] = c
         for lr_cid, kv_val in kv_chunks.items():
             if lr_cid in seen_ids or not isinstance(kv_val, dict):
                 continue
@@ -242,7 +246,7 @@ async def run_indexing(
 
     contents = [c["content"].strip() for c in selected_chunks]
     file_paths = [
-        f"{c.get('peraturan_id', 'uu')}#{c.get('chunk_id', f'chunk-{idx+1:04d}')}"
+        f"{c.get('peraturan_id', 'uu')}#{c.get('chunk_id', f'chunk-{idx+1:04d}')}".replace("/", "_")
         for idx, c in enumerate(selected_chunks)
     ]
 
