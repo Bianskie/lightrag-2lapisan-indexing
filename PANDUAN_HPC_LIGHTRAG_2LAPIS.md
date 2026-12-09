@@ -16,24 +16,26 @@ Masuk ke folder repositori Anda di HPC lalu tarik commit terbaru dari branch `ma
 ```bash
 cd ~/task/lightrag_2lapis   # atau lokasi clone repo lightrag-2lapisan-indexing Anda
 git pull origin main
-chmod +x *.sbatch proses/*.py
+chmod +x *.sbatch */proses/*.py
 ```
 
-Verifikasi seluruh **6 file PDF regulasi** (UU 11/2020 sudah dihapus) dan data mentah metadata tersedia:
+Verifikasi seluruh **6 file PDF regulasi** (di `2_ekstraksi_mineru_dan_chunking/input/`) dan data mentah metadata (di `1_parsing_metadata_jdih/input/data_mentah/`) tersedia:
 
 ```bash
-ls -lh input/*.pdf input/perikanan/*.pdf input/data_mentah/*.txt
+ls -lh 2_ekstraksi_mineru_dan_chunking/input/*.pdf \
+       2_ekstraksi_mineru_dan_chunking/input/perikanan/*.pdf \
+       1_parsing_metadata_jdih/input/data_mentah/*.txt
 ```
 
 Pastikan 6 PDF ini muncul dan ukurannya tidak 0 byte:
-1. `input/UU Nomor 31 Tahun 2004.pdf` (`uu/2004/31`)
-2. `input/UU Nomor 45 Tahun 2009.pdf` (`uu/2009/45`)
-3. `input/perikanan/2005permenkp005.pdf` (`permen-kp/2005/5`)
-4. `input/perikanan/Permen KKP Nomor 56 Tahun 2016.pdf` (`permen-kp/2016/56`)
-5. `input/perikanan/UU Darurat Nomor 12 Tahun 1951.pdf` (`uu-drt/1951/12`)
-6. `input/perikanan/UU Nomor 1 Tahun 2023.pdf` (`uu/2023/1`)
+1. `2_ekstraksi_mineru_dan_chunking/input/UU Nomor 31 Tahun 2004.pdf` (`uu/2004/31`)
+2. `2_ekstraksi_mineru_dan_chunking/input/UU Nomor 45 Tahun 2009.pdf` (`uu/2009/45`)
+3. `2_ekstraksi_mineru_dan_chunking/input/perikanan/2005permenkp005.pdf` (`permen-kp/2005/5`)
+4. `2_ekstraksi_mineru_dan_chunking/input/perikanan/Permen KKP Nomor 56 Tahun 2016.pdf` (`permen-kp/2016/56`)
+5. `2_ekstraksi_mineru_dan_chunking/input/perikanan/UU Darurat Nomor 12 Tahun 1951.pdf` (`uu-drt/1951/12`)
+6. `2_ekstraksi_mineru_dan_chunking/input/perikanan/UU Nomor 1 Tahun 2023.pdf` (`uu/2023/1`)
 
-*(Catatan: `run_lightrag_2lapis.sbatch` akan otomatis membersihkan artefak lama `uu_11_2020` bila masih tersisa di folder `hasil/`, sementara hasil MinerU `uu_31_2004` & `uu_45_2009` tetap dipertahankan agar otomatis di-skip.)*
+*(Catatan: `2_ekstraksi_mineru_dan_chunking/hasil/mineru_raw/` dan `teks_md/` sudah tersedia sehingga MinerU otomatis di-skip bila dijalankan ulang tanpa `--force-extract`.)*
 
 ---
 
@@ -87,9 +89,9 @@ tail -f lightrag_2lapis_<JOB_ID>.log
 
 Setelah selesai (`[SELESAI] Pipeline Indexing LightRAG 2-Lapis (6 Dokumen) Selesai 100%!`), periksa laporan audit:
 ```bash
-cat hasil/lapisan1/laporan_validasi_lapisan1.md
-cat hasil/graf_gabungan/laporan_penautan.md
-ls -lh hasil/storage_lightrag_2lapis/
+cat 3_graf_lapisan1_regulasi/hasil/laporan_validasi_lapisan1.md
+cat 6_penautan_dan_sinkronisasi_graf/hasil/graf_gabungan/laporan_penautan.md
+ls -lh 6_penautan_dan_sinkronisasi_graf/hasil/storage_lightrag_2lapis/
 ```
 
 ---

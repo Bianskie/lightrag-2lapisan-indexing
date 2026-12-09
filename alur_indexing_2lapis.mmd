@@ -1,0 +1,58 @@
+flowchart TD
+    %% Styling Node
+    classDef cIn fill:#1E293B,stroke:#64748B,stroke-width:1.5px,color:#E2E8F0;
+    classDef cPr fill:#0C4A6E,stroke:#0284C7,stroke-width:2px,color:#BAE6FD;
+    classDef cOut fill:#064E3B,stroke:#059669,stroke-width:2px,color:#A7F3D0;
+    classDef cFinal fill:#4C1D95,stroke:#8B5CF6,stroke-width:2.5px,color:#EDE9FE;
+
+    %% TAHAP 1
+    subgraph S1 [" Tahap 1: 1_parsing_metadata_jdih "]
+        direction LR
+        IN1["Input:<br/>data_mentah/ (.txt JDIH BPK)"]:::cIn --> PR1["Proses:<br/>parsing_link_jdih.py<br/>+ kompilasi_metadata.py"]:::cPr --> OUT1["Hasil:<br/>metadata_regulasi.json<br/>(6 Dokumen + UU 1/2026)"]:::cOut
+    end
+
+    %% TAHAP 2
+    subgraph S2 [" Tahap 2: 2_ekstraksi_mineru_dan_chunking "]
+        direction LR
+        IN2["Input:<br/>6 File PDF Regulasi<br/>(UU 31/2004, UU 45/2009, Permen KP 05/2005,<br/>Permen KKP 56/2016, UU Drt 12/1951, KUHP 1/2023)"]:::cIn --> PR2["Proses:<br/>extract_and_chunk_3uu.py<br/>(MinerU v4 GPU A100 + Clean Base64)"]:::cPr --> OUT2["Hasil:<br/>mineru_raw/ + teks_md/<br/>+ chunks_mentah/ (~512 tok)"]:::cOut
+    end
+
+    %% TAHAP 3
+    subgraph S3 [" Tahap 3: 3_graf_lapisan1_regulasi "]
+        direction LR
+        IN3["Input:<br/>metadata_regulasi.json<br/>+ teks_md/*.md + skema YAML v1.2"]:::cIn --> PR3["Proses:<br/>graf_relasi_uu_asli.py"]:::cPr --> OUT3["Hasil:<br/>lapisan1.graphml + lapisan1.json<br/>+ jangkar.json + laporan_validasi"]:::cOut
+    end
+
+    %% TAHAP 4
+    subgraph S4 [" Tahap 4: 4_persiapan_chunk_berjangkar "]
+        direction LR
+        IN4["Input:<br/>chunks_mentah/*.json<br/>+ lapisan1.json"]:::cIn --> PR4["Proses:<br/>kepala_chunk.py<br/>(Injeksi Jangkar + Filter Cukup Jelas)"]:::cPr --> OUT4["Hasil:<br/>6x chunks_*_berjangkar.json<br/>(525 Chunk Normatif)"]:::cOut
+    end
+
+    %% TAHAP 5
+    subgraph S5 [" Tahap 5: 5_indexing_lapisan2_lightrag "]
+        direction LR
+        IN5["Input:<br/>Prompt V1 (Norma Berjangkar)<br/>+ Gemma 4:12B & BGE-M3 (A100)"]:::cIn --> PR5["Proses:<br/>index_layer2_hpc.py"]:::cPr --> OUT5["Hasil:<br/>storage_lightrag_lapisan2/<br/>(6.010 Node / 6.556 Edge)"]:::cOut
+    end
+
+    %% TAHAP 6
+    subgraph S6 [" Tahap 6: 6_penautan_dan_sinkronisasi_graf "]
+        direction LR
+        IN6["Input:<br/>lapisan1.json + storage_lightrag_lapisan2/<br/>+ chunks_all_6doc_mapped.json"]:::cIn --> PR6["Proses:<br/>tautkan_layer_hirarki.py<br/>+ sync_gabungan_to_lightrag.py"]:::cPr --> OUT6["Hasil Final:<br/>gabungan.graphml + storage_lightrag_2lapis/<br/>7.687 Node / 15.999 Edge (100% Terjangkar)"]:::cFinal
+    end
+
+    %% TAHAP 7
+    subgraph S7 [" Tahap 7: 7_query_dan_evaluasi "]
+        direction LR
+        IN7["Input:<br/>storage_lightrag_2lapis/<br/>+ Skenario QA / CSV"]:::cIn --> PR7["Proses:<br/>query_lightrag_scenario.py<br/>+ run_ragas_eval.py + evaluate_mentor_metrics.py"]:::cPr --> OUT7["Hasil:<br/>CSV Jawaban Skenario + Skor RAGAS<br/>+ Visualisasi HTML Graf"]:::cOut
+    end
+
+    %% Aliran Data Antar Tahapan
+    OUT1 --> IN3
+    OUT2 --> IN3
+    OUT2 --> IN4
+    OUT3 -.->|Peta ID Jangkar| IN4
+    OUT4 --> IN5
+    OUT3 ==> IN6
+    OUT5 ==> IN6
+    OUT6 --> IN7

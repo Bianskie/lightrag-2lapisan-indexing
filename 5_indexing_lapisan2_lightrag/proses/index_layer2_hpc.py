@@ -283,7 +283,7 @@ def main() -> None:
     )
     ap.add_argument(
         "--mapped-chunks-out",
-        default="../hasil/chunks_berjangkar/chunks_all_6doc_mapped.json",
+        default="../../4_persiapan_chunk_berjangkar/hasil/chunks_all_6doc_mapped.json",
         help="Output JSON gabungan chunk berjangkar terpetakan ke chunk-<md5> LightRAG untuk tautkan_layer_hirarki.py.",
     )
     args = ap.parse_args()

@@ -36,7 +36,9 @@ from lightrag.llm.ollama import ollama_embed
 from lightrag.utils import EmbeddingFunc
 from tqdm import tqdm
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(_SCRIPT_DIR))
+sys.path.insert(0, str((_SCRIPT_DIR / "../../5_indexing_lapisan2_lightrag/proses").resolve()))
 from prompt_lightrag_layer2_v1 import ENTITY_TYPES, apply_prompts
 
 
@@ -271,7 +273,7 @@ async def run_batch_csv(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Query LightRAG 2-Lapis untuk Pertanyaan Skenario (Tugas 5 Pabian)")
-    ap.add_argument("--working-dir", default="../hasil/storage_lightrag_2lapis", help="Folder storage LightRAG 2-Lapis")
+    ap.add_argument("--working-dir", default="../../6_penautan_dan_sinkronisasi_graf/hasil/storage_lightrag_2lapis", help="Folder storage LightRAG 2-Lapis")
     ap.add_argument("--csv", default=None, help="Path CSV berisi pertanyaan skenario (Mode Batch)")
     ap.add_argument("--output", default="../hasil/hasil_query_lightrag_2lapis.csv", help="Path CSV output (Mode Batch)")
     ap.add_argument("--scenario", default="", help="Teks latar belakang skenario (Mode Tunggal)")

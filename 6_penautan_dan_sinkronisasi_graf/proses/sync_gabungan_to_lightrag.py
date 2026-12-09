@@ -27,7 +27,9 @@ from lightrag import LightRAG
 from lightrag.llm.ollama import ollama_embed
 from lightrag.utils import EmbeddingFunc, compute_mdhash_id
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(_SCRIPT_DIR))
+sys.path.insert(0, str((_SCRIPT_DIR / "../../5_indexing_lapisan2_lightrag/proses").resolve()))
 from prompt_lightrag_layer2_v1 import ENTITY_TYPES, apply_prompts
 
 
@@ -130,19 +132,28 @@ async def sync_to_lightrag(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Sinkronisasi Graf Gabungan 2-Lapis ke Storage LightRAG")
-    ap.add_argument("--layer2-storage", default="../hasil/storage_lightrag_lapisan2")
+    ap.add_argument("--layer2-storage", default="../../5_indexing_lapisan2_lightrag/hasil/storage_lightrag_lapisan2")
     ap.add_argument("--gabungan-graphml", default="../hasil/graf_gabungan/gabungan.graphml")
     ap.add_argument("--entitas-baru", default="../hasil/graf_gabungan/entitas_baru_embed.json")
     ap.add_argument("--out-storage", default="../hasil/storage_lightrag_2lapis")
     args = ap.parse_args()
 
     script_dir = Path(__file__).resolve().parent
+
+    def _resolve_path(p_str: str) -> Path:
+        p = Path(p_str)
+        if p.is_absolute():
+            return p
+        if not str(p_str).startswith(".."):
+            return (Path.cwd() / p).resolve()
+        return (script_dir / p).resolve()
+
     asyncio.run(
         sync_to_lightrag(
-            layer2_storage=(script_dir / args.layer2_storage).resolve(),
-            gabungan_graphml=(script_dir / args.gabungan_graphml).resolve(),
-            entitas_baru_json=(script_dir / args.entitas_baru).resolve(),
-            final_storage=(script_dir / args.out_storage).resolve(),
+            layer2_storage=_resolve_path(args.layer2_storage),
+            gabungan_graphml=_resolve_path(args.gabungan_graphml),
+            entitas_baru_json=_resolve_path(args.entitas_baru),
+            final_storage=_resolve_path(args.out_storage),
         )
     )
 

@@ -7,9 +7,8 @@ __pycache__/
 # Paket transfer sementara Base64 (tidak perlu di-commit ke Git)
 *.b64
 
-# Log SLURM & output komputasi besar
-*.log
-hasil/
+# Log SLURM sementara di root
+/*.log
 
 # OS & Editor
 .DS_Store
