@@ -240,20 +240,35 @@ async def run_batch_csv(
     print(f"  LLM / Emb : {LLM_MODEL} (think=False, num_ctx={NUM_CTX}) / {EMBED_MODEL}")
     print("=" * 72)
 
+    def _clean_cell(val: Any) -> str:
+        if val is None or (isinstance(val, float) and np.isnan(val)):
+            return ""
+        s = str(val).strip()
+        return "" if s.lower() == "nan" else s
+
     for idx in tqdm(range(start_idx, len(df_in)), initial=start_idx, total=len(df_in), desc="LightRAG 2-Lapis QA"):
         row = df_in.iloc[idx]
-        q_raw = str(row.get("Question") or row.get("question") or "").strip()
-        sc_raw = str(row.get("Background_Scenario") or row.get("background_scenario") or "").strip()
-        gt_raw = str(row.get("Ground_Truth") or row.get("ground_truth") or row.get("reference") or "").strip()
+        q_raw = _clean_cell(row.get("Question") if "Question" in row else row.get("question"))
+        sc_raw = _clean_cell(row.get("Background_Scenario") if "Background_Scenario" in row else row.get("background_scenario"))
+        gt_raw = _clean_cell(
+            row.get("Ground_Truth")
+            if "Ground_Truth" in row
+            else (row.get("ground_truth") if "ground_truth" in row else row.get("reference"))
+        )
 
         full_query = combine_scenario_question(sc_raw, q_raw)
 
-        ctx_text = await rag.aquery(full_query, param=param_context)
-        ans_text = await rag.aquery(full_query, param=param_answer)
+        try:
+            ctx_text = await rag.aquery(full_query, param=param_context)
+            ans_text = await rag.aquery(full_query, param=param_answer)
+        except Exception as e:
+            print(f"[ERROR Row {idx}] Gagal query LightRAG: {e}", flush=True)
+            ctx_text = ""
+            ans_text = f"[ERROR] {e}"
 
         results.append(
             {
-                "ID_QA": int(row.get("ID_QA", idx)),
+                "ID_QA": int(row["ID_QA"]) if "ID_QA" in row and pd.notna(row["ID_QA"]) else idx,
                 "Question": q_raw,
                 "Background_Scenario": sc_raw,
                 "Combined_Query": full_query,
@@ -263,6 +278,11 @@ async def run_batch_csv(
             }
         )
         pd.DataFrame(results).to_csv(output_path, index=False, encoding="utf-8")
+        print(
+            f"[OK {idx + 1}/{len(df_in)}] ID_QA={results[-1]['ID_QA']} | "
+            f"Answer={len(results[-1]['Answer'])} chars | Context={len(results[-1]['Context'])} chars",
+            flush=True,
+        )
 
     print("=" * 72)
     print(f"[SUKSES] {len(results)} jawaban skenario LightRAG 2-Lapis tersimpan di: {output_path}")
