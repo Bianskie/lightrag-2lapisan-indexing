@@ -23,7 +23,7 @@ COLOR_PALETTE = {
     "versipasal": {"bg": "#0284C7", "border": "#0369A1", "shape": "ellipse", "size": 18},
     "peristiwaperubahan": {"bg": "#D97706", "border": "#B45309", "shape": "triangle", "size": 22},
     
-    # Lapisan 2 (Substansi MiniRAG)
+    # Lapisan 2 (Substansi LightRAG)
     "konsep": {"bg": "#059669", "border": "#047857", "shape": "dot", "size": 16},
     "pihak": {"bg": "#0D9488", "border": "#0F766E", "shape": "dot", "size": 18},
     "kewajiban": {"bg": "#4F46E5", "border": "#3730A3", "shape": "dot", "size": 16},
@@ -522,7 +522,7 @@ def generate_html(nodes, edges, output_path: str, title: str):
             <div class="layer-tabs">
                 <div class="layer-tab active" onclick="filterLapisan('all', this)">Semua Lapisan</div>
                 <div class="layer-tab" onclick="filterLapisan('1', this)">Lapisan 1 (Silsilah)</div>
-                <div class="layer-tab" onclick="filterLapisan('2', this)">Lapisan 2 (MiniRAG)</div>
+                <div class="layer-tab" onclick="filterLapisan('2', this)">Lapisan 2 (LightRAG)</div>
             </div>
 
             <div style="font-size: 11px; color: #94A3B8; font-weight: 600;">Filter Tipe Entitas:</div>
@@ -803,16 +803,45 @@ def generate_html(nodes, edges, output_path: str, title: str):
 </body>
 </html>
 """
+    os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(html_template)
     print(f"[SUKSES] Visualisasi HTML interaktif berhasil dibuat di: {output_path}")
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--graphml", default="7_indexing_regulasi_2lapis/5_penautan_graf_gabungan/hasil/gabungan.graphml")
-    ap.add_argument("--out", default="7_indexing_regulasi_2lapis/6_evaluasi_dan_laporan/hasil/visualisasi_graf_gabungan.html")
-    ap.add_argument("--title", default="Visualisasi Graf Pengetahuan Regulasi (2-Lapis)")
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.abspath(os.path.join(script_dir, "..", ".."))
+    default_graphml = os.path.join(
+        project_root,
+        "6_penautan_dan_sinkronisasi_graf",
+        "hasil",
+        "graf_gabungan",
+        "gabungan.graphml",
+    )
+    default_out = os.path.join(
+        project_root,
+        "7_query_dan_evaluasi",
+        "hasil",
+        "visualisasi_graf_gabungan.html",
+    )
+
+    ap = argparse.ArgumentParser(
+        description="Generator Visualisasi Interaktif HTML untuk Graf LightRAG 2-Lapis"
+    )
+    ap.add_argument(
+        "--graphml", "--input",
+        dest="graphml",
+        default=default_graphml,
+        help="Path file GraphML input (default: 6_penautan_dan_sinkronisasi_graf/hasil/graf_gabungan/gabungan.graphml)",
+    )
+    ap.add_argument(
+        "--out", "--output",
+        dest="out",
+        default=default_out,
+        help="Path file HTML output (default: 7_query_dan_evaluasi/hasil/visualisasi_graf_gabungan.html)",
+    )
+    ap.add_argument("--title", default="Visualisasi Graf Pengetahuan Regulasi LightRAG (2-Lapis)")
     args = ap.parse_args()
 
     print(f"Membaca file GraphML dari: {args.graphml} ...")
