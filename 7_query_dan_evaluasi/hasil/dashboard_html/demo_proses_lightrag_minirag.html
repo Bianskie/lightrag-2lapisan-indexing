@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Proses LightRAG vs MiniRAG</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#10b981; --warn:#f59e0b; --err:#ef4444; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  nav { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 20px; background:#020617; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; }
+  nav .brand { font-weight:700; color:var(--accent); margin-right:16px; font-size:15px; }
+  nav a { color:var(--muted); text-decoration:none; padding:6px 11px; border-radius:6px; font-size:13px; transition:.15s; }
+  nav a:hover, nav a.active { background:var(--card); color:#fff; }
+  nav a.active { border:1px solid var(--accent); color:var(--accent); }
+  .container { max-width:1360px; margin:0 auto; padding:22px; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  h2 { font-size:17px; margin:18px 0 10px; color:var(--accent); }
+  p.sub { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin-bottom:20px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .card .val { font-size:26px; font-weight:700; color:#fff; margin:4px 0; }
+  .card .lbl { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .card a.btn { display:inline-block; margin-top:10px; padding:7px 12px; background:var(--accent); color:#020617; font-weight:600; border-radius:6px; text-decoration:none; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; background:var(--card); border-radius:8px; overflow:hidden; }
+  th, td { padding:9px 11px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:#0f172a; color:var(--accent); font-weight:600; }
+  tr:hover td { background:#26354d; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; }
+  .b-ok { background:#064e3b; color:#6ee7b7; }
+  .b-warn { background:#78350f; color:#fcd34d; }
+  .b-err { background:#7f1d1d; color:#fca5a5; }
+  .b-info { background:#1e3a8a; color:#93c5fd; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; background:var(--card); padding:10px 14px; border-radius:8px; border:1px solid var(--border); }
+  .toolbar input, .toolbar select, .toolbar button { padding:6px 10px; border-radius:6px; border:1px solid var(--border); background:#0f172a; color:#fff; font-size:13px; }
+  .toolbar button { background:var(--accent); color:#020617; font-weight:600; cursor:pointer; border:none; }
+  .toolbar button.sec { background:#334155; color:#fff; }
+  #network, .net-box { width:100%; height:640px; background:#0b1220; border:1px solid var(--border); border-radius:10px; }
+  .detail-box { margin-top:12px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; font-size:13px; }
+  .bar-wrap { background:#0f172a; border-radius:6px; height:14px; width:100%; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:6px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:900px) { .split { grid-template-columns:1fr; } }
+</style>
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+<nav>
+  <span class="brand">LightRAG 2-Lapis &amp; RAGAS Dashboard</span>
+  <a href="index.html" class="">Beranda</a>
+  <a href="ragas_context_analysis.html" class="">Analisis Konteks RAGAS</a>
+  <a href="graf_relasi_uu31_uu45.html" class="">Relasi UU 31/2004 &amp; UU 45/2009</a>
+  <a href="graf_pidana_kewenangan.html" class="">Tindak Pidana &amp; Kewenangan</a>
+  <a href="demo_proses_lightrag_minirag.html" class="active">Demo LightRAG vs MiniRAG</a>
+  <a href="graf_eksplorasi_terfilter.html" class="">Eksplorasi Terfilter</a>
+</nav>
+<div class="container">
+
+<h1>Demo Proses Interaktif: LightRAG 2-Lapis vs MiniRAG</h1>
+<p class="sub">Simulasi visual alur kerja ketika sistem menerima pertanyaan skenario: <i>"Kalau saya nakhoda kapal asing dan beroperasi di ZEEI tanpa SIPI, dari pasal mana saja saya bisa dikenai pidana?"</i></p>
+
+<div class="split">
+  <div class="card">
+    <h2 style="margin-top:0;">Alur LightRAG 2-Lapis Hirarki (Gemma 4:12B + BGE-M3)</h2>
+    <div id="netLR" class="net-box" style="height:430px;"></div>
+    <p style="margin-top:10px;font-size:13px;color:#cbd5e1;">
+      <b>Keunggulan:</b> Pencarian <code>mode="mix"</code> langsung mengunci versi pasal yang berlaku lewat <b>Lapisan 1</b> (<code>UU 31/2004 &rarr; UU 45/2009</code>), menelusuri relasi kausal <b>Lapisan 2</b> (<code>rumusan tindak pidana &rarr; ancaman pidana</code>), dan membatasi konteks padat <b>&le; 7.000 token</b> (6 chunk terpilih).
+    </p>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0;color:#fbbf24;">Alur MiniRAG Baseline (1-Lapis / Federated)</h2>
+    <div id="netMR" class="net-box" style="height:430px;"></div>
+    <p style="margin-top:10px;font-size:13px;color:#cbd5e1;">
+      <b>Tantangan:</b> Graf 1-lapis tanpa hierarki versi pasal menarik konteks sangat panjang (rata-rata <b>~152.000 karakter / ~38K token</b>), sehingga lebih rentan *noise* lintas UU dan membutuhkan *context-budgeting* saat dievaluasi RAGAS.
+    </p>
+  </div>
+</div>
+
+<h2>Perbandingan Langkah demi Langkah</h2>
+<table>
+  <thead><tr><th>Tahap Proses</th><th>LightRAG 2-Lapis Hirarki</th><th>MiniRAG Baseline (1-Lapis)</th></tr></thead>
+  <tbody>
+    <tr><td><b>1. Input &amp; Keyword</b></td><td>Menggabungkan Skenario + Pertanyaan; ekstraksi keyword <i>local</i> (entitas) &amp; <i>global</i> (tema hukum).</td><td>Ekstraksi keyword flat (<code>query2kwd</code>) dari pool entitas tanpa pemisahan versi regulasi.</td></tr>
+    <tr><td><b>2. Penelusuran Graf</b></td><td>Menelusuri Lapisan 1 (silsilah UU 31/2004 &rarr; UU 45/2009) lalu melompat ke norma &amp; sanksi Lapisan 2.</td><td>Menelusuri graf tunggal 1-lapis; hubungan perubahan antar-UU sering tidak terpisah tegas.</td></tr>
+    <tr><td><b>3. Ukuran Konteks</b></td><td>Terkendali ketat (<code>max_total_tokens=7000</code>, ~6 chunk + 15 entitas + 19 relasi).</td><td>Sangat panjang (~152K karakter), melampaui context window 8K–32K model lokal.</td></tr>
+    <tr><td><b>4. Hasil Jawaban</b></td><td>Presisi menyebutkan <b>Pasal 93 ayat (2) jo Pasal 27 ayat (2) UU 45/2009</b> (penjara 6 thn &amp; denda Rp20 M).</td><td>Cenderung tercampur rujukan pasal dari regulasi/versi lain bila tidak difilter ketat.</td></tr>
+  </tbody>
+</table>
+<script>
+const opts = {
+  layout: { hierarchical: { direction: 'UD', sortMethod: 'directed', levelSeparation: 75, nodeSpacing: 145 } },
+  physics: false,
+  edges: { arrows: 'to', color: '#94a3b8', font: { size: 10, color: '#cbd5e1', strokeWidth: 0 } },
+  nodes: { font: { color: '#ffffff', size: 11 }, margin: 8 }
+};
+new vis.Network(document.getElementById('netLR'), { nodes: new vis.DataSet([{"id": "Q", "label": "Pertanyaan Skenario\n(Kapal Asing ZEEI tanpa SIPI)", "shape": "box", "color": "#0284c7"}, {"id": "KW", "label": "Ekstraksi Keyword\n(Local + Global)", "shape": "ellipse", "color": "#4f46e5"}, {"id": "L1_UU", "label": "Lapisan 1: UU 31/2004\n--diubah--> UU 45/2009", "shape": "diamond", "color": "#e11d48"}, {"id": "L1_P93", "label": "Lapisan 1: Pasal 93 ayat (2)\nversi UU 45/2009", "shape": "box", "color": "#2563eb"}, {"id": "L2_TP", "label": "Lapisan 2: Tindak Pidana\nTanpa SIPI di ZEEI", "shape": "square", "color": "#b91c1c"}, {"id": "L2_SK", "label": "Lapisan 2: Sanksi Kumulatif\n6 Thn & Rp20 Miliar", "shape": "triangleDown", "color": "#dc2626"}, {"id": "CHK", "label": "6 Vector Chunks Terpilih\n(Token Terjaga <= 7.000)", "shape": "box", "color": "#059669"}, {"id": "ANS", "label": "Jawaban Chatbot Akurat\n(Pasal 93(2) jo 27(2) UU 45/2009)", "shape": "box", "color": "#10b981"}]), edges: new vis.DataSet([{"from": "Q", "to": "KW", "label": "1. Query"}, {"from": "KW", "to": "L1_UU", "label": "2a. Silsilah L1"}, {"from": "L1_UU", "to": "L1_P93", "label": "2b. Versi Berlaku"}, {"from": "L1_P93", "to": "L2_TP", "label": "3a. rumusan pidana"}, {"from": "L2_TP", "to": "L2_SK", "label": "3b. ancaman pidana"}, {"from": "KW", "to": "CHK", "label": "4. Mix Vector"}, {"from": "L2_SK", "to": "ANS", "label": "5a. Bukti Graf"}, {"from": "CHK", "to": "ANS", "label": "5b. Bukti Teks"}]) }, opts);
+new vis.Network(document.getElementById('netMR'), { nodes: new vis.DataSet([{"id": "MQ", "label": "Pertanyaan Skenario\n(Kapal Asing ZEEI tanpa SIPI)", "shape": "box", "color": "#0284c7"}, {"id": "MKW", "label": "Query2Kwd\n(Entity Pool Flat)", "shape": "ellipse", "color": "#64748b"}, {"id": "MG", "label": "Graf 1-Lapis Flat\n(Banyak Node Terisolasi / Noise)", "shape": "dot", "color": "#d97706"}, {"id": "MC", "label": "Puluhan Chunk Panjang\n(~152K Karakter / ~38K Token)", "shape": "box", "color": "#dc2626"}, {"id": "MA", "label": "Jawaban LLM\n(Rawan Noise Lintas UU / Versi)", "shape": "box", "color": "#f59e0b"}]), edges: new vis.DataSet([{"from": "MQ", "to": "MKW", "label": "1. Extract Kwd"}, {"from": "MKW", "to": "MG", "label": "2. Graph Hop"}, {"from": "MG", "to": "MC", "label": "3. Tarik Semua Chunk"}, {"from": "MC", "to": "MA", "label": "4. Generate"}]) }, opts);
+</script>
+</div></body></html>

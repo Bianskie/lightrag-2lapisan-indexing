@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard LightRAG 2-Lapis & RAGAS</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#10b981; --warn:#f59e0b; --err:#ef4444; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  nav { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:12px 20px; background:#020617; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; }
+  nav .brand { font-weight:700; color:var(--accent); margin-right:16px; font-size:15px; }
+  nav a { color:var(--muted); text-decoration:none; padding:6px 11px; border-radius:6px; font-size:13px; transition:.15s; }
+  nav a:hover, nav a.active { background:var(--card); color:#fff; }
+  nav a.active { border:1px solid var(--accent); color:var(--accent); }
+  .container { max-width:1360px; margin:0 auto; padding:22px; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  h2 { font-size:17px; margin:18px 0 10px; color:var(--accent); }
+  p.sub { color:var(--muted); font-size:14px; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin-bottom:20px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .card .val { font-size:26px; font-weight:700; color:#fff; margin:4px 0; }
+  .card .lbl { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .card a.btn { display:inline-block; margin-top:10px; padding:7px 12px; background:var(--accent); color:#020617; font-weight:600; border-radius:6px; text-decoration:none; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; background:var(--card); border-radius:8px; overflow:hidden; }
+  th, td { padding:9px 11px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:#0f172a; color:var(--accent); font-weight:600; }
+  tr:hover td { background:#26354d; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; }
+  .b-ok { background:#064e3b; color:#6ee7b7; }
+  .b-warn { background:#78350f; color:#fcd34d; }
+  .b-err { background:#7f1d1d; color:#fca5a5; }
+  .b-info { background:#1e3a8a; color:#93c5fd; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; background:var(--card); padding:10px 14px; border-radius:8px; border:1px solid var(--border); }
+  .toolbar input, .toolbar select, .toolbar button { padding:6px 10px; border-radius:6px; border:1px solid var(--border); background:#0f172a; color:#fff; font-size:13px; }
+  .toolbar button { background:var(--accent); color:#020617; font-weight:600; cursor:pointer; border:none; }
+  .toolbar button.sec { background:#334155; color:#fff; }
+  #network, .net-box { width:100%; height:640px; background:#0b1220; border:1px solid var(--border); border-radius:10px; }
+  .detail-box { margin-top:12px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; font-size:13px; }
+  .bar-wrap { background:#0f172a; border-radius:6px; height:14px; width:100%; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:6px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:900px) { .split { grid-template-columns:1fr; } }
+</style>
+
+</head>
+<body>
+<nav>
+  <span class="brand">LightRAG 2-Lapis &amp; RAGAS Dashboard</span>
+  <a href="index.html" class="active">Beranda</a>
+  <a href="ragas_context_analysis.html" class="">Analisis Konteks RAGAS</a>
+  <a href="graf_relasi_uu31_uu45.html" class="">Relasi UU 31/2004 &amp; UU 45/2009</a>
+  <a href="graf_pidana_kewenangan.html" class="">Tindak Pidana &amp; Kewenangan</a>
+  <a href="demo_proses_lightrag_minirag.html" class="">Demo LightRAG vs MiniRAG</a>
+  <a href="graf_eksplorasi_terfilter.html" class="">Eksplorasi Terfilter</a>
+</nav>
+<div class="container">
+
+<h1>Dashboard Visualisasi Graf Pengetahuan 2-Lapis &amp; Analisis Data Uji RAGAS</h1>
+<p class="sub">Halaman beranda ini sengaja dibuat <b>super ringan</b> (tanpa merender seluruh 7,687 node sekaligus). Pilih modul visualisasi spesifik di bawah ini sesuai kebutuhan audit &amp; demo.</p>
+
+<div class="grid">
+  <div class="card"><div class="lbl">Total Node Graf Gabungan</div><div class="val">7,687</div><div class="lbl">Lapisan 1: 3,750 | Lapisan 2: 3,937</div></div>
+  <div class="card"><div class="lbl">Total Edge / Relasi</div><div class="val">15,999</div><div class="lbl">Multi-Regulasi 2-Lapis Hirarki</div></div>
+  <div class="card"><div class="lbl">Tindak Pidana &amp; Sanksi</div><div class="val">1,565</div><div class="lbl">Pidana: 780 | Sanksi: 785</div></div>
+  <div class="card"><div class="lbl">Kewenangan &amp; Pihak</div><div class="val">475</div><div class="lbl">Hak/Wewenang: 178 | Pihak: 297</div></div>
+</div>
+
+<h2>Menu Modul Visualisasi Ringan</h2>
+<div class="grid">
+  <div class="card">
+    <div class="lbl">Modul 1 — Audit Data Uji RAGAS</div>
+    <p style="margin-top:6px;font-size:13px;">Menjawab 4 pertanyaan pembimbing: rata-rata top-k chunk, rata-rata token chunk, posisi top-k konteks relevan, dan cakupan context window <b>Gemma vs GPT vs Qwen</b>.<br><br>Rata-rata <b>95 chunk/pertanyaan</b> (~<b>25,648 token</b>/baris), konteks relevan rata-rata di urutan <b>top-k #21.63</b>.</p>
+    <a class="btn" href="ragas_context_analysis.html">Buka Analisis RAGAS &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="lbl">Modul 2 — Relasi UU 31/2004 &amp; UU 45/2009</div>
+    <p style="margin-top:6px;font-size:13px;">Subgraf ringan khusus memperlihatkan silsilah perubahan, peristiwa perubahan, dan versi pasal antara <b>UU Nomor 31 Tahun 2004</b> dan <b>UU Nomor 45 Tahun 2009</b>.</p>
+    <a class="btn" href="graf_relasi_uu31_uu45.html">Buka Relasi UU &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="lbl">Modul 3 — Tindak Pidana &amp; Kewenangan Lembaga</div>
+    <p style="margin-top:6px;font-size:13px;">Subgraf terfokus daftar <b>Tindak Pidana, Ancaman Sanksi</b>, dan <b>Kewenangan Lembaga/Aparat</b> lengkap dengan tabel ringkasan &amp; tombol filter kategori.</p>
+    <a class="btn" href="graf_pidana_kewenangan.html">Buka Pidana &amp; Kewenangan &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="lbl">Modul 4 — Demo Proses LightRAG vs MiniRAG</div>
+    <p style="margin-top:6px;font-size:13px;">Visualisasi langkah-demi-langkah cara kerja <b>LightRAG 2-Lapis</b> vs <b>MiniRAG</b> saat menerima pertanyaan skenario hukum perikanan hingga menghasilkan jawaban.</p>
+    <a class="btn" href="demo_proses_lightrag_minirag.html">Buka Demo Proses &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="lbl">Modul 5 — Eksplorasi Graf Terfilter</div>
+    <p style="margin-top:6px;font-size:13px;">Penjelajahan graf penuh dengan <b>filter awal ringan</b> (default hanya Lapisan 1 / Top-150 node) agar browser tidak pernah macet.</p>
+    <a class="btn" href="graf_eksplorasi_terfilter.html">Buka Eksplorasi &rarr;</a>
+  </div>
+</div>
+</div></body></html>
