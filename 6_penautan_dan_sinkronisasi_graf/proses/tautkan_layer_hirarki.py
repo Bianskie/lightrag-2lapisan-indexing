@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--lapisan1", required=True)
     ap.add_argument("--metadata", default="metadata_regulasi.json")
     ap.add_argument("--skema", default="skema_relasi_regulasi.yaml")
+    ap.add_argument("--vdb-chunks", default=None, help="Opsional: path vdb_chunks.json untuk validasi ketat ID chunk")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -59,6 +60,38 @@ def main():
             for nm in [p["label"]] + p.get("alias", []) + ([p["induk_alias"]] if p.get("induk_alias") else []):
                 korpus[low(nm)] = p["id"]
     chunks = {c["chunk_id"]: c for c in json.load(open(a.chunks, encoding="utf-8"))}
+
+    # Kumpulkan himpunan chunk_id sah dari vdb_chunks.json (kontrak ketat LightRAG)
+    vdb_chunks_path = a.vdb_chunks or os.path.join(os.path.dirname(os.path.abspath(a.graf)), "vdb_chunks.json")
+    valid_chunk_ids = set(chunks.keys())
+    if os.path.isfile(vdb_chunks_path):
+        try:
+            vdb_raw = json.load(open(vdb_chunks_path, encoding="utf-8"))
+            vdb_ids = {
+                str(row.get("__id__") or row.get("id") or "").strip()
+                for row in vdb_raw.get("data", [])
+                if isinstance(row, dict)
+            }
+            vdb_ids.discard("")
+            if vdb_ids:
+                valid_chunk_ids = vdb_ids
+                print(f"[INFO] Kontrak source_id ketat aktif: {len(valid_chunk_ids)} chunk sah dari {vdb_chunks_path}")
+        except Exception as e:
+            print(f"[PERINGATAN] Gagal membaca {vdb_chunks_path}, fallback ke chunks mapped: {e}")
+
+    def sanitize_source_id(raw_sid: str) -> str:
+        toks = [c.strip() for c in str(raw_sid or "").split(SEP) if c.strip() in valid_chunk_ids]
+        return SEP.join(dict.fromkeys(toks))
+
+    # Peta balik: versi_id Lapisan 1 -> daftar chunk_id asli Lapisan 2 (Real Chunk Grounding)
+    versi_to_chunks = collections.defaultdict(list)
+    for cid, cobj in chunks.items():
+        if cid not in valid_chunk_ids:
+            continue
+        for vid in cobj.get("versi_id", []) or []:
+            if cid not in versi_to_chunks[vid]:
+                versi_to_chunks[vid].append(cid)
+
     G = nx.read_graphml(a.graf)
     lower_names = all(n == n.lower() for n in G.nodes)
 
@@ -104,6 +137,13 @@ def main():
             st["peraturan_korpus_ditulis"] += 1
             galat["peraturan korpus ditulis LLM (dilebur ke Lapisan 1)"].append(n)
 
+    # Lengkapi peta versi_to_chunks dari node struktur Lapisan 2 yang dilebur ke VersiPasal Lapisan 1
+    for n_l2, l1_id in peta.items():
+        if N1.get(l1_id, {}).get("kelas") == "VersiPasal":
+            for cid in chunk_ids(G.nodes[n_l2]):
+                if cid in valid_chunk_ids and cid not in versi_to_chunks[l1_id]:
+                    versi_to_chunks[l1_id].append(cid)
+
     # ---- graf gabungan: mulai dari Lapisan 1
     H = nx.Graph()
     nm = (lambda s: s.lower()) if lower_names else (lambda s: s)
@@ -128,13 +168,20 @@ def main():
                 desc.append(f"sumber resmi: {n['url_sumber']}")
         elif n.get("kelas") == "ButirAmar":
             desc += [n.get("sasaran_teks") or "", n.get("jenis_amar") or "", n.get("tafsir") or ""]
+
+        # Kontrak ketat LightRAG: source_id HANYA berisi chunk_id asli Lapisan 2 (Real Chunk Grounding)
+        # untuk VersiPasal, atau "" untuk node murni metadata Lapisan 1.
+        grounded_chunks = versi_to_chunks.get(n["id"], []) if n.get("kelas") == "VersiPasal" else []
         node_attrs = {
             "entity_type": low(n.get("kelas", "")),
             "eli_id": n["id"],
+            "provenance_id": n["id"],
             "lapisan": 1,
             "description": ". ".join(x for x in desc if x),
-            "source_id": n.get("sumber") or n["id"],
+            "source_id": SEP.join(grounded_chunks),
         }
+        if n.get("sumber"):
+            node_attrs["sumber_pengundangan"] = str(n["sumber"])
         if n.get("url_sumber"):
             node_attrs["url_sumber"] = str(n["url_sumber"])
         if n.get("status"):
@@ -144,7 +191,7 @@ def main():
         if e["dari"] in N1 and e["ke"] in N1:
             H.add_edge(l1_name(e["dari"]), l1_name(e["ke"]), relasi=e["relasi"], keywords=e["relasi"].replace("_", " "),
                        description=f"{N1[e['dari']]['label']} {e['relasi'].replace('_', ' ')} {N1[e['ke']]['label']}",
-                       weight=10.0, lapisan=1, source_id="lapisan1")
+                       weight=10.0, lapisan=1, source_id="", asal_relasi="lapisan1")
 
     def target(n):
         return l1_name(peta[n]) if n in peta else n
@@ -152,7 +199,9 @@ def main():
     for n, d in G.nodes(data=True):
         if n in peta:
             continue
-        H.add_node(n, **{k: v for k, v in d.items()}, lapisan=2)
+        clean_d = {k: v for k, v in d.items()}
+        clean_d["source_id"] = sanitize_source_id(clean_d.get("source_id", ""))
+        H.add_node(n, **clean_d, lapisan=2)
 
     # ---- 3. relasi
     tipe = {n: d.get("entity_type") for n, d in G.nodes(data=True)}
@@ -185,6 +234,7 @@ def main():
                 st["jenis_melanggar_skema"] += 1
                 galat["jenis entitas melanggar arah skema"].append(f"'{kw}': {u} [{tipe.get(u)}] -- {v} [{tipe.get(v)}]")
         attrs = dict(d, relasi=rel, lapisan=2, sumber_ke_target=f"{target(a_)} -> {target(b_)}")
+        attrs["source_id"] = sanitize_source_id(attrs.get("source_id", ""))
         if kw and REL[kw].get("sifat"):
             attrs["sifat"] = REL[kw]["sifat"]
         H.add_edge(target(a_), target(b_), **attrs)
@@ -213,7 +263,7 @@ def main():
         if G.degree(n) == 0:
             st["norma_yatim"] += 1
 
-    # ---- 5. turunan mengancamkan
+    # ---- 5. turunan mengancamkan (mewarisi chunk_id asli dari merumuskan + diancam)
     for n, d in list(H.nodes(data=True)):
         if d.get("lapisan") == 2 and d.get("entity_type") == "tindak_pidana":
             vs = [x for x in H.neighbors(n) if H.edges[n, x].get("relasi") == "merumuskan"]
@@ -221,15 +271,22 @@ def main():
             for v in vs:
                 for s in ss:
                     if not H.has_edge(v, s):
+                        raw_derived = SEP.join([
+                            str(H.edges[n, v].get("source_id", "")),
+                            str(H.edges[n, s].get("source_id", "")),
+                            str(H.nodes[v].get("source_id", "")),
+                        ])
                         H.add_edge(v, s, relasi="mengancamkan", keywords="mengancamkan", lapisan=2, weight=5.0,
-                                   description=f"{v} mengancamkan {s} (turunan)", source_id="turunan")
+                                   description=f"{v} mengancamkan {s} (turunan)",
+                                   source_id=sanitize_source_id(raw_derived), asal_relasi="turunan")
                         st["turunan_mengancamkan"] += 1
 
     os.makedirs(a.out, exist_ok=True)
     nx.write_graphml(H, os.path.join(a.out, "gabungan.graphml"))
-    embed = {"entitas": [{"nama": n, "entity_type": d.get("entity_type"), "description": d.get("description", "")}
+    embed = {"entitas": [{"nama": n, "entity_type": d.get("entity_type"), "description": d.get("description", ""),
+                          "source_id": d.get("source_id", "")}
                          for n, d in H.nodes(data=True) if d.get("lapisan") == 1],
-             "catatan": "Node Lapisan 1 belum ada di vdb_entities MiniRAG; embed ulang dengan model yang sama (bge-m3)."}
+             "catatan": "Node Lapisan 1 belum ada di vdb_entities LightRAG; embed ulang dengan model yang sama (bge-m3)."}
     json.dump(embed, open(os.path.join(a.out, "entitas_baru_embed.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     def pct(x, y):

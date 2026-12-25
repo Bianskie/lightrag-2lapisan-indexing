@@ -116,6 +116,7 @@ python 6_penautan_dan_sinkronisasi_graf/proses/tautkan_layer_hirarki.py \
     --lapisan1 3_graf_lapisan1_regulasi/hasil \
     --metadata 1_parsing_metadata_jdih/hasil/metadata_regulasi.json \
     --skema 3_graf_lapisan1_regulasi/proses/skema_relasi_regulasi.yaml \
+    --vdb-chunks 5_indexing_lapisan2_lightrag/hasil/storage_lightrag_lapisan2/vdb_chunks.json \
     --out 6_penautan_dan_sinkronisasi_graf/hasil/graf_gabungan
 
 python 6_penautan_dan_sinkronisasi_graf/proses/sync_gabungan_to_lightrag.py \

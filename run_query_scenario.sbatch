@@ -6,7 +6,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64G
-#SBATCH --output=7_query_dan_evaluasi/hasil/lightrag_2lapis_qa_%j.log
+#SBATCH --output=7_query_dan_evaluasi/hasil_2/lightrag_2lapis_qa_%j.log
 
 # ==============================================================================
 # SLURM Batch Script: Tahap 7 — Batch Query LightRAG 2-Lapis (100 Skenario QA)
@@ -18,15 +18,15 @@
 #                     (default: 7_query_dan_evaluasi/input/scenario_perikanan_qa_input.csv)
 #                     Ketik "single" jika ingin uji 1 pertanyaan skenario CLI saja.
 #   $2 = CSV_OUTPUT : path CSV output
-#                     (default: 7_query_dan_evaluasi/hasil/hasil_query_lightrag_2lapis.csv)
+#                     (default: 7_query_dan_evaluasi/hasil_2/hasil_query_lightrag_2lapis.csv)
 #   $3 = MAX_ROWS   : batas jumlah baris untuk uji coba (kosongkan = semua 100 baris)
 #
 # Contoh Pemakaian di HPC (~/task/lightrag_2lapis):
-#   1) Jalankan batch penuh 100 pertanyaan skenario (DEFAULT):
+#   1) Jalankan batch penuh 100 pertanyaan skenario (DEFAULT -> ke hasil_2/):
 #      sbatch run_query_scenario.sbatch
 #
 #   2) Uji coba cepat 3 baris terlebih dahulu:
-#      sbatch run_query_scenario.sbatch 7_query_dan_evaluasi/input/scenario_perikanan_qa_input.csv 7_query_dan_evaluasi/hasil/test_3baris.csv 3
+#      sbatch run_query_scenario.sbatch 7_query_dan_evaluasi/input/scenario_perikanan_qa_input.csv 7_query_dan_evaluasi/hasil_2/test_3baris.csv 3
 #
 #   3) Uji 1 pertanyaan skenario tunggal (CLI):
 #      sbatch run_query_scenario.sbatch single
@@ -35,11 +35,11 @@
 set -e
 
 CSV_IN="${1:-7_query_dan_evaluasi/input/scenario_perikanan_qa_input.csv}"
-CSV_OUT="${2:-7_query_dan_evaluasi/hasil/hasil_query_lightrag_2lapis.csv}"
+CSV_OUT="${2:-7_query_dan_evaluasi/hasil_2/hasil_query_lightrag_2lapis.csv}"
 MAX_ROWS_ARG="${3:-}"
 
 cd "${SLURM_SUBMIT_DIR:-$HOME/task/lightrag_2lapis}"
-mkdir -p 7_query_dan_evaluasi/hasil
+mkdir -p 7_query_dan_evaluasi/hasil_2
 
 [ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"
 source "$HOME/miniconda3/etc/profile.d/conda.sh"

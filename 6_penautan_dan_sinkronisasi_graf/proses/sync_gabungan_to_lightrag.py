@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 import numpy as np
+import networkx as nx
 from lightrag import LightRAG
 from lightrag.llm.ollama import ollama_embed
 from lightrag.utils import EmbeddingFunc, compute_mdhash_id
@@ -84,7 +85,21 @@ async def sync_to_lightrag(
     shutil.copy2(gabungan_graphml, target_graphml)
     print(f"[OK] Graf gabungan dipasang ke: {target_graphml}")
 
-    # 3. Embed ulang seluruh node Lapisan 1 ke entities_vdb LightRAG
+    # 2b. Bersihkan cache query lama (mix:query:, hybrid:query:, dll.) tanpa menghapus cache ekstraksi L2
+    cache_path = final_storage / "kv_store_llm_response_cache.json"
+    if cache_path.is_file():
+        try:
+            cache_data = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(cache_data, dict):
+                removed_keys = [k for k in list(cache_data.keys()) if ":query:" in str(k)]
+                for rk in removed_keys:
+                    cache_data.pop(rk, None)
+                cache_path.write_text(json.dumps(cache_data, ensure_ascii=False), encoding="utf-8")
+                print(f"[OK] Cache query lama dibersihkan: {len(removed_keys)} entri dihapus (cache ekstraksi L2 aman).")
+        except Exception as e:
+            print(f"[PERINGATAN] Gagal membersihkan cache query: {e}")
+
+    # 3. Embed ulang seluruh node Lapisan 1 ke entities_vdb LightRAG (source_id ketat = real chunk_id atau "")
     payload = json.loads(entitas_baru_json.read_text(encoding="utf-8"))
     entitas_l1 = payload.get("entitas", [])
     print(f"[INFO] Memulai re-indexing embedding ({EMBED_MODEL}) untuk {len(entitas_l1)} node Lapisan 1...")
@@ -113,20 +128,81 @@ async def sync_to_lightrag(
                 continue
             desc = str(item.get("description", "")).strip()
             etype = str(item.get("entity_type", "peraturan")).strip()
+            clean_sid = str(item.get("source_id", "")).strip()
             vdb_key = compute_mdhash_id(nama, prefix="ent-")
             data_for_vdb[vdb_key] = {
                 "entity_name": nama,
                 "entity_type": etype,
                 "content": f"{nama}\n{desc}".strip(),
-                "source_id": "lapisan1",
+                "source_id": clean_sid,
                 "file_path": "lapisan1_metadata_jdih",
             }
         await rag.entities_vdb.upsert(data_for_vdb)
         await rag.entities_vdb.index_done_callback()
         print(f"[OK] {len(data_for_vdb)} node Lapisan 1 berhasil di-embed ke vdb_entities.json LightRAG!")
 
+    # 4. HARD PRE-FLIGHT VALIDATION GATE (Kontrak source_id ketat + url_sumber + cache bersih)
+    vdb_chunks_path = final_storage / "vdb_chunks.json"
+    vdb_chunks_raw = json.loads(vdb_chunks_path.read_text(encoding="utf-8"))
+    valid_chunk_ids = {
+        str(r.get("__id__") or r.get("id") or "").strip()
+        for r in vdb_chunks_raw.get("data", [])
+        if isinstance(r, dict)
+    }
+    valid_chunk_ids.discard("")
+
+    G_final = nx.read_graphml(target_graphml)
+    missing_graph = []
+    grounded_l1_nodes = 0
+    for nid, nd in G_final.nodes(data=True):
+        sid = str(nd.get("source_id", "") or "").strip()
+        if nd.get("lapisan") in (1, "1") and sid:
+            grounded_l1_nodes += 1
+        for tok in [t.strip() for t in sid.split("<SEP>") if t.strip()]:
+            if tok not in valid_chunk_ids:
+                missing_graph.append(("node", nid, tok))
+    for u, v, ed in G_final.edges(data=True):
+        sid = str(ed.get("source_id", "") or "").strip()
+        for tok in [t.strip() for t in sid.split("<SEP>") if t.strip()]:
+            if tok not in valid_chunk_ids:
+                missing_graph.append(("edge", f"{u}->{v}", tok))
+
+    vdb_ent_raw = json.loads((final_storage / "vdb_entities.json").read_text(encoding="utf-8"))
+    missing_vdb = []
+    for row in vdb_ent_raw.get("data", []):
+        if not isinstance(row, dict):
+            continue
+        sid = str(row.get("source_id", "") or "").strip()
+        for tok in [t.strip() for t in sid.split("<SEP>") if t.strip()]:
+            if tok not in valid_chunk_ids:
+                missing_vdb.append((row.get("entity_name", "?"), tok))
+
+    raw_graph_txt = target_graphml.read_text(encoding="utf-8")
+    bpk_cnt = raw_graph_txt.count("peraturan.bpk.go.id")
+    kkp_cnt = raw_graph_txt.count("jdih.kkp.go.id")
+
     print("=" * 72)
-    print(f"[SUKSES] Storage LightRAG 2-Lapis siap digunakan untuk query di: {final_storage}")
+    print("[VALIDATION GATE] Audit Integritas Storage LightRAG 2-Lapis:")
+    print(f"  - Chunk sah di vdb_chunks.json           : {len(valid_chunk_ids)}")
+    print(f"  - Node Lapisan 1 ter-grounding ke chunk  : {grounded_l1_nodes}")
+    print(f"  - source_id ilegal di GraphML            : {len(missing_graph)}")
+    print(f"  - source_id ilegal di vdb_entities.json  : {len(missing_vdb)}")
+    print(f"  - URL sumber di GraphML (bpk / jdih_kkp) : {bpk_cnt} / {kkp_cnt}")
+    print("=" * 72)
+
+    if missing_graph or missing_vdb:
+        raise RuntimeError(
+            f"[VALIDATION FAILED] Ditemukan source_id di luar vdb_chunks.json! "
+            f"GraphML missing={len(missing_graph)} (sample: {missing_graph[:5]}), "
+            f"VDB missing={len(missing_vdb)} (sample: {missing_vdb[:5]})."
+        )
+    if bpk_cnt < 5 or kkp_cnt < 1:
+        raise RuntimeError(
+            f"[VALIDATION FAILED] URL sumber di GraphML tidak lengkap (bpk={bpk_cnt}, jdih_kkp={kkp_cnt})."
+        )
+
+    print("=" * 72)
+    print(f"[SUKSES] Storage LightRAG 2-Lapis LOLOS VALIDASI & siap query di: {final_storage}")
     print("=" * 72)
 
 
