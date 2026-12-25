@@ -125,7 +125,7 @@ python 6_penautan_dan_sinkronisasi_graf/proses/sync_gabungan_to_lightrag.py \
     --out-storage 6_penautan_dan_sinkronisasi_graf/hasil/storage_lightrag_2lapis
 
 echo "=================================================================="
-echo "[VERIFIKASI] Ringkasan url_sumber pada Lapisan 1 Terbaru:"
+echo "[VERIFIKASI] Ringkasan url_sumber pada Lapisan 1 & Graf Gabungan:"
 echo "=================================================================="
 python -c "
 import json
@@ -134,6 +134,14 @@ for n in data['nodes']:
     if n.get('kelas') == 'Peraturan':
         print(f\"  - {n['id']:18s} | {n.get('label',''):32s} | status={n.get('status','-'):14s} | url={n.get('url_sumber','-')}\")
 "
+for f in \
+    3_graf_lapisan1_regulasi/hasil/lapisan1.json \
+    6_penautan_dan_sinkronisasi_graf/hasil/graf_gabungan/gabungan.graphml \
+    6_penautan_dan_sinkronisasi_graf/hasil/graf_gabungan/entitas_baru_embed.json \
+    6_penautan_dan_sinkronisasi_graf/hasil/storage_lightrag_2lapis/graph_chunk_entity_relation.graphml \
+    6_penautan_dan_sinkronisasi_graf/hasil/storage_lightrag_2lapis/vdb_entities.json; do
+    echo "  [CHECK] $f -> bpk: $(grep -o 'peraturan.bpk.go.id' "$f" | wc -l) | jdih_kkp: $(grep -o 'jdih.kkp.go.id' "$f" | wc -l)"
+done
 
 echo "=================================================================="
 echo "[SELESAI] Rebuild Lapisan 1 + Merging Selesai 100% (Lapisan 2 Aman)!"

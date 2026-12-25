@@ -121,10 +121,25 @@ def main():
                 desc.append("teks: " + n["teks"][:400])
         elif n.get("kelas") == "Peraturan":
             desc += [n.get("judul", ""), f"status {n.get('status', '?')}", f"berlaku {n.get('tanggal_berlaku', '?')}"]
+            if n.get("url_sumber"):
+                desc.append(f"sumber resmi: {n['url_sumber']}")
+        elif n.get("kelas") == "PutusanPengadilan":
+            if n.get("url_sumber"):
+                desc.append(f"sumber resmi: {n['url_sumber']}")
         elif n.get("kelas") == "ButirAmar":
             desc += [n.get("sasaran_teks") or "", n.get("jenis_amar") or "", n.get("tafsir") or ""]
-        H.add_node(l1_name(n["id"]), entity_type=low(n.get("kelas", "")), eli_id=n["id"], lapisan=1,
-                   description=". ".join(x for x in desc if x), source_id=n.get("sumber") or n["id"])
+        node_attrs = {
+            "entity_type": low(n.get("kelas", "")),
+            "eli_id": n["id"],
+            "lapisan": 1,
+            "description": ". ".join(x for x in desc if x),
+            "source_id": n.get("sumber") or n["id"],
+        }
+        if n.get("url_sumber"):
+            node_attrs["url_sumber"] = str(n["url_sumber"])
+        if n.get("status"):
+            node_attrs["status"] = str(n["status"])
+        H.add_node(l1_name(n["id"]), **node_attrs)
     for e in L1["edges"]:
         if e["dari"] in N1 and e["ke"] in N1:
             H.add_edge(l1_name(e["dari"]), l1_name(e["ke"]), relasi=e["relasi"], keywords=e["relasi"].replace("_", " "),
