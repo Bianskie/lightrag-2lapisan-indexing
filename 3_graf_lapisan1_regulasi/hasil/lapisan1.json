@@ -3,7 +3,8 @@
   {
    "id": "uu/2004/31",
    "kelas": "Peraturan",
-   "diambil_pada": "2026-12-09",
+   "diambil_pada": "2026-12-25",
+   "url_sumber": "https://peraturan.bpk.go.id/Details/40763/uu-no-31-tahun-2004",
    "tipe_dokumen": "Peraturan Perundang-undangan",
    "judul": "Undang-undang (UU) Nomor 31 Tahun 2004 tentang Perikanan",
    "teu": "Indonesia, Pemerintah Pusat",
@@ -24,15 +25,15 @@
    "alias": "[\"UU No. 31 Tahun 2004\", \"UU 31/2004\", \"UU Nomor 31 Tahun 2004\"]",
    "sumber_terurai": "{\"ln_tahun\": 2004, \"ln_nomor\": 118, \"tln\": 4433, \"penerbit\": \"LL SETNEG\", \"halaman\": 51}",
    "label": "UU Nomor 31 Tahun 2004",
-   "url_sumber": "https://peraturan.bpk.go.id/Details/28551/uu-no-31-tahun-2004",
-   "bpk_id": 28551,
+   "bpk_id": 40763,
    "jenis_perubahan": "induk",
    "induk_alias": "UU Perikanan"
   },
   {
    "id": "uu/2009/45",
    "kelas": "Peraturan",
-   "diambil_pada": "2026-12-09",
+   "diambil_pada": "2026-12-25",
+   "url_sumber": "https://peraturan.bpk.go.id/Details/38790/uu-no-45-tahun-2009",
    "tipe_dokumen": "Peraturan Perundang-undangan",
    "judul": "Undang-undang (UU) Nomor 45 Tahun 2009 tentang Perubahan Atas Undang-Undang Nomor 31 Tahun 2004 Tentang Perikanan",
    "teu": "Indonesia, Pemerintah Pusat",
@@ -53,29 +54,32 @@
    "alias": "[\"UU No. 45 Tahun 2009\", \"UU 45/2009\", \"UU Nomor 45 Tahun 2009\"]",
    "sumber_terurai": "{\"ln_tahun\": 2009, \"ln_nomor\": 154, \"tln\": 5073, \"penerbit\": \"LL SETNEG\", \"halaman\": 33}",
    "label": "UU Nomor 45 Tahun 2009",
-   "url_sumber": "https://peraturan.bpk.go.id/Details/38790/uu-no-45-tahun-2009",
    "bpk_id": 38790,
    "jenis_perubahan": "perubahan"
   },
   {
    "id": "permen-kp/2005/5",
    "kelas": "Peraturan",
-   "diambil_pada": "2026-12-09",
+   "diambil_pada": "2026-12-25",
    "tipe_dokumen": "Peraturan Perundang-undangan",
-   "judul": "Peraturan Menteri Kelautan dan Perikanan Nomor PER. 05/MEN/2005 tentang Tindakan Karantina Ikan untuk Pengeluaran Media Pembawa Hama dan Penyakit Ikan Karantina",
-   "teu": "Indonesia, Kementerian Kelautan dan Perikanan",
-   "nomor": "PER. 05/MEN/2005",
    "bentuk": "Peraturan Menteri Kelautan dan Perikanan",
-   "bentuk_singkat": "Permen KP",
+   "nomor": "5",
    "tahun": 2005,
+   "judul": "Peraturan Menteri Kelautan dan Perikanan Nomor PER.5/MEN/2005 tentang Tindakan Karantina Ikan Untuk Pengeluaran Media Pembawa Hama dan Penyakit Ikan Karantina",
+   "teu": "Indonesia. Kementerian Kelautan dan Perikanan",
+   "bentuk_singkat": "Permen KP",
    "tempat_penetapan": "Jakarta",
-   "sumber": "jdih.kkp.go.id : 13 hlm.",
-   "subjek": "[\"PERIKANAN DAN KELAUTAN\", \"KARANTINA IKAN\"]",
-   "status": "Berlaku",
-   "bahasa": "Bahasa Indonesia",
-   "lokasi": "Kementerian Kelautan dan Perikanan",
-   "bidang": "[]",
-   "alias": "[\"Permen KP Nomor PER.05/MEN/2005\", \"Permen KP No. PER. 05/MEN/2005\", \"Permen KP 5/2005\", \"PER. 05/MEN/2005\"]",
+   "tanggal_penetapan": "2005-01-01",
+   "tanggal_pengundangan": "2005-01-01",
+   "subjek": "[]",
+   "status": "Tidak Berlaku",
+   "sumber": "",
+   "bahasa": "Indonesia",
+   "lokasi": "Biro Hukum, Kementerian Kelautan dan Perikanan",
+   "bidang": "[\"Hukum Administrasi Negara\"]",
+   "url_sumber": "https://jdih.kkp.go.id/Homedev/DetailPeraturan/203",
+   "tanggal_berlaku": "2005-01-01",
+   "alias": "[]",
    "label": "Permen KP Nomor PER.05/MEN/2005",
    "jenis_perubahan": "induk",
    "induk_alias": "Permen KP Karantina Ikan 05/2005"
@@ -83,7 +87,8 @@
   {
    "id": "permen-kp/2016/56",
    "kelas": "Peraturan",
-   "diambil_pada": "2026-12-09",
+   "diambil_pada": "2026-12-25",
+   "url_sumber": "https://peraturan.bpk.go.id/Details/158644/permen-kkp-no-56permen-kp2016-tahun-2016",
    "tipe_dokumen": "Peraturan Perundang-undangan",
    "judul": "Peraturan Menteri Kelautan dan Perikanan Nomor 56/PERMEN-KP/2016 Tahun 2016 tentang Larangan Penangkapan Dan/Atau Pengeluaran Lobster (Panulirus Spp.), Kepiting (Scylla Spp.), Dan Rajungan (Portunus Spp.) Dari Wilayah Negara Republik Indonesia",
    "teu": "Indonesia, Kementerian Kelautan dan Perikanan",
@@ -103,41 +108,43 @@
    "bidang": "[]",
    "alias": "[\"Permen KKP No. 56/PERMEN-KP/2016 Tahun 2016\", \"Permen KKP 56/PERMEN-KP/2016/2016\", \"Permen KKP Nomor 56/PERMEN-KP/2016 Tahun 2016\"]",
    "label": "Permen KKP Nomor 56 Tahun 2016",
-   "url_sumber": "https://peraturan.bpk.go.id/Details/159718/permen-kkp-no-56permen-kp2016-tahun-2016",
-   "bpk_id": 159718,
+   "bpk_id": 158644,
    "jenis_perubahan": "induk",
    "induk_alias": "Permen KKP 56/2016"
   },
   {
    "id": "uu-drt/1951/12",
    "kelas": "Peraturan",
-   "diambil_pada": "2026-12-09",
+   "diambil_pada": "2026-12-25",
+   "url_sumber": "https://peraturan.bpk.go.id/Details/51959/uudrt-no-12-tahun-1951",
    "tipe_dokumen": "Peraturan Perundang-undangan",
-   "judul": "Undang-Undang Darurat Republik Indonesia Nomor 12 Tahun 1951 tentang Mengubah \"Ordonnantie Tijdelijke Bijzondere Strafbepalingen\" (Stbl. 1948 No. 17) dan Undang-Undang R.I. Dahulu NR 8 Tahun 1948",
+   "judul": "Undang-undang Darurat Nomor 12 Tahun 1951 tentang Mengubah \"Ordonnantie Tijdelijke Bijzondere Strafbepalingen\" (Stbl. 1948 No.17) dan Undang-Undang R.I. Dahulu Nr 8 Tahun 1948",
    "teu": "Indonesia, Pemerintah Pusat",
    "nomor": "12",
-   "bentuk": "Undang-undang Darurat (UU Drt)",
-   "bentuk_singkat": "UU Darurat",
+   "bentuk": "Undang-undang Darurat",
+   "bentuk_singkat": "UUDrt",
    "tahun": 1951,
    "tempat_penetapan": "Jakarta",
    "tanggal_penetapan": "1951-09-01",
    "tanggal_pengundangan": "1951-09-04",
    "tanggal_berlaku": "1951-09-04",
-   "sumber": "LN. 1951/ No. 78",
-   "subjek": "[\"HUKUM PIDANA\", \"SENJATA API DAN BAHAN PELEDAK\"]",
-   "status": "Dicabut Sebagian",
+   "sumber": "LL SETNEG : 3 HLM.",
+   "subjek": "[\"BEA CUKAI, EKSPOR-IMPOR, KEPABEANAN\", \"PERTAHANAN DAN KEAMANAN, MILITER\"]",
+   "status": "Berlaku",
    "bahasa": "Bahasa Indonesia",
    "lokasi": "Pemerintah Pusat",
-   "bidang": "[\"HUKUM PIDANA\"]",
-   "alias": "[\"UU Darurat No. 12 Tahun 1951\", \"UU Darurat 12/1951\", \"UUDrt No. 12 Tahun 1951\", \"UU Drt 12/1951\", \"UU Darurat Nomor 12 Tahun 1951\"]",
+   "bidang": "[]",
+   "alias": "[\"UUDrt No. 12 Tahun 1951\", \"UUDrt 12/1951\", \"UUDrt Nomor 12 Tahun 1951\"]",
    "label": "UU Darurat Nomor 12 Tahun 1951",
+   "bpk_id": 51959,
    "jenis_perubahan": "induk",
    "induk_alias": "UU Darurat 12/1951"
   },
   {
    "id": "uu/2023/1",
    "kelas": "Peraturan",
-   "diambil_pada": "2026-12-09",
+   "diambil_pada": "2026-12-25",
+   "url_sumber": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023",
    "tipe_dokumen": "Peraturan Perundang-undangan",
    "judul": "Undang-undang (UU) Nomor 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana",
    "teu": "Indonesia, Pemerintah Pusat",
@@ -157,7 +164,6 @@
    "bidang": "[\"HUKUM PIDANA\"]",
    "alias": "[\"UU No. 1 Tahun 2023\", \"UU 1/2023\", \"UU Nomor 1 Tahun 2023\"]",
    "label": "UU Nomor 1 Tahun 2023",
-   "url_sumber": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023",
    "bpk_id": 234935,
    "uji_materi": "[\"putusan/mk/27-puu-xxiv-2026\", \"putusan/mk/275-puu-xxiii-2025\"]",
    "jenis_perubahan": "induk",
@@ -166,7 +172,7 @@
   {
    "id": "uu/2026/1",
    "kelas": "Peraturan",
-   "diambil_pada": "2026-12-09",
+   "diambil_pada": "2026-12-25",
    "label": "UU Nomor 1 Tahun 2026",
    "bentuk_singkat": "UU",
    "nomor": "1",
@@ -9606,6 +9612,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "Dalam Peraturan ini, yang dimaksud dengan: 1. Tindakan Karantina Ikan, yang selanjutnya disebut tindakan karantina, adalah kegiatan yang dilakukan untuk mencegah masuk dan tersebarnya hama dan penyakit ikan karantina dari luar negeri dan dari suatu area ke area lain di dalam negeri, atau keluarnya hama dan penyakit ikan dari dalam wilayah Negara Republik Indonesia. 2. Pengeluaran adalah mengeluarkan media pembawa dari wilayah Negara Republik Indonesia ke luar negeri atau dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia. 3. Tempat pengeluaran adalah pelabuhan laut, pelabuhan sungai, pelabuhan penyeberangan, bandar udara, kantor pos, pos perbatasan dengan negara lain, dan tempat-tempat lain yang dianggap perlu, yang ditetapkan sebagai tempat untuk mengeluarkan media pembawa hama dan penyakit ikan. 4. Area adalah meliputi daerah dalam suatu pulau, atau pulau, atau kelompok pulau di dalam wilayah Negara Republik Indonesia yang dikaitkan dengan pencegahan penyebaran hama dan penyakit ikan. 5. Media Pembawa Hama dan Penyakit Ikan Karantina, yang selanjutnya disebut media pembawa, adalah ikan dan/atau Benda Lain yang dapat membawa hama dan penyakit ikan karantina. 6. Ikan adalah semua biota perairan yang sebagian atau seluruh daur hidupnya berada di dalam air, dalam keadaan hidup atau mati, termasuk bagian-bagiannya. 7. Benda Lain adalah media pembawa selain ikan yang mempunyai potensi penyebaran hama dan penyakit ikan karantina. 8. Penahanan adalah tindakan menahan media pembawa yang akan dimasukkan atau dikeluarkan ke atau dari wilayah Negara Republik Indonesia atau dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia. 9. Sertifikat Kesehatan Ikan dan Produk Perikanan(Health Certificate for Fish adalah dokumen resmi yang ditandatangani oleh petugas karantina ikan yang menyatakan bahwa media pembawa yang tercantum di dalamnya bebas dari hama dan penyakit ikan karantina dan/atau hama dan penyakit ikan yang dipersyaratkan. 10. Surat Kesehatan Ikan Domestik, yang selanjutnya disebut Sertifikat Kesehatan Ikan Domestik, adalah dokumen resmi yang ditandatangani oleh petugas karantina ikan untuk pengeluaran media pembawa dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia yang menyatakan bahwa media pembawa yang tercantum di dalamnya bebas dari hama dan penyakit ikan karantina. 11. Pemilik Media Pembawa adalah orang atau badan hukum yang memiliki media pembawa dan/atau yang bertanggung jawab atas pemasukan, pengeluaran atau transit media pembawa. 12. Petugas Karantina Ikan, yang selanjutnya disebut petugas karantina, adalah pegawai negeri tertentu yang diberi tugas untuk melakukan tindakan karantina berdasarkan peraturan perundang-undangan yang berlaku. BAB II PENGELUARAN MEDIA PEMBAWA",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9624,6 +9631,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "1. Tindakan Karantina Ikan, yang selanjutnya disebut tindakan karantina, adalah kegiatan yang dilakukan untuk mencegah masuk dan tersebarnya hama dan penyakit ikan karantina dari luar negeri dan dari suatu area ke area lain di dalam negeri, atau keluarnya hama dan penyakit ikan dari dalam wilayah Negara Republik Indonesia.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9642,6 +9650,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "2. Pengeluaran adalah mengeluarkan media pembawa dari wilayah Negara Republik Indonesia ke luar negeri atau dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9660,6 +9669,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "3. Tempat pengeluaran adalah pelabuhan laut, pelabuhan sungai, pelabuhan penyeberangan, bandar udara, kantor pos, pos perbatasan dengan negara lain, dan tempat-tempat lain yang dianggap perlu, yang ditetapkan sebagai tempat untuk mengeluarkan media pembawa hama dan penyakit ikan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9678,6 +9688,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "4. Area adalah meliputi daerah dalam suatu pulau, atau pulau, atau kelompok pulau di dalam wilayah Negara Republik Indonesia yang dikaitkan dengan pencegahan penyebaran hama dan penyakit ikan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9696,6 +9707,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "5. Media Pembawa Hama dan Penyakit Ikan Karantina, yang selanjutnya disebut media pembawa, adalah ikan dan/atau Benda Lain yang dapat membawa hama dan penyakit ikan karantina.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9714,6 +9726,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "6. Ikan adalah semua biota perairan yang sebagian atau seluruh daur hidupnya berada di dalam air, dalam keadaan hidup atau mati, termasuk bagian-bagiannya.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9732,6 +9745,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "7. Benda Lain adalah media pembawa selain ikan yang mempunyai potensi penyebaran hama dan penyakit ikan karantina.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9750,6 +9764,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "8. Penahanan adalah tindakan menahan media pembawa yang akan dimasukkan atau dikeluarkan ke atau dari wilayah Negara Republik Indonesia atau dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9768,6 +9783,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "9. Sertifikat Kesehatan Ikan dan Produk Perikanan(Health Certificate for Fish adalah dokumen resmi yang ditandatangani oleh petugas karantina ikan yang menyatakan bahwa media pembawa yang tercantum di dalamnya bebas dari hama dan penyakit ikan karantina dan/atau hama dan penyakit ikan yang dipersyaratkan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9786,6 +9802,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "10. Surat Kesehatan Ikan Domestik, yang selanjutnya disebut Sertifikat Kesehatan Ikan Domestik, adalah dokumen resmi yang ditandatangani oleh petugas karantina ikan untuk pengeluaran media pembawa dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia yang menyatakan bahwa media pembawa yang tercantum di dalamnya bebas dari hama dan penyakit ikan karantina.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9804,6 +9821,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "11. Pemilik Media Pembawa adalah orang atau badan hukum yang memiliki media pembawa dan/atau yang bertanggung jawab atas pemasukan, pengeluaran atau transit media pembawa.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9822,6 +9840,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "12. Petugas Karantina Ikan, yang selanjutnya disebut petugas karantina, adalah pegawai negeri tertentu yang diberi tugas untuk melakukan tindakan karantina berdasarkan peraturan perundang-undangan yang berlaku.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9839,6 +9858,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "Setiap pengeluaran media pembawa dari wilayah Negara Republik Indonesia ke luar negeri wajib: a. melalui tempat-tempat pengeluaran yang telah ditetapkan; b. dilaporkan dan diserahkan kepada petugas karantina di tempat pengeluaran sebagaimana dimaksud dalam huruf a untuk keperluan tindakan karantina; c. dilengkapi Sertifikat Kesehatan Ikan dan Produk Perikanan (Health yang diterbitkan oleh petugas karantina di tempat pengeluaran, apabila disyaratkan oleh negara tujuan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9856,6 +9876,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "Adanya persyaratan dari negara tujuan sebagaimana dimaksud dalam Pasal 2 huruf c, dibuktikan dan/atau dinyatakan, antara lain, dalam: a. permohonan tertulis pemeriksaan kesehatan media pembawa yang disampaikan oleh pemilik media pembawa atau kuasanya; b. ketentuan impor dari negara tujuan; dan/atau c. ketentuan internasional yang mengikat.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9882,6 +9903,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Setiap pengeluaran media pembawa dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia wajib: a. melalui tempat-tempat pengeluaran yang telah ditetapkan; b. dilaporkan dan diserahkan kepada petugas karantina di tempat pengeluaran sebagaimana dimaksud dalam huruf a untuk keperluan tindakan karantina; c. dilengkapi Sertifikat Kesehatan Ikan Domestik yang diterbitkan oleh petugas karantina di tempat pengeluaran. (2) Kewajiban untuk melengkapi Sertifikat Kesehatan Ikan Domestik sebagaimana dimaksud pada ayat (1) huruf c tidak berlaku untuk pengeluaran Benda Lain.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9900,6 +9922,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Setiap pengeluaran media pembawa dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia wajib:",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9918,6 +9941,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Kewajiban untuk melengkapi Sertifikat Kesehatan Ikan Domestik sebagaimana dimaksud pada ayat (1) huruf c tidak berlaku untuk pengeluaran Benda Lain.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9935,6 +9959,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "Apabila media pembawa yang dilaporkan dan diserahkan kepada petugas karantina sebagaimana dimaksud dalam Pasal 2 huruf b atau Pasal 4 huruf b, merupakan media pembawa: a. yang dilarang pengeluarannya, maka terhadap media pembawa tersebut dilakukan penahanan dan/atau penolakan; b. yang diatur/dibatasi pengeluarannya dan tidak dilengkapi dengan persyaratan lain sebagaimana ditetapkan dalam ketentuan yang berlaku, maka terhadap media pembawa tersebut dilakukan penahanan dan/atau penolakan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9961,6 +9986,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Kewajiban sebagaimana dimaksud dalam Pasal 4 ayat (1) berlaku bagi pengeluaran media pembawa yang berasal dari suatu area tidak bebas Hama dan Penyakit Ikan Karantina (HPIK) ke area bebas HPIK. (2) Area tidak bebas HPIK sebagaimana dimaksud pada ayat (1) adalah suatu area yang berdasarkan hasil pemantauan telah ditemukan hama dan penyakit ikan karantina. (3) Area bebas HPIK sebagaimana dimaksud pada ayat (1) adalah suatu area yang berdasarkan hasil pemantauan tidak ditemukan hama dan penyakit ikan karantina. (4) Area yang tidak bebas maupun area yang bebas HPIK sebagaimana dimaksud pada ayat (1) didasarkan pada daerah sebar hama dan penyakit ikan karantina yang telah ditetapkan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9979,6 +10005,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Kewajiban sebagaimana dimaksud dalam Pasal 4 ayat (1) berlaku bagi pengeluaran media pembawa yang berasal dari suatu area tidak bebas Hama dan Penyakit Ikan Karantina (HPIK) ke area bebas HPIK.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -9997,6 +10024,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Area tidak bebas HPIK sebagaimana dimaksud pada ayat (1) adalah suatu area yang berdasarkan hasil pemantauan telah ditemukan hama dan penyakit ikan karantina.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10015,6 +10043,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(3) Area bebas HPIK sebagaimana dimaksud pada ayat (1) adalah suatu area yang berdasarkan hasil pemantauan tidak ditemukan hama dan penyakit ikan karantina.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10033,6 +10062,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(4) Area yang tidak bebas maupun area yang bebas HPIK sebagaimana dimaksud pada ayat (1) didasarkan pada daerah sebar hama dan penyakit ikan karantina yang telah ditetapkan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10050,6 +10080,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Untuk setiap pengeluaran media pembawa sebagaimana dimaksud dalam Pasal 2 yang berupa: a. barang bawaan, pemilik wajib melaporkan dan menyerahkan media pembawa kepada petugas karantina di tempat pengeluaran paling lambat sebelum keberangkatan, dan dilaksanakan tindakan karantina sesuai dengan persyaratan negara tujuan; b. barang muatan atau kiriman pos atau Benda Lain, pemilik wajib melaporkan dan menyerahkan media pembawa kepada petugas karantina di tempat pengeluaran paling lambat 1 (satu) hari sebelum dilaksanakan tindakan karantina. (2) Untuk setiap pengeluaran media pembawa sebagaimana dimaksud dalam Pasal 4 yang berupa: a. barang bawaan, pemilik wajib melaporkan dan menyerahkan media pembawa kepada petugas karantina di tempat pengeluaran paling lambat sebelum keberangkatan, dan dilaksanakan tindakan karantina; b. barang muatan atau kiriman pos atau Benda Lain, pemilik wajib melaporkan dan menyerahkan media pembawa kepada petugas karantina di tempat pengeluaran paling lambat 1 (satu) hari sebelum dilaksanakan tindakan karantina.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10068,6 +10099,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Untuk setiap pengeluaran media pembawa sebagaimana dimaksud dalam Pasal 2 yang berupa:",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10086,6 +10118,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Untuk setiap pengeluaran media pembawa sebagaimana dimaksud dalam Pasal 4 yang berupa:",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10103,6 +10136,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Apabila ketentuan sebagaimana dimaksud dalam Pasal 7 dapat dipenuhi oleh pemilik media pembawa, maka terhadap media pembawa tersebut dilakukan tindakan karantina. (2) Apabila ketentuan sebagaimana dimaksud dalam Pasal 7 tidak dapat dipenuhi oleh pemilik media pembawa, maka petugas karantina dapat melakukan penolakan terhadap media pembawa tersebut. BAB III TINDAKAN KARANTINA",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10121,6 +10155,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Apabila ketentuan sebagaimana dimaksud dalam Pasal 7 dapat dipenuhi oleh pemilik media pembawa, maka terhadap media pembawa tersebut dilakukan tindakan karantina.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10139,6 +10174,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Apabila ketentuan sebagaimana dimaksud dalam Pasal 7 tidak dapat dipenuhi oleh pemilik media pembawa, maka petugas karantina dapat melakukan penolakan terhadap media pembawa tersebut.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10156,6 +10192,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Tindakan karantina untuk pengeluaran media pembawa meliputi pemeriksaan, pengasingan, pengamatan, perlakuan, penahanan, penolakan, pemusnahan, dan pembebasan. (2) Tindakan karantina sebagaimana dimaksud pada ayat (1) dilakukan di instalasi karantina ikan. (3) Instalasi karantina ikan sebagaimana dimaksud pada ayat (2) adalah tempat beserta segala sarana dan fasilitas yang ada padanya yang digunakan untuk melaksanakan tindakan karantina. (4) Pemeriksaan sebagaimana dimaksud pada ayat (1) meliputi pemeriksaan secara klinis dan/atau laboratoris. (5) Untuk keperluan pemeriksaan sebagaimana dimaksud pada ayat (1) dilakukan pengambilan sampel terhadap media pembawa, dengan ketentuan sebagai berikut: a. bagi media pembawa yang berupa barang bawaan, pengambilan sampel dilakukan di tempat pengeluaran; b. bagi media pembawa yang berupa barang muatan atau kiriman pos atau Benda Lain, pengambilan sampel dilakukan di instalasi karantina ikan. (6) Selama dilakukan tindakan karantina sebagaimana dimaksud pada ayat (1), media pembawa dilarang untuk: a. dipindahtempatkan dari instalasi karantina ikan ke tempat lain; b. dipindahtangankan dari pemilik media pembawa kepada pihak lain; dan/atau c. ditukar dengan media pembawa dari jenis yang sama atau dari jenis yang lain.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10182,6 +10219,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Tindakan karantina untuk pengeluaran media pembawa meliputi pemeriksaan, pengasingan, pengamatan, perlakuan, penahanan, penolakan, pemusnahan, dan pembebasan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10192,6 +10230,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Tindakan karantina sebagaimana dimaksud pada ayat (1) dilakukan di instalasi karantina ikan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10210,6 +10249,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(3) Instalasi karantina ikan sebagaimana dimaksud pada ayat (2) adalah tempat beserta segala sarana dan fasilitas yang ada padanya yang digunakan untuk melaksanakan tindakan karantina.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10228,6 +10268,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(4) Pemeriksaan sebagaimana dimaksud pada ayat (1) meliputi pemeriksaan secara klinis dan/atau laboratoris.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10246,6 +10287,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(5) Untuk keperluan pemeriksaan sebagaimana dimaksud pada ayat (1) dilakukan pengambilan sampel terhadap media pembawa, dengan ketentuan sebagai berikut:",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10264,6 +10306,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(6) Selama dilakukan tindakan karantina sebagaimana dimaksud pada ayat (1), media pembawa dilarang untuk:",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10281,6 +10324,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Media pembawa yang akan dikenakan tindakan karantina harus sesuai dengan jenis, jumlah, dan/atau ukuran media pembawa yang tercantum dalam surat permohonan pemeriksaan yang disampaikan oleh pemilik media pembawa atau kuasanya. (2) Apabila jenis, jumlah, dan/atau ukuran media pembawa pada saat akan dilakukan pemeriksaan tidak sesuai dengan jenis, jumlah, dan/atau ukuran media pembawa yang tercantum dalam surat permohonan pemeriksaan, maka pemilik media pembawa atau kuasanya wajib mengajukan permohonan ulang sesuai dengan jenis, jumlah, dan/atau ukuran media pembawa yang akan dikenakan pemeriksaan tersebut. (3) Ketentuan sebagaimana dimaksud pada ayat (1) dan ayat (2) tidak berlaku bagi kelebihan jumlah media pembawa dalam hal untuk keperluan pemeriksaan kesehatan ikan dan/atau cadangan apabila terjadi kematian atau kerusakan pada media pembawa, yang jumlahnya paling banyak sebesar 5% (lima prosen) dari jumlah masing–masing jenis media pembawa yang akan dikirim. (4) Terhadap kelebihan media pembawa sebagaimana dimaksud pada ayat (3) tetap dikenakan tindakan karantina. (5) Apabila jumlah media pembawa yang akan dikeluarkan melebihi ketentuan sebagaimana dimaksud pada ayat (3), maka terhadap kelebihan tersebut dilakukan penolakan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10307,6 +10351,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Media pembawa yang akan dikenakan tindakan karantina harus sesuai dengan jenis, jumlah, dan/atau ukuran media pembawa yang tercantum dalam surat permohonan pemeriksaan yang disampaikan oleh pemilik media pembawa atau kuasanya.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10325,6 +10370,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Apabila jenis, jumlah, dan/atau ukuran media pembawa pada saat akan dilakukan pemeriksaan tidak sesuai dengan jenis, jumlah, dan/atau ukuran media pembawa yang tercantum dalam surat permohonan pemeriksaan, maka pemilik media pembawa atau kuasanya wajib mengajukan permohonan ulang sesuai dengan jenis, jumlah, dan/atau ukuran media pembawa yang akan dikenakan pemeriksaan tersebut.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10335,6 +10381,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(3) Ketentuan sebagaimana dimaksud pada ayat (1) dan ayat (2) tidak berlaku bagi kelebihan jumlah media pembawa dalam hal untuk keperluan pemeriksaan kesehatan ikan dan/atau cadangan apabila terjadi kematian atau kerusakan pada media pembawa, yang jumlahnya paling banyak sebesar 5% (lima prosen) dari jumlah masing–masing jenis media pembawa yang akan dikirim.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10353,6 +10400,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(4) Terhadap kelebihan media pembawa sebagaimana dimaksud pada ayat (3) tetap dikenakan tindakan karantina.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10371,6 +10419,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(5) Apabila jumlah media pembawa yang akan dikeluarkan melebihi ketentuan sebagaimana dimaksud pada ayat (3), maka terhadap kelebihan tersebut dilakukan penolakan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10388,6 +10437,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Terhadap media pembawa yang akan dikeluarkan dari wilayah Negara Republik Indonesia apabila berdasarkan hasil pemeriksaan secara klinis dan/atau laboratoris sebagaimana dimaksud dalam Pasal 9 ayat (3), ternyata media pembawa tersebut: a. bebas Hama dan Penyakit Ikan (HPI) yang dipersyaratkan oleh negara tujuan, maka terhadap media pembawa tersebut dibebaskan dengan diberikan Sertifikat Kesehatan Ikan dan Produk Perikanan (Health Certificate for Fish and Fish Products); b. tertular HPI yang dipersyaratkan oleh negara tujuan yang merupakan HPIK Golongan I, maka terhadap media pembawa tersebut ditolak pengeluarannya dan ditindaklanjuti dengan pemusnahan; c. tertular HPI yang dipersyaratkan oleh negara tujuan yang merupakan HPIK Golongan II, maka terhadap media pembawa tersebut diberi perlakuan. (2) Terhadap media pembawa yang akan dikeluarkan dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia apabila berdasarkan hasil pemeriksaan secara klinis dan/atau laboratoris sebagaimana dimaksud dalam Pasal 9 ayat (3), ternyata media pembawa tersebut: a. bebas HPIK, maka terhadap media pembawa tersebut dibebaskan dengan diberikan Sertifikat Kesehatan Ikan Domestik; b. tertular HPIK Golongan I, atau busuk atau rusak, maka terhadap media pembawa tersebut ditolak pengeluarannya dan ditindaklanjuti dengan pemusnahan; c. tertular HPIK Golongan II, maka terhadap media pembawa tersebut diberi perlakuan. (3) Apabila setelah diberi perlakuan sebagaimana dimaksud pada ayat (1) huruf c dan ayat (2) huruf c, ternyata media pembawa tersebut: a. dapat disembuhkan atau disucihamakan dari HPI yang dipersyaratkan oleh negara tujuan dan/atau HPIK Golongan II, maka terhadap media pembawa tersebut dilakukan pembebasan dengan diberikan Sertifikat Kesehatan Ikan dan Produk Perikanan (Health Certificate for Fish and) untuk pengeluaran ke luar wilayah Negara Republik Indonesia, atau Sertifikat Kesehatan Ikan Domestik untuk pengeluaran dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia; b. tidak dapat disembuhkan atau disucihamakan dari HPIK Golongan II, maka terhadap media pembawa tersebut ditolak pengeluarannya dan ditindaklanjuti dengan pemusnahan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10406,6 +10456,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Terhadap media pembawa yang akan dikeluarkan dari wilayah Negara Republik Indonesia apabila berdasarkan hasil pemeriksaan secara klinis dan/atau laboratoris sebagaimana dimaksud dalam Pasal 9 ayat (3), ternyata media pembawa tersebut:",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10424,6 +10475,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Terhadap media pembawa yang akan dikeluarkan dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia apabila berdasarkan hasil pemeriksaan secara klinis dan/atau laboratoris sebagaimana dimaksud dalam Pasal 9 ayat (3), ternyata media pembawa tersebut:",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10442,6 +10494,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(3) Apabila setelah diberi perlakuan sebagaimana dimaksud pada ayat (1) huruf c dan ayat (2) huruf c, ternyata media pembawa tersebut:",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10459,6 +10512,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Tindakan karantina sebagaimana dimaksud dalam Pasal 9 dilaksanakan dalam waktu paling lama 14 (empat belas) hari sejak petugas karantina menerima media pembawa dari pemilik media pembawa atau kuasanya. (2) Jangka waktu sebagaimana dimaksud pada ayat (1) dapat diperpanjang, apabila berdasarkan hasil pemeriksaan klinis dan/atau laboratoris masih diperlukan tindakan karantina lebih lanjut. BAB IV PEMERIKSAAN ULANG",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10477,6 +10531,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Tindakan karantina sebagaimana dimaksud dalam Pasal 9 dilaksanakan dalam waktu paling lama 14 (empat belas) hari sejak petugas karantina menerima media pembawa dari pemilik media pembawa atau kuasanya.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10495,6 +10550,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Jangka waktu sebagaimana dimaksud pada ayat (1) dapat diperpanjang, apabila berdasarkan hasil pemeriksaan klinis dan/atau laboratoris masih diperlukan tindakan karantina lebih lanjut.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10512,6 +10568,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Petugas karantina wajib melakukan pemeriksaan ulang terhadap media pembawa yang akan dikeluarkan, untuk mengecek kesesuaian antara isi dokumen karantina dengan jenis, jumlah, dan/atau ukuran media pembawa. (2) Tindakan pemeriksaan ulang sebagaimana dimaksud pada ayat (1) dilakukan paling sedikit 25% (dua puluh lima prosen) dari jenis, jumlah, dan/atau ukuran media pembawa yang akan dikeluarkan, yang dipilih secara acak, atau terhadap keseluruhan media pembawa yang akan dikeluarkan apabila dipandang perlu. (3) Tindakan pemeriksaan ulang sebagaimana dimaksud pada ayat (1) dilakukan paling lambat 2 (dua) jam sebelum keberangkatan. (4) Apabila berdasarkan pemeriksaan ulang sebagaimana dimaksud pada ayat (1) ternyata terdapat kesesuaian antara isi dokumen karantina dengan jenis, jumlah, dan/atau ukuran media pembawa yang akan dikeluarkan, maka petugas karantina menyerahkan Sertifikat Kesehatan Ikan dan Produk Perikanan (Health Certificate for Fish and Fish Products) atau Sertifikat Kesehatan Ikan Domestik kepada pemilik media pembawa di tempat pengeluaran. (5) Apabila berdasarkan pemeriksaan ulang sebagaimana dimaksud pada ayat (1) terdapat ketidaksesuaian antara jenis yang tercantum dalam dokumen karantina dengan jenis media pembawa yang akan dikeluarkan, maka dilakukan penolakan. (6) Apabila berdasarkan pemeriksaan ulang sebagaimana dimaksud pada ayat (1) terdapat ketidaksesuaian antara jumlah dan/atau ukuran yang tercantum dalam dokumen karantina dengan jumlah dan/atau ukuran media pembawa yang akan dikeluarkan, maka terhadap kelebihan jumlah dan/atau ukuran tersebut dilakukan penolakan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10530,6 +10587,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Petugas karantina wajib melakukan pemeriksaan ulang terhadap media pembawa yang akan dikeluarkan, untuk mengecek kesesuaian antara isi dokumen karantina dengan jenis, jumlah, dan/atau ukuran media pembawa.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10548,6 +10606,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Tindakan pemeriksaan ulang sebagaimana dimaksud pada ayat (1) dilakukan paling sedikit 25% (dua puluh lima prosen) dari jenis, jumlah, dan/atau ukuran media pembawa yang akan dikeluarkan, yang dipilih secara acak, atau terhadap keseluruhan media pembawa yang akan dikeluarkan apabila dipandang perlu.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10566,6 +10625,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(3) Tindakan pemeriksaan ulang sebagaimana dimaksud pada ayat (1) dilakukan paling lambat 2 (dua) jam sebelum keberangkatan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10584,6 +10644,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(4) Apabila berdasarkan pemeriksaan ulang sebagaimana dimaksud pada ayat (1) ternyata terdapat kesesuaian antara isi dokumen karantina dengan jenis, jumlah, dan/atau ukuran media pembawa yang akan dikeluarkan, maka petugas karantina menyerahkan Sertifikat Kesehatan Ikan dan Produk Perikanan (Health Certificate for Fish and Fish Products) atau Sertifikat Kesehatan Ikan Domestik kepada pemilik media pembawa di tempat pengeluaran.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10602,6 +10663,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(5) Apabila berdasarkan pemeriksaan ulang sebagaimana dimaksud pada ayat (1) terdapat ketidaksesuaian antara jenis yang tercantum dalam dokumen karantina dengan jenis media pembawa yang akan dikeluarkan, maka dilakukan penolakan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10620,6 +10682,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(6) Apabila berdasarkan pemeriksaan ulang sebagaimana dimaksud pada ayat (1) terdapat ketidaksesuaian antara jumlah dan/atau ukuran yang tercantum dalam dokumen karantina dengan jumlah dan/atau ukuran media pembawa yang akan dikeluarkan, maka terhadap kelebihan jumlah dan/atau ukuran tersebut dilakukan penolakan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10637,6 +10700,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "Terhadap media pembawa yang telah dilakukan pemeriksaan ulang, dikemas kembali oleh pemilik atau kuasanya di bawah pengawasan petugas karantina.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10654,6 +10718,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Terhadap pengeluaran media pembawa dari wilayah Negara Republik Indonesia ke luar negeri, yang pada saat keberangkatan tidak dilengkapi Sertifikat Kesehatan Ikan dan Produk Perikanan (Health Certificate for Fish yang dipersyaratkan negara tujuan, dilakukan penolakan. (2) Terhadap pengeluaran media pembawa dari suatu area tidak bebas HPIK ke area bebas HPIK di dalam wilayah Negara Republik Indonesia, yang pada saat keberangkatan tidak dilengkapi Sertifikat Kesehatan Ikan Domestik, dilakukan penolakan. (3) Bagi media pembawa yang dikenakan penolakan sebagaimana dimaksud pada ayat (1) dan ayat (2), yang tidak diurus oleh pemilik media pembawa atau kuasanya, dikenakan tindakan pemusnahan. BAB V KETENTUAN LAIN-LAIN",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10672,6 +10737,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Terhadap pengeluaran media pembawa dari wilayah Negara Republik Indonesia ke luar negeri, yang pada saat keberangkatan tidak dilengkapi Sertifikat Kesehatan Ikan dan Produk Perikanan (Health Certificate for Fish yang dipersyaratkan negara tujuan, dilakukan penolakan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10690,6 +10756,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Terhadap pengeluaran media pembawa dari suatu area tidak bebas HPIK ke area bebas HPIK di dalam wilayah Negara Republik Indonesia, yang pada saat keberangkatan tidak dilengkapi Sertifikat Kesehatan Ikan Domestik, dilakukan penolakan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10708,6 +10775,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(3) Bagi media pembawa yang dikenakan penolakan sebagaimana dimaksud pada ayat (1) dan ayat (2), yang tidak diurus oleh pemilik media pembawa atau kuasanya, dikenakan tindakan pemusnahan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10725,6 +10793,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Terhadap pengeluaran media pembawa dari wilayah negara Republik Indonesia ke luar negeri yang tidak dipersyaratkan oleh negara tujuan untuk melengkapi Sertifikat Kesehatan (Health Certificate), atau dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia yang tidak wajib dilengkapi Sertifikat Kesehatan Ikan Domestik, pemilik media pembawa wajib melaporkan dan menyerahkan media pembawa tersebut kepada petugas karantina di tempat pengeluaran. (2) Pelaporan dan penyerahan media pembawa sebagaimana dimaksud pada ayat (1), dilakukan untuk mencegah kemungkinan keluarnya media pembawa yang dilarang dan/atau diatur/dibatasi berdasarkan jenis, jumlah, ukuran, tujuan, dan/atau maksud pengeluarannya. (3) Petugas karantina wajib melakukan pemeriksaan secara visual terhadap media pembawa yang telah dilaporkan dan diserahkan sebagaimana dimaksud pada ayat (1).",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10743,6 +10812,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Terhadap pengeluaran media pembawa dari wilayah negara Republik Indonesia ke luar negeri yang tidak dipersyaratkan oleh negara tujuan untuk melengkapi Sertifikat Kesehatan (Health Certificate), atau dari suatu area ke area lain di dalam wilayah Negara Republik Indonesia yang tidak wajib dilengkapi Sertifikat Kesehatan Ikan Domestik, pemilik media pembawa wajib melaporkan dan menyerahkan media pembawa tersebut kepada petugas karantina di tempat pengeluaran.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10761,6 +10831,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Pelaporan dan penyerahan media pembawa sebagaimana dimaksud pada ayat (1), dilakukan untuk mencegah kemungkinan keluarnya media pembawa yang dilarang dan/atau diatur/dibatasi berdasarkan jenis, jumlah, ukuran, tujuan, dan/atau maksud pengeluarannya.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10779,6 +10850,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(3) Petugas karantina wajib melakukan pemeriksaan secara visual terhadap media pembawa yang telah dilaporkan dan diserahkan sebagaimana dimaksud pada ayat (1).",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10796,6 +10868,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "Terhadap media pembawa sebagaimana dimaksud dalam Pasal 16 ayat (1) yang berupa: a. barang bawaan, pemilik wajib melaporkan dan/atau menyerahkan kepada petugas karantina di tempat pengeluaran paling lambat 3 (tiga) jam sebelum keberangkatan; b. barang muatan atau kiriman pos atau Benda Lain, pemilik wajib melaporkan dan menyerahkan kepada petugas karantina di tempat pengeluaran paling lambat 1 (satu) hari sebelum pengeluaran.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10813,6 +10886,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Apabila setelah dilakukan pemeriksaan sebagaimana dimaksud dalam Pasal 16 ayat (3) ternyata jenis, jumlah, dan/atau ukuran media pembawa tersebut: a. sesuai dengan ketentuan yang berlaku, maka petugas karantina menerbitkan Surat Keterangan Lalu Lintas Ikan/Produk Perikanan; b. tidak sesuai dengan ketentuan yang berlaku, maka petugas karantina melakukan penahanan dengan menerbitkan Surat Penahanan Sementara dan/atau melakukan penolakan dengan menerbitkan Surat Penolakan. (2) Bagi media pembawa yang ditolak pengeluarannya sebagaimana dimaksud pada ayat (1) huruf b, apabila setelah 3 (tiga) hari sejak diterbitkan Surat Penolakan tidak diurus atau tidak diketahui pemilik/kuasanya, atau busuk atau rusak, maka terhadap media pembawa tersebut dilakukan pemusnahan. (3) Surat Keterangan Lalu Lintas Ikan/Produk Perikanan sebagaimana dimaksud pada ayat (1) huruf a adalah dokumen resmi yang ditandatangani oleh petugas karantina di tempat pengeluaran, yang menyatakan bahwa media pembawa tersebut dapat dilalulintaskan ke luar wilayah Negara Republik Indonesia atau ke area lain di dalam wilayah Negara Republik Indonesia karena media pembawa tersebut tidak termasuk jenis ikan/produk perikanan yang dilarang atau diatur/dibatasi pengeluarannya. (4) Surat Penahanan Sementara sebagaimana dimaksud pada ayat (1) huruf b adalah dokumen resmi yang ditandatangani oleh petugas karantina, yang menyatakan penahanan terhadap media pembawa di tempat pengeluaran karena belum dilengkapi dengan dokumen karantina dan/atau persyaratan lain atau kewajiban tambahan yang dipersyaratkan, atau tidak diurus, atau tidak diketahui pemiliknya. (5) Surat Penolakan sebagaimana dimaksud pada ayat (1) huruf b adalah dokumen resmi yang ditandatangani oleh petugas karantina di tempat pengeluaran, yang menyatakan penolakan terhadap pengeluaran media pembawa, karena media pembawa tersebut tidak bebas atau tidak dapat dibebaskan dari hama dan penyakit ikan karantina ataupun tidak memenuhi persyaratan lainnya.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10831,6 +10905,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Apabila setelah dilakukan pemeriksaan sebagaimana dimaksud dalam Pasal 16 ayat (3) ternyata jenis, jumlah, dan/atau ukuran media pembawa tersebut:",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10849,6 +10924,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Bagi media pembawa yang ditolak pengeluarannya sebagaimana dimaksud pada ayat (1) huruf b, apabila setelah 3 (tiga) hari sejak diterbitkan Surat Penolakan tidak diurus atau tidak diketahui pemilik/kuasanya, atau busuk atau rusak, maka terhadap media pembawa tersebut dilakukan pemusnahan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10867,6 +10943,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(3) Surat Keterangan Lalu Lintas Ikan/Produk Perikanan sebagaimana dimaksud pada ayat (1) huruf a adalah dokumen resmi yang ditandatangani oleh petugas karantina di tempat pengeluaran, yang menyatakan bahwa media pembawa tersebut dapat dilalulintaskan ke luar wilayah Negara Republik Indonesia atau ke area lain di dalam wilayah Negara Republik Indonesia karena media pembawa tersebut tidak termasuk jenis ikan/produk perikanan yang dilarang atau diatur/dibatasi pengeluarannya.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10885,6 +10962,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(4) Surat Penahanan Sementara sebagaimana dimaksud pada ayat (1) huruf b adalah dokumen resmi yang ditandatangani oleh petugas karantina, yang menyatakan penahanan terhadap media pembawa di tempat pengeluaran karena belum dilengkapi dengan dokumen karantina dan/atau persyaratan lain atau kewajiban tambahan yang dipersyaratkan, atau tidak diurus, atau tidak diketahui pemiliknya.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10903,6 +10981,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(5) Surat Penolakan sebagaimana dimaksud pada ayat (1) huruf b adalah dokumen resmi yang ditandatangani oleh petugas karantina di tempat pengeluaran, yang menyatakan penolakan terhadap pengeluaran media pembawa, karena media pembawa tersebut tidak bebas atau tidak dapat dibebaskan dari hama dan penyakit ikan karantina ataupun tidak memenuhi persyaratan lainnya.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10920,6 +10999,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "Petugas karantina tidak dapat dituntut ganti rugi atas kerusakan dan/atau kematian ikan atau keterlambatan pemberangkatan, sepanjang tindakan karantina sebagaimana dimaksud dalam Peraturan ini dilakukan sesuai dengan ketentuan yang berlaku.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10937,6 +11017,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Segala biaya yang timbul sebagai akibat dilaksanakannya tindakan karantina dibebankan kepada pemilik media pembawa atau kuasanya. (2) Segala penerimaan yang berasal dari biaya sebagaimana dimaksud pada ayat (1) merupakan penerimaan negara bukan pajak yang wajib di setor ke Kas Negara. (3) Ketentuan sebagaimana dimaksud pada ayat (1) tidak berlaku bagi pemeriksaan media pembawa secara visual sebagaimana dimaksud dalam Pasal 16 ayat (3).",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10955,6 +11036,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(1) Segala biaya yang timbul sebagai akibat dilaksanakannya tindakan karantina dibebankan kepada pemilik media pembawa atau kuasanya.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10973,6 +11055,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(2) Segala penerimaan yang berasal dari biaya sebagaimana dimaksud pada ayat (1) merupakan penerimaan negara bukan pajak yang wajib di setor ke Kas Negara.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -10991,6 +11074,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "(3) Ketentuan sebagaimana dimaksud pada ayat (1) tidak berlaku bagi pemeriksaan media pembawa secara visual sebagaimana dimaksud dalam Pasal 16 ayat (3).",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -11008,6 +11092,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "Menteri dapat menetapkan kewajiban tambahan dan/atau persyaratan lain bagi pengeluaran media pembawa. BAB VI KETENTUAN PENUTUP",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -11025,6 +11110,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "Dengan berlakunya Peraturan ini, maka Keputusan Menteri Pertanian Nomor 245/Kpts/LB.730/4/90 tentang Tindakan Karantina Ikan Hidup Yang Dikeluarkan Dari Wilayah Negara Republik Indonesia dinyatakan tidak berlaku.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -11042,6 +11128,7 @@
    "sumber": "permen-kp/2005/5",
    "jenis": "asli",
    "teks": "Peraturan ini mulai berlaku pada tanggal ditetapkan.",
+   "berlaku_sejak": "2005-01-01",
    "status_verifikasi": "otomatis"
   },
   {
@@ -40529,7 +40616,7 @@
    "ke": "uu/2023/1",
    "relasi": "dicabut_sebagian_dengan",
    "sumber": "bpk",
-   "catatan": "Pasal 1 dan Pasal 2 dicabut oleh Pasal 622 ayat (1) huruf c UU Nomor 1 Tahun 2023 (KUHP), berlaku 2 Januari 2026"
+   "catatan": "Pasal 1 dan Pasal 2 Undang-Undang Darurat Nomor 12 Tahun 1951"
   },
   {
    "dari": "uu/2023/1",
