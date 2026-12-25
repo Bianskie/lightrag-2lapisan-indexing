@@ -102,6 +102,8 @@ FALLBACK_PERATURAN = {
         ],
         "id": "permen-kp/2005/5",
         "label": "Permen KP Nomor PER.05/MEN/2005",
+        "url_sumber": "https://jdih.kkp.go.id/Homedev/DetailPeraturan/203",
+        "bpk_id": None,
         "relasi": {},
         "jenis_perubahan": "induk",
         "induk_alias": "Permen KP Karantina Ikan 05/2005",
@@ -133,6 +135,8 @@ FALLBACK_PERATURAN = {
         ],
         "id": "uu-drt/1951/12",
         "label": "UU Darurat Nomor 12 Tahun 1951",
+        "url_sumber": "https://peraturan.bpk.go.id/Details/51959/uudrt-no-12-tahun-1951",
+        "bpk_id": 51959,
         "relasi": {
             "dicabut_sebagian_dengan": [
                 {
@@ -154,13 +158,14 @@ ENTRI_INPUT = [
             "Undang-undang (UU) No. 31 Tahun 2004.txt",
             "UU_31_tahun_2004.txt",
         ],
-        "url": "https://peraturan.bpk.go.id/Details/28551/uu-no-31-tahun-2004",
+        "url": "https://peraturan.bpk.go.id/Details/40763/uu-no-31-tahun-2004",
         "jenis_perubahan": "induk",
         "induk_alias": "UU Perikanan",
     },
     {
         "expected_id": "uu/2009/45",
         "file_candidates": [
+            "Undang-undang (UU) No.45 2009.txt",
             "Undang-undang (UU) No. 45 Tahun 2009.txt",
             "Undang-undang (UU) Nomor 45 Tahun 2009.txt",
             "UU_45_tahun_2009.txt",
@@ -171,10 +176,12 @@ ENTRI_INPUT = [
     {
         "expected_id": "permen-kp/2005/5",
         "file_candidates": [
+            "Peraturan Menteri Kelautan dan Perikanan 05 2005.txt",
             "Peraturan Menteri Kelautan dan Perikanan Nomor 05 Tahun 2005.txt",
             "2005permenkp005.txt",
         ],
-        "url": None,
+        "url": "https://jdih.kkp.go.id/Homedev/DetailPeraturan/203",
+        "label_override": "Permen KP Nomor PER.05/MEN/2005",
         "jenis_perubahan": "induk",
         "induk_alias": "Permen KP Karantina Ikan 05/2005",
     },
@@ -184,7 +191,7 @@ ENTRI_INPUT = [
             "Peraturan Menteri Kelautan dan Perikanan Nomor 56-PERMEN-KP-2016 Tahun 2016.txt",
             "Permen_KKP_56_2016.txt",
         ],
-        "url": "https://peraturan.bpk.go.id/Details/159718/permen-kkp-no-56permen-kp2016-tahun-2016",
+        "url": "https://peraturan.bpk.go.id/Details/158644/permen-kkp-no-56permen-kp2016-tahun-2016",
         "jenis_perubahan": "induk",
         "induk_alias": "Permen KKP 56/2016",
         "relasi_manual": {
@@ -202,7 +209,8 @@ ENTRI_INPUT = [
             "Undang-undang Darurat Nomor 12 Tahun 1951.txt",
             "UU_Darurat_12_1951.txt",
         ],
-        "url": None,
+        "url": "https://peraturan.bpk.go.id/Details/51959/uudrt-no-12-tahun-1951",
+        "label_override": "UU Darurat Nomor 12 Tahun 1951",
         "jenis_perubahan": "induk",
         "induk_alias": "UU Darurat 12/1951",
     },
@@ -322,6 +330,8 @@ def main():
             per = json.loads(json.dumps(FALLBACK_PERATURAN[exp_id]))
 
         # Tambahkan atribut spesifik skema v1.2
+        if item.get("label_override"):
+            per["label"] = item["label_override"]
         if item.get("jenis_perubahan"):
             per["jenis_perubahan"] = item["jenis_perubahan"]
         if item.get("induk_alias"):

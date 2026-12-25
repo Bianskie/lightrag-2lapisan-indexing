@@ -7,55 +7,56 @@ Glosarium
 Tematik
 Perwakilan
 Search...
-Peraturan Menteri Kelautan dan Perikanan Nomor 56/PERMEN-KP/2016 Tahun 2016
-Larangan Penangkapan Dan/Atau Pengeluaran Lobster (Panulirus Spp.), Kepiting (Scylla Spp.), Dan Rajungan (Portunus Spp.) Dari Wilayah Negara Republik Indonesia
+Undang-undang Darurat No. 12 Tahun 1951
+Mengubah "Ordonnantie Tijdelijke Bijzondere Strafbepalingen" (Stbl. 1948 No.17) dan Undang-Undang R.I. Dahulu Nr 8 Tahun 1948
 MATERI POKOK PERATURAN
 METADATA PERATURAN
+URL Sumber
+https://peraturan.bpk.go.id/Details/51959/uudrt-no-12-tahun-1951
 Tipe Dokumen
 Peraturan Perundang-undangan
 Judul
-Peraturan Menteri Kelautan dan Perikanan Nomor 56/PERMEN-KP/2016 Tahun 2016 tentang Larangan Penangkapan Dan/Atau Pengeluaran Lobster (Panulirus Spp.), Kepiting (Scylla Spp.), Dan Rajungan (Portunus Spp.) Dari Wilayah Negara Republik Indonesia
+Undang-undang Darurat Nomor 12 Tahun 1951 tentang Mengubah "Ordonnantie Tijdelijke Bijzondere Strafbepalingen" (Stbl. 1948 No.17) dan Undang-Undang R.I. Dahulu Nr 8 Tahun 1948
 T.E.U.
-Indonesia, Kementerian Kelautan dan Perikanan
+Indonesia, Pemerintah Pusat
 Nomor
-56/PERMEN-KP/2016
+12
 Bentuk
-Peraturan Menteri Kelautan dan Perikanan
+Undang-undang Darurat
 Bentuk Singkat
-Permen KKP
+UUDrt
 Tahun
-2016
+1951
 Tempat Penetapan
 Jakarta
 Tanggal Penetapan
-23 Desember 2016
+01 September 1951
 Tanggal Pengundangan
-27 Desember 2016
+04 September 1951
 Tanggal Berlaku
-27 Desember 2016
+04 September 1951
 Sumber
-BN.2016 No. 1999, jdih.kkp.go.id
+LL SETNEG : 3 HLM.
 Subjek
-PERIKANAN DAN KELAUTAN
+BEA CUKAI, EKSPOR-IMPOR, KEPABEANAN - PERTAHANAN DAN KEAMANAN, MILITER
 Status
-Tidak Berlaku
+Berlaku
 Bahasa
 Bahasa Indonesia
 Lokasi
-Kementerian Kelautan dan Perikanan
+Pemerintah Pusat
 Bidang
 Alias
-Permen KKP No. 56/PERMEN-KP/2016 Tahun 2016 • Permen KKP 56/PERMEN-KP/2016/2016 • Permen KKP Nomor 56/PERMEN-KP/2016 Tahun 2016
-Halaman ini telah diakses 4427 kali
+UUDrt No. 12 Tahun 1951 • UUDrt 12/1951 • UUDrt Nomor 12 Tahun 1951
+Halaman ini telah diakses 93720 kali
 UJI MATERI
 Belum Tersedia
 FILE-FILE PERATURAN
-Permen KKP Nomor 56 Tahun 2016.pdf
+UU Darurat Nomor 12 Tahun 1951.pdf
 STATUS PERATURAN
-Dicabut dengan :
-Permen KKP No. 12/PERMEN-KP/2020 Tahun 2020 tentang Pengelolaan Lobster (Panulirus Spp.), Kepiting (Scylla Spp.), Dan Rajungan (Portunus Spp.) Di Wilayah Negara Republik Indonesia
-Mencabut :
-Permen KKP No. 1/PERMEN-KP/2015 Tahun 2015 tentang Penangkapan Lobster (Panulirus spp.), Kepiting (Scylla spp.), Dan Rajungan (Portunus Pelagicus spp.)
+Dicabut sebagian dengan :
+UU No. 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana
+Pasal 1 dan Pasal 2 Undang-Undang Darurat Nomor 12 Tahun 1951
 TENTANG DATABASE PERATURAN
 Database Peraturan BPK merupakan bagian dari pelaksanaan JDIH di lingkungan BPK untuk menyebarluaskan informasi peraturan perundang-undangan dan dokumen hukum secara mudah, cepat, dan akurat kepada para pengguna baik kalangan internal BPK maupun masyarakat
 

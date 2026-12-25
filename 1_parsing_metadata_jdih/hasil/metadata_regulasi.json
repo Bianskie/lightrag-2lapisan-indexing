@@ -1,5 +1,5 @@
 {
- "diambil_pada": "2026-12-09",
+ "diambil_pada": "2026-12-25",
  "ruang_lingkup": {
   "induk": "uu/2004/31",
   "peraturan": [
@@ -14,6 +14,7 @@
  },
  "peraturan": [
   {
+   "url_sumber": "https://peraturan.bpk.go.id/Details/40763/uu-no-31-tahun-2004",
    "tipe_dokumen": "Peraturan Perundang-undangan",
    "judul": "Undang-undang (UU) Nomor 31 Tahun 2004 tentang Perikanan",
    "teu": "Indonesia, Pemerintah Pusat",
@@ -47,8 +48,7 @@
    },
    "id": "uu/2004/31",
    "label": "UU Nomor 31 Tahun 2004",
-   "url_sumber": "https://peraturan.bpk.go.id/Details/28551/uu-no-31-tahun-2004",
-   "bpk_id": 28551,
+   "bpk_id": 40763,
    "relasi": {
     "diubah_dengan": [
      "uu/2009/45"
@@ -64,6 +64,7 @@
    "induk_alias": "UU Perikanan"
   },
   {
+   "url_sumber": "https://peraturan.bpk.go.id/Details/38790/uu-no-45-tahun-2009",
    "tipe_dokumen": "Peraturan Perundang-undangan",
    "judul": "Undang-undang (UU) Nomor 45 Tahun 2009 tentang Perubahan Atas Undang-Undang Nomor 31 Tahun 2004 Tentang Perikanan",
    "teu": "Indonesia, Pemerintah Pusat",
@@ -97,49 +98,50 @@
    },
    "id": "uu/2009/45",
    "label": "UU Nomor 45 Tahun 2009",
-   "url_sumber": "https://peraturan.bpk.go.id/Details/38790/uu-no-45-tahun-2009",
    "bpk_id": 38790,
    "relasi": {
     "mengubah": [
      "uu/2004/31"
     ]
    },
+   "_di_luar_lingkup": [
+    "diubah_dengan: uu/2023/6",
+    "diubah_dengan: perpu/2022/2",
+    "diubah_dengan: uu/2020/11"
+   ],
    "jenis_perubahan": "perubahan"
   },
   {
    "tipe_dokumen": "Peraturan Perundang-undangan",
-   "judul": "Peraturan Menteri Kelautan dan Perikanan Nomor PER. 05/MEN/2005 tentang Tindakan Karantina Ikan untuk Pengeluaran Media Pembawa Hama dan Penyakit Ikan Karantina",
-   "teu": "Indonesia, Kementerian Kelautan dan Perikanan",
-   "nomor": "PER. 05/MEN/2005",
    "bentuk": "Peraturan Menteri Kelautan dan Perikanan",
-   "bentuk_singkat": "Permen KP",
+   "nomor": "5",
    "tahun": 2005,
+   "judul": "Peraturan Menteri Kelautan dan Perikanan Nomor PER.5/MEN/2005 tentang Tindakan Karantina Ikan Untuk Pengeluaran Media Pembawa Hama dan Penyakit Ikan Karantina",
+   "teu": "Indonesia. Kementerian Kelautan dan Perikanan",
+   "bentuk_singkat": "Permen KP",
    "tempat_penetapan": "Jakarta",
-   "tanggal_penetapan": null,
-   "tanggal_pengundangan": null,
-   "tanggal_berlaku": null,
-   "sumber": "jdih.kkp.go.id : 13 hlm.",
-   "subjek": [
-    "PERIKANAN DAN KELAUTAN",
-    "KARANTINA IKAN"
+   "tanggal_penetapan": "2005-01-01",
+   "tanggal_pengundangan": "2005-01-01",
+   "subjek": [],
+   "status": "Tidak Berlaku",
+   "sumber": "",
+   "bahasa": "Indonesia",
+   "lokasi": "Biro Hukum, Kementerian Kelautan dan Perikanan",
+   "bidang": [
+    "Hukum Administrasi Negara"
    ],
-   "status": "Berlaku",
-   "bahasa": "Bahasa Indonesia",
-   "lokasi": "Kementerian Kelautan dan Perikanan",
-   "bidang": [],
-   "alias": [
-    "Permen KP Nomor PER.05/MEN/2005",
-    "Permen KP No. PER. 05/MEN/2005",
-    "Permen KP 5/2005",
-    "PER. 05/MEN/2005"
-   ],
+   "url_sumber": "https://jdih.kkp.go.id/Homedev/DetailPeraturan/203",
+   "tanggal_berlaku": "2005-01-01",
+   "alias": [],
    "id": "permen-kp/2005/5",
    "label": "Permen KP Nomor PER.05/MEN/2005",
+   "bpk_id": null,
    "relasi": {},
    "jenis_perubahan": "induk",
    "induk_alias": "Permen KP Karantina Ikan 05/2005"
   },
   {
+   "url_sumber": "https://peraturan.bpk.go.id/Details/158644/permen-kkp-no-56permen-kp2016-tahun-2016",
    "tipe_dokumen": "Peraturan Perundang-undangan",
    "judul": "Peraturan Menteri Kelautan dan Perikanan Nomor 56/PERMEN-KP/2016 Tahun 2016 tentang Larangan Penangkapan Dan/Atau Pengeluaran Lobster (Panulirus Spp.), Kepiting (Scylla Spp.), Dan Rajungan (Portunus Spp.) Dari Wilayah Negara Republik Indonesia",
    "teu": "Indonesia, Kementerian Kelautan dan Perikanan",
@@ -166,8 +168,7 @@
    ],
    "id": "permen-kp/2016/56",
    "label": "Permen KKP Nomor 56 Tahun 2016",
-   "url_sumber": "https://peraturan.bpk.go.id/Details/159718/permen-kkp-no-56permen-kp2016-tahun-2016",
-   "bpk_id": 159718,
+   "bpk_id": 158644,
    "relasi": {},
    "jenis_perubahan": "induk",
    "induk_alias": "Permen KKP 56/2016",
@@ -181,42 +182,40 @@
    }
   },
   {
+   "url_sumber": "https://peraturan.bpk.go.id/Details/51959/uudrt-no-12-tahun-1951",
    "tipe_dokumen": "Peraturan Perundang-undangan",
-   "judul": "Undang-Undang Darurat Republik Indonesia Nomor 12 Tahun 1951 tentang Mengubah \"Ordonnantie Tijdelijke Bijzondere Strafbepalingen\" (Stbl. 1948 No. 17) dan Undang-Undang R.I. Dahulu NR 8 Tahun 1948",
+   "judul": "Undang-undang Darurat Nomor 12 Tahun 1951 tentang Mengubah \"Ordonnantie Tijdelijke Bijzondere Strafbepalingen\" (Stbl. 1948 No.17) dan Undang-Undang R.I. Dahulu Nr 8 Tahun 1948",
    "teu": "Indonesia, Pemerintah Pusat",
    "nomor": "12",
-   "bentuk": "Undang-undang Darurat (UU Drt)",
-   "bentuk_singkat": "UU Darurat",
+   "bentuk": "Undang-undang Darurat",
+   "bentuk_singkat": "UUDrt",
    "tahun": 1951,
    "tempat_penetapan": "Jakarta",
    "tanggal_penetapan": "1951-09-01",
    "tanggal_pengundangan": "1951-09-04",
    "tanggal_berlaku": "1951-09-04",
-   "sumber": "LN. 1951/ No. 78",
+   "sumber": "LL SETNEG : 3 HLM.",
    "subjek": [
-    "HUKUM PIDANA",
-    "SENJATA API DAN BAHAN PELEDAK"
+    "BEA CUKAI, EKSPOR-IMPOR, KEPABEANAN",
+    "PERTAHANAN DAN KEAMANAN, MILITER"
    ],
-   "status": "Dicabut Sebagian",
+   "status": "Berlaku",
    "bahasa": "Bahasa Indonesia",
    "lokasi": "Pemerintah Pusat",
-   "bidang": [
-    "HUKUM PIDANA"
-   ],
+   "bidang": [],
    "alias": [
-    "UU Darurat No. 12 Tahun 1951",
-    "UU Darurat 12/1951",
     "UUDrt No. 12 Tahun 1951",
-    "UU Drt 12/1951",
-    "UU Darurat Nomor 12 Tahun 1951"
+    "UUDrt 12/1951",
+    "UUDrt Nomor 12 Tahun 1951"
    ],
    "id": "uu-drt/1951/12",
    "label": "UU Darurat Nomor 12 Tahun 1951",
+   "bpk_id": 51959,
    "relasi": {
     "dicabut_sebagian_dengan": [
      {
       "id": "uu/2023/1",
-      "catatan": "Pasal 1 dan Pasal 2 dicabut oleh Pasal 622 ayat (1) huruf c UU Nomor 1 Tahun 2023 (KUHP), berlaku 2 Januari 2026"
+      "catatan": "Pasal 1 dan Pasal 2 Undang-Undang Darurat Nomor 12 Tahun 1951"
      }
     ]
    },
@@ -224,6 +223,7 @@
    "induk_alias": "UU Darurat 12/1951"
   },
   {
+   "url_sumber": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023",
    "tipe_dokumen": "Peraturan Perundang-undangan",
    "judul": "Undang-undang (UU) Nomor 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana",
    "teu": "Indonesia, Pemerintah Pusat",
@@ -253,7 +253,6 @@
    ],
    "id": "uu/2023/1",
    "label": "UU Nomor 1 Tahun 2023",
-   "url_sumber": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023",
    "bpk_id": 234935,
    "uji_materi": [
     "putusan/mk/27-puu-xxiv-2026",

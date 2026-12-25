@@ -18,10 +18,10 @@ import sys
 
 BULAN = {b: i for i, b in enumerate(["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus",
                                       "september", "oktober", "november", "desember"], 1)}
-FIELDS = ["Tipe Dokumen", "Judul", "T.E.U.", "Nomor", "Bentuk", "Bentuk Singkat", "Tahun", "Tempat Penetapan",
+FIELDS = ["URL Sumber", "Tipe Dokumen", "Judul", "T.E.U.", "Nomor", "Bentuk", "Bentuk Singkat", "Tahun", "Tempat Penetapan",
           "Tanggal Penetapan", "Tanggal Pengundangan", "Tanggal Berlaku", "Sumber", "Subjek", "Status", "Bahasa",
           "Lokasi", "Bidang", "Alias"]
-KEY = {"Tipe Dokumen": "tipe_dokumen", "Judul": "judul", "T.E.U.": "teu", "Nomor": "nomor", "Bentuk": "bentuk",
+KEY = {"URL Sumber": "url_sumber", "Tipe Dokumen": "tipe_dokumen", "Judul": "judul", "T.E.U.": "teu", "Nomor": "nomor", "Bentuk": "bentuk",
        "Bentuk Singkat": "bentuk_singkat", "Tahun": "tahun", "Tempat Penetapan": "tempat_penetapan",
        "Tanggal Penetapan": "tanggal_penetapan", "Tanggal Pengundangan": "tanggal_pengundangan",
        "Tanggal Berlaku": "tanggal_berlaku", "Sumber": "sumber", "Subjek": "subjek", "Status": "status",
@@ -76,6 +76,40 @@ def parse(text, url=None, lingkup=None):
                 i += 1 if val == "" else 2
             else:
                 i += 1
+    elif "Informasi Detil Peraturan" in lines or "Informasi Peraturan" in lines:
+        # Format JDIH KKP (key \t : \t value, dengan url_sumber di bawah "Berbagi (url_sumber)")
+        kkp_map = {
+            "Jenis Peraturan": "bentuk",
+            "Nomor": "nomor",
+            "Tahun": "tahun",
+            "Judul": "judul",
+            "T.E.U": "teu",
+            "Singkatan Jenis": "bentuk_singkat",
+            "Tempat Terbit": "tempat_penetapan",
+            "Tanggal Penetapan": "tanggal_penetapan",
+            "Tanggal Pengundangan": "tanggal_pengundangan",
+            "Subjek": "subjek",
+            "Status": "status",
+            "Sumber": "sumber",
+            "Bahasa": "bahasa",
+            "Lokasi": "lokasi",
+            "Bidang Hukum": "bidang",
+        }
+        out["tipe_dokumen"] = "Peraturan Perundang-undangan"
+        for idx, ln in enumerate(lines):
+            if "Berbagi (url_sumber)" in ln:
+                if idx + 1 < len(lines) and lines[idx + 1].startswith("http"):
+                    out["url_sumber"] = lines[idx + 1].strip()
+                continue
+            m_kv = re.match(r"^([^:\t]+?)\s*:\s*(.*)$", ln)
+            if m_kv:
+                k_raw, v_raw = m_kv.group(1).strip(), m_kv.group(2).strip()
+                if k_raw in kkp_map:
+                    out[kkp_map[k_raw]] = "" if v_raw == "-" else v_raw
+        if out.get("bentuk_singkat", "").upper() == "PERMEN" and "Kelautan dan Perikanan" in out.get("bentuk", ""):
+            out["bentuk_singkat"] = "Permen KP"
+        if not out.get("tanggal_berlaku") and out.get("tanggal_pengundangan"):
+            out["tanggal_berlaku"] = out["tanggal_pengundangan"]
     for k in ("tanggal_penetapan", "tanggal_pengundangan", "tanggal_berlaku"):
         if out.get(k):
             out[k] = tanggal(out[k])
@@ -93,9 +127,11 @@ def parse(text, url=None, lingkup=None):
         m_num = re.match(r"^(?:PER\.?\s*)?0*(\d+)", str(out["nomor"]).strip(), re.I)
         nomor_label = m_num.group(1) if (m_num and "/" in str(out["nomor"])) else out["nomor"]
         out["label"] = f"{out['bentuk_singkat']} Nomor {nomor_label} Tahun {out['tahun']}"
-    if url:
-        out["url_sumber"] = url
-        m = re.search(r"/Details/(\d+)", url)
+    # Prioritaskan url_sumber yang tertulis eksplisit di dalam file .txt
+    final_url = (out.get("url_sumber") or "").strip() or url
+    if final_url:
+        out["url_sumber"] = final_url
+        m = re.search(r"/Details/(\d+)", final_url)
         out["bpk_id"] = int(m.group(1)) if m else None
     # --- uji materi: "PUTUSAN Nomor X" lalu (opsional) satu paragraf amar berisi butir bernomor
     putusan = []
