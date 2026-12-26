@@ -40,12 +40,13 @@ _SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPT_DIR))
 sys.path.insert(0, str((_SCRIPT_DIR / "../../5_indexing_lapisan2_lightrag/proses").resolve()))
 from prompt_lightrag_layer2_v1 import ENTITY_TYPES, apply_prompts
+from prompt_hukum import REGULASI_SYSTEM_PROMPT, build_chat_user_prompt
 
 
 LLM_MODEL = os.getenv("LLM_MODEL", "gemma4:12b")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "bge-m3:latest")
-NUM_CTX = int(os.getenv("NUM_CTX", "12288"))       # Lega untuk 7000 token konteks + 1500 token output
-NUM_PREDICT = int(os.getenv("NUM_PREDICT", "1500"))
+NUM_CTX = int(os.getenv("NUM_CTX", "14336"))       # Lega untuk 7000 token konteks + system prompt hukum + 2048 token output
+NUM_PREDICT = int(os.getenv("NUM_PREDICT", "2048"))
 
 
 def _normalize_host(host: str) -> str:
@@ -152,6 +153,31 @@ def combine_scenario_question(scenario: str, question: str) -> str:
     return q or sc
 
 
+async def generate_with_prompt_hukum(
+    question: str,
+    scenario: str,
+    raw_context: str,
+) -> str:
+    """Bangkitkan jawaban hukum terstruktur 4 bagian memakai REGULASI_SYSTEM_PROMPT + bukti retrieval LightRAG."""
+    retrieved_contexts = [
+        {
+            "doc_title": "Korpus Regulasi Perikanan & Kemaritiman (LightRAG 2-Lapis)",
+            "page": "-",
+            "pasal": "Graf Entitas, Relasi Lapisan 1-2 & Potongan Pasal",
+            "text": str(raw_context or "").strip(),
+        }
+    ]
+    user_prompt = build_chat_user_prompt(
+        query=question or scenario,
+        retrieved_contexts=retrieved_contexts,
+        background_scenario=scenario if scenario else None,
+    )
+    return await llm_model_func(
+        prompt=user_prompt,
+        system_prompt=REGULASI_SYSTEM_PROMPT,
+    )
+
+
 async def init_rag(working_dir: Path) -> LightRAG:
     if not working_dir.exists():
         raise FileNotFoundError(
@@ -182,6 +208,7 @@ async def run_single_query(
     param_answer: QueryParam,
     param_context: QueryParam,
     show_context: bool = False,
+    use_prompt_hukum: bool = False,
 ) -> None:
     rag = await init_rag(working_dir)
     full_prompt = combine_scenario_question(scenario, question)
@@ -189,15 +216,21 @@ async def run_single_query(
     print("=" * 72)
     print("[INPUT SKENARIO & PERTANYAAN]")
     print(full_prompt)
+    print(f"[PROMPT MODE] {'prompt_hukum.py (SinkronAIR 4-Bagian)' if use_prompt_hukum else 'Default LightRAG'}")
     print("=" * 72)
 
-    if show_context:
+    ctx = None
+    if show_context or use_prompt_hukum:
         ctx = await rag.aquery(full_prompt, param=param_context)
-        print("\n[KONTEKS RETRIEVAL LIGHTRAG 2-LAPIS (RINGKASAN 1500 CHAR)]")
-        print(str(ctx)[:1500])
-        print("-" * 72)
+        if show_context:
+            print("\n[KONTEKS RETRIEVAL LIGHTRAG 2-LAPIS (RINGKASAN 1500 CHAR)]")
+            print(str(ctx)[:1500])
+            print("-" * 72)
 
-    answer = await rag.aquery(full_prompt, param=param_answer)
+    if use_prompt_hukum:
+        answer = await generate_with_prompt_hukum(question=question, scenario=scenario, raw_context=str(ctx or ""))
+    else:
+        answer = await rag.aquery(full_prompt, param=param_answer)
     print("\n[JAWABAN CHATBOT LIGHTRAG 2-LAPIS (GEMMA 4:12B)]")
     print(answer)
     print("=" * 72)
@@ -211,6 +244,7 @@ async def run_batch_csv(
     param_context: QueryParam,
     max_rows: Optional[int] = None,
     resume: bool = True,
+    use_prompt_hukum: bool = False,
 ) -> None:
     df_in = pd.read_csv(csv_path)
     if max_rows is not None and max_rows > 0:
@@ -237,7 +271,8 @@ async def run_batch_csv(
     print(f"  Storage   : {working_dir}")
     print(f"  Input CSV : {csv_path} ({len(df_in)} baris)")
     print(f"  Output CSV: {output_path}")
-    print(f"  LLM / Emb : {LLM_MODEL} (think=False, num_ctx={NUM_CTX}) / {EMBED_MODEL}")
+    print(f"  Prompt    : {'prompt_hukum.py (SinkronAIR 4-Bagian, 1x retrieval)' if use_prompt_hukum else 'Default LightRAG'}")
+    print(f"  LLM / Emb : {LLM_MODEL} (think=False, num_ctx={NUM_CTX}, num_predict={NUM_PREDICT}) / {EMBED_MODEL}")
     print("=" * 72)
 
     def _clean_cell(val: Any) -> str:
@@ -260,7 +295,14 @@ async def run_batch_csv(
 
         try:
             ctx_text = await rag.aquery(full_query, param=param_context)
-            ans_text = await rag.aquery(full_query, param=param_answer)
+            if use_prompt_hukum:
+                ans_text = await generate_with_prompt_hukum(
+                    question=q_raw,
+                    scenario=sc_raw,
+                    raw_context=str(ctx_text or ""),
+                )
+            else:
+                ans_text = await rag.aquery(full_query, param=param_answer)
         except Exception as e:
             print(f"[ERROR Row {idx}] Gagal query LightRAG: {e}", flush=True)
             ctx_text = ""
@@ -311,6 +353,11 @@ def main() -> None:
     ap.add_argument("--max-total-tokens", type=int, default=7000)
     ap.add_argument("--max-rows", type=int, default=None, help="Batasi jumlah baris untuk uji coba (Mode Batch)")
     ap.add_argument("--no-resume", action="store_true", help="Ulangi dari baris ke-0 (Mode Batch)")
+    ap.add_argument(
+        "--use-prompt-hukum",
+        action="store_true",
+        help="Gunakan REGULASI_SYSTEM_PROMPT & build_chat_user_prompt dari prompt_hukum.py (1x retrieval + format 4-bagian).",
+    )
     args = ap.parse_args()
 
     script_dir = Path(__file__).resolve().parent
@@ -345,6 +392,7 @@ def main() -> None:
                 param_context=param_ctx,
                 max_rows=args.max_rows,
                 resume=not args.no_resume,
+                use_prompt_hukum=args.use_prompt_hukum,
             )
         )
     else:
@@ -356,6 +404,7 @@ def main() -> None:
                 param_answer=param_ans,
                 param_context=param_ctx,
                 show_context=args.show_context,
+                use_prompt_hukum=args.use_prompt_hukum,
             )
         )
 
