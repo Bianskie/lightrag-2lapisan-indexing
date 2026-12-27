@@ -1131,7 +1131,7 @@ def run_evaluation_for_dataset(
 
     sys_tag = f"{system_name}_{judge_tag}"
     suffix_part = f"_{run_suffix.strip('_')}" if run_suffix and run_suffix.strip() else ""
-    target_dir = Path(output_dir) / f"{sys_tag}{suffix_part}"
+    target_dir = Path(output_dir) / judge_tag
     target_dir.mkdir(parents=True, exist_ok=True)
 
     # Path ke 3 file per-metrik dengan akhiran `_adjusted` (tidak menimpa output lama)
@@ -1364,8 +1364,8 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=str,
-        default="7_query_dan_evaluasi/hasil_3/ragas_eval",
-        help="Direktori induk penyimpanan hasil evaluasi (default: 7_query_dan_evaluasi/hasil_3/ragas_eval).",
+        default="7_query_dan_evaluasi/hasil_evaluasi",
+        help="Direktori induk penyimpanan hasil evaluasi per model (default: 7_query_dan_evaluasi/hasil_evaluasi).",
     )
     parser.add_argument(
         "--no-resume",

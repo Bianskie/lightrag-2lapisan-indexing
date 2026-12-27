@@ -6,7 +6,7 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=64G
-#SBATCH --output=7_query_dan_evaluasi/hasil_3/ragas_lightrag_4m_%j.log
+#SBATCH --output=7_query_dan_evaluasi/hasil_evaluasi/ragas_lightrag_4m_%j.log
 
 # ==============================================================================
 # SLURM Batch Script: Evaluasi RAGAS 4-Model Lokal pada Output LightRAG 2-Lapis
@@ -23,7 +23,7 @@
 #   $1 = JUDGE       : all | gemma3:12b | gemma4:26b | gemma4:31b | qwen4 (default: all)
 #   $2 = CSV_INPUT   : default 7_query_dan_evaluasi/hasil_3/hasil_query_lightrag_2lapis.csv
 #   $3 = MAX_ROWS    : batas baris uji coba (kosongkan = semua 100 baris)
-#   $4 = OUTPUT_DIR  : default 7_query_dan_evaluasi/hasil_3/ragas_eval
+#   $4 = OUTPUT_DIR  : default 7_query_dan_evaluasi/hasil_evaluasi (otomatis dipisah ke subfolder gemma3_12b/, gemma4_26b/, gemma4_31b/, qwen4/)
 #   $5 = QWEN4_MODEL : tag Ollama Qwen 4 lokal (default: qwen4:latest)
 #
 # Contoh Pemakaian di HPC (dari root folder ~/task/lightrag_2lapis):
@@ -42,11 +42,11 @@ set -e
 JUDGE="${1:-all}"
 CSV_IN="${2:-7_query_dan_evaluasi/hasil_3/hasil_query_lightrag_2lapis.csv}"
 MAX_ROWS_ARG="${3:-}"
-OUT_DIR="${4:-7_query_dan_evaluasi/hasil_3/ragas_eval}"
+OUT_DIR="${4:-7_query_dan_evaluasi/hasil_evaluasi}"
 QWEN_TAG="${5:-${QWEN4_MODEL:-qwen4:latest}}"
 
 cd "${SLURM_SUBMIT_DIR:-$HOME/task/lightrag_2lapis}"
-mkdir -p "$OUT_DIR"
+mkdir -p "$OUT_DIR" "$OUT_DIR/gemma3_12b" "$OUT_DIR/gemma4_26b" "$OUT_DIR/gemma4_31b" "$OUT_DIR/qwen4"
 
 if [ ! -f "$CSV_IN" ]; then
     echo "[ERROR] File CSV input tidak ditemukan: $CSV_IN"
