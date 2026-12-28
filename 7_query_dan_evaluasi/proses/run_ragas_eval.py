@@ -338,30 +338,37 @@ def call_llm_json(
         last_err = None
         for attempt in range(1, max_retries + 1):
             try:
+                is_gpt5 = model.lower().startswith("gpt-5") or model.lower().startswith("o1") or model.lower().startswith("o3")
+                oa_payload: Dict[str, Any] = {
+                    "model": model,
+                    "response_format": {"type": "json_object"},
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": (
+                                "Anda adalah evaluator metrik RAGAS domain Hukum Perikanan Indonesia. "
+                                "Selalu keluarkan respons HANYA dalam format JSON valid."
+                            ),
+                        },
+                        {"role": "user", "content": prompt},
+                    ],
+                }
+                if is_gpt5:
+                    oa_payload["max_completion_tokens"] = 4096
+                else:
+                    oa_payload["temperature"] = 0.0
+
                 resp = requests.post(
                     "https://api.openai.com/v1/chat/completions",
                     headers={
                         "Authorization": f"Bearer {api_key}",
                         "Content-Type": "application/json",
                     },
-                    json={
-                        "model": model,
-                        "response_format": {"type": "json_object"},
-                        "messages": [
-                            {
-                                "role": "system",
-                                "content": (
-                                    "Anda adalah evaluator metrik RAGAS domain Hukum Perikanan Indonesia. "
-                                    "Selalu keluarkan respons HANYA dalam format JSON valid."
-                                ),
-                            },
-                            {"role": "user", "content": prompt},
-                        ],
-                        "temperature": 0.0,
-                    },
+                    json=oa_payload,
                     timeout=180,
                 )
-                resp.raise_for_status()
+                if resp.status_code >= 400:
+                    raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:400]}")
                 content = resp.json()["choices"][0]["message"]["content"]
                 parsed = _safe_parse_json(content)
                 if parsed is not None and isinstance(parsed, dict) and len(parsed) > 0:
@@ -1274,6 +1281,12 @@ MODEL_PRESETS: Dict[str, ModelPreset] = {
         "judge_tag": "qwen4",
         "think": False,
     },
+    "gpt-5.4": {
+        "provider": "openai",
+        "model": os.environ.get("OPENAI_MODEL", "gpt-5.4"),
+        "judge_tag": "gpt5_4",
+        "think": None,
+    },
 }
 
 DATASET_PRESETS = {
@@ -1303,8 +1316,14 @@ def main() -> None:
         "--judge",
         type=str,
         default="all",
-        choices=["gemma3:12b", "gemma4:26b", "gemma4:31b", "qwen4", "all"],
-        help="Pilih model LLM Judge lokal: 'gemma3:12b', 'gemma4:26b', 'gemma4:31b', 'qwen4', atau 'all'.",
+        choices=["gemma3:12b", "gemma4:26b", "gemma4:31b", "qwen4", "gpt-5.4", "all"],
+        help="Pilih model LLM Judge: 'gemma3:12b', 'gemma4:26b', 'gemma4:31b', 'qwen4', 'gpt-5.4', atau 'all' (4 lokal).",
+    )
+    parser.add_argument(
+        "--openai-model",
+        type=str,
+        default=os.environ.get("OPENAI_MODEL", "gpt-5.4"),
+        help="ID model OpenAI spesifik saat --judge gpt-5.4 (default: env OPENAI_MODEL atau 'gpt-5.4').",
     )
     parser.add_argument(
         "--qwen-model",
@@ -1374,9 +1393,11 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    # Override tag model Qwen 4 lokal jika diberikan via CLI atau env
+    # Override tag model Qwen 4 lokal & OpenAI jika diberikan via CLI atau env
     if args.qwen_model:
         MODEL_PRESETS["qwen4"]["model"] = args.qwen_model
+    if args.openai_model:
+        MODEL_PRESETS["gpt-5.4"]["model"] = args.openai_model
 
     # Preflight check embedding seragam sebelum mulai loop
     verify_embedding_ready(
