@@ -354,7 +354,8 @@ def call_llm_json(
                     ],
                 }
                 if is_gpt5:
-                    oa_payload["max_completion_tokens"] = 4096
+                    oa_payload["max_completion_tokens"] = 16384
+                    oa_payload["reasoning_effort"] = "none"
                 else:
                     oa_payload["temperature"] = 0.0
 
@@ -365,14 +366,25 @@ def call_llm_json(
                         "Content-Type": "application/json",
                     },
                     json=oa_payload,
-                    timeout=180,
+                    timeout=300,
                 )
                 if resp.status_code >= 400:
                     raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:400]}")
-                content = resp.json()["choices"][0]["message"]["content"]
+                data = resp.json()
+                choice = data["choices"][0]
+                msg = choice.get("message") or {}
+                finish_reason = choice.get("finish_reason")
+                refusal = msg.get("refusal")
+                content = msg.get("content") or ""
+                usage = data.get("usage") or {}
                 parsed = _safe_parse_json(content)
                 if parsed is not None and isinstance(parsed, dict) and len(parsed) > 0:
                     return parsed
+                raise RuntimeError(
+                    f"JSON kosong/tidak valid | finish_reason={finish_reason} | "
+                    f"refusal={refusal!r} | usage={usage} | "
+                    f"content_head={content[:200]!r} | content_tail={content[-200:]!r}"
+                )
             except Exception as e:
                 last_err = e
                 wait_s = attempt * 4

@@ -1,0 +1,4 @@
+Metric,Mean_Score,N_Rows,N_Scored,N_Skipped,N_Error
+Faithfulness,0.8458830993407499,100,100,0,0
+Context_Recall,0.23200643710434732,100,100,0,0
+Answer_Correctness,0.41681320155374657,100,100,0,0
