@@ -81,9 +81,8 @@ echo "  Output CSV : $CSV_OUT"
 echo "  Max Rows   : ${MAX_ROWS_ARG:-SEMUA (100 baris)}"
 echo "=================================================================="
 
-python 7_query_dan_evaluasi/proses/query_lightrag_scenario.py \
+python 9_evaluasi_flat_tanpa_lapisan1/proses/query_lightrag_flat.py \
     --working-dir "$STORAGE_DIR" \
     --csv "$CSV_IN" \
     --output "$CSV_OUT" \
-    --use-prompt-hukum \
     $EXTRA_FLAGS
