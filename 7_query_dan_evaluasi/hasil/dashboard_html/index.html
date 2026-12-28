@@ -48,11 +48,13 @@
 <nav>
   <span class="brand">LightRAG 2-Lapis &amp; RAGAS Dashboard</span>
   <a href="index.html" class="active">Beranda</a>
-  <a href="ragas_context_analysis.html" class="">Analisis Konteks RAGAS</a>
-  <a href="graf_relasi_uu31_uu45.html" class="">Graf Relasi Regulasi (Per-UU)</a>
-  <a href="graf_pidana_kewenangan.html" class="">Tindak Pidana &amp; Kewenangan</a>
-  <a href="demo_proses_lightrag_minirag.html" class="">Demo LightRAG vs MiniRAG</a>
-  <a href="graf_eksplorasi_terfilter.html" class="">Eksplorasi Terfilter</a>
+  <a href="ragas_context_analysis.html" class="">Analisis RAGAS</a>
+  <a href="graf_relasi_uu31_uu45.html" class="">Peraturan (Per-UU)</a>
+  <a href="graf_pidana_sanksi.html" class="">Pidana &amp; Sanksi</a>
+  <a href="graf_kewenangan_lembaga.html" class="">Kewenangan &amp; Lembaga</a>
+  <a href="graf_kewajiban_larangan.html" class="">Kewajiban &amp; Larangan</a>
+  <a href="demo_proses_lightrag_minirag.html" class="">Demo Proses</a>
+  <a href="graf_eksplorasi_terfilter.html" class="">Eksplorasi</a>
 </nav>
 <div class="container">
 
@@ -74,23 +76,33 @@
     <a class="btn" href="ragas_context_analysis.html">Buka Analisis RAGAS &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 2 — Relasi UU 31/2004 &amp; UU 45/2009</div>
-    <p style="margin-top:6px;font-size:13px;">Subgraf ringan khusus memperlihatkan silsilah perubahan, peristiwa perubahan, dan versi pasal antara <b>UU Nomor 31 Tahun 2004</b> dan <b>UU Nomor 45 Tahun 2009</b>.</p>
-    <a class="btn" href="graf_relasi_uu31_uu45.html">Buka Relasi UU &rarr;</a>
+    <div class="lbl">Modul 2 — Graf Peraturan &amp; Silsilah (Per-UU)</div>
+    <p style="margin-top:6px;font-size:13px;">Dropdown interaktif untuk memilih <b>setiap UU/Permen secara terpisah</b> (UU 31/2004, UU 45/2009, Permen KP 05/2005, Permen KKP 56/2016, UU Drt 12/1951, KUHP) atau <b>Graf Gabungan Penuh</b> (on-demand).</p>
+    <a class="btn" href="graf_relasi_uu31_uu45.html">Buka Graf Peraturan &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 3 — Tindak Pidana &amp; Kewenangan Lembaga</div>
-    <p style="margin-top:6px;font-size:13px;">Subgraf terfokus daftar <b>Tindak Pidana, Ancaman Sanksi</b>, dan <b>Kewenangan Lembaga/Aparat</b> lengkap dengan tabel ringkasan &amp; tombol filter kategori.</p>
-    <a class="btn" href="graf_pidana_kewenangan.html">Buka Pidana &amp; Kewenangan &rarr;</a>
+    <div class="lbl">Modul 3 — Graf Tindak Pidana &amp; Sanksi (Per-UU)</div>
+    <p style="margin-top:6px;font-size:13px;">Halaman khusus &amp; ringan menampilkan keterhubungan <b>Pasal/VersiPasal &rarr; Tindak Pidana &rarr; Ancaman Sanksi</b> dengan dropdown filter per regulasi.</p>
+    <a class="btn" href="graf_pidana_sanksi.html">Buka Pidana &amp; Sanksi &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 4 — Demo Proses LightRAG vs MiniRAG</div>
-    <p style="margin-top:6px;font-size:13px;">Visualisasi langkah-demi-langkah cara kerja <b>LightRAG 2-Lapis</b> vs <b>MiniRAG</b> saat menerima pertanyaan skenario hukum perikanan hingga menghasilkan jawaban.</p>
+    <div class="lbl">Modul 4 — Graf Kewenangan, Hak &amp; Lembaga (Per-UU)</div>
+    <p style="margin-top:6px;font-size:13px;">Halaman khusus &amp; ringan menampilkan keterhubungan <b>Peraturan/Pasal &rarr; Pihak/Lembaga &rarr; Kewenangan/Hak</b> dengan dropdown filter per regulasi.</p>
+    <a class="btn" href="graf_kewenangan_lembaga.html">Buka Kewenangan &amp; Lembaga &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="lbl">Modul 5 — Graf Kewajiban, Larangan &amp; Pengecualian</div>
+    <p style="margin-top:6px;font-size:13px;">Halaman khusus &amp; ringan menampilkan norma <b>Kewajiban, Larangan, dan Pengecualian</b> yang terhubung ke pasal tiap UU lewat dropdown.</p>
+    <a class="btn" href="graf_kewajiban_larangan.html">Buka Kewajiban &amp; Larangan &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="lbl">Modul 6 — Demo Proses LightRAG vs MiniRAG</div>
+    <p style="margin-top:6px;font-size:13px;">Flowchart rapi langkah-demi-langkah cara kerja <b>LightRAG 2-Lapis</b> vs <b>MiniRAG</b> saat menerima pertanyaan skenario hukum perikanan.</p>
     <a class="btn" href="demo_proses_lightrag_minirag.html">Buka Demo Proses &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 5 — Eksplorasi Graf Terfilter</div>
-    <p style="margin-top:6px;font-size:13px;">Penjelajahan graf penuh dengan <b>filter awal ringan</b> (default hanya Lapisan 1 / Top-150 node) agar browser tidak pernah macet.</p>
+    <div class="lbl">Modul 7 — Eksplorasi Graf Terfilter</div>
+    <p style="margin-top:6px;font-size:13px;">Penjelajahan graf dengan <b>filter awal ringan</b> (default hanya Lapisan 1 / Top-150 node) agar browser tidak pernah macet.</p>
     <a class="btn" href="graf_eksplorasi_terfilter.html">Buka Eksplorasi &rarr;</a>
   </div>
 </div>

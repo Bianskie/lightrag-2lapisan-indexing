@@ -353,11 +353,13 @@ COMMON_HEAD = """<!DOCTYPE html>
 <nav>
   <span class="brand">LightRAG 2-Lapis &amp; RAGAS Dashboard</span>
   <a href="index.html" class="{a_idx}">Beranda</a>
-  <a href="ragas_context_analysis.html" class="{a_rag}">Analisis Konteks RAGAS</a>
-  <a href="graf_relasi_uu31_uu45.html" class="{a_uu}">Graf Relasi Regulasi (Per-UU)</a>
-  <a href="graf_pidana_kewenangan.html" class="{a_pid}">Tindak Pidana &amp; Kewenangan</a>
-  <a href="demo_proses_lightrag_minirag.html" class="{a_demo}">Demo LightRAG vs MiniRAG</a>
-  <a href="graf_eksplorasi_terfilter.html" class="{a_exp}">Eksplorasi Terfilter</a>
+  <a href="ragas_context_analysis.html" class="{a_rag}">Analisis RAGAS</a>
+  <a href="graf_relasi_uu31_uu45.html" class="{a_uu}">Peraturan (Per-UU)</a>
+  <a href="graf_pidana_sanksi.html" class="{a_pidana}">Pidana &amp; Sanksi</a>
+  <a href="graf_kewenangan_lembaga.html" class="{a_wewenang}">Kewenangan &amp; Lembaga</a>
+  <a href="graf_kewajiban_larangan.html" class="{a_wajib}">Kewajiban &amp; Larangan</a>
+  <a href="demo_proses_lightrag_minirag.html" class="{a_demo}">Demo Proses</a>
+  <a href="graf_eksplorasi_terfilter.html" class="{a_exp}">Eksplorasi</a>
 </nav>
 <div class="container">
 """
@@ -377,7 +379,9 @@ def _nav_head(title: str, active: str, need_vis: bool = False) -> str:
         a_idx="active" if active == "idx" else "",
         a_rag="active" if active == "rag" else "",
         a_uu="active" if active == "uu" else "",
-        a_pid="active" if active == "pid" else "",
+        a_pidana="active" if active in ("pidana", "pid") else "",
+        a_wewenang="active" if active == "wewenang" else "",
+        a_wajib="active" if active == "wajib" else "",
         a_demo="active" if active == "demo" else "",
         a_exp="active" if active == "exp" else "",
     )
@@ -491,23 +495,33 @@ def build_index_html(nodes: List[Dict], edges: List[Dict], ragas_info: Optional[
     <a class="btn" href="ragas_context_analysis.html">Buka Analisis RAGAS &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 2 — Relasi UU 31/2004 &amp; UU 45/2009</div>
-    <p style="margin-top:6px;font-size:13px;">Subgraf ringan khusus memperlihatkan silsilah perubahan, peristiwa perubahan, dan versi pasal antara <b>UU Nomor 31 Tahun 2004</b> dan <b>UU Nomor 45 Tahun 2009</b>.</p>
-    <a class="btn" href="graf_relasi_uu31_uu45.html">Buka Relasi UU &rarr;</a>
+    <div class="lbl">Modul 2 — Graf Peraturan &amp; Silsilah (Per-UU)</div>
+    <p style="margin-top:6px;font-size:13px;">Dropdown interaktif untuk memilih <b>setiap UU/Permen secara terpisah</b> (UU 31/2004, UU 45/2009, Permen KP 05/2005, Permen KKP 56/2016, UU Drt 12/1951, KUHP) atau <b>Graf Gabungan Penuh</b> (on-demand).</p>
+    <a class="btn" href="graf_relasi_uu31_uu45.html">Buka Graf Peraturan &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 3 — Tindak Pidana &amp; Kewenangan Lembaga</div>
-    <p style="margin-top:6px;font-size:13px;">Subgraf terfokus daftar <b>Tindak Pidana, Ancaman Sanksi</b>, dan <b>Kewenangan Lembaga/Aparat</b> lengkap dengan tabel ringkasan &amp; tombol filter kategori.</p>
-    <a class="btn" href="graf_pidana_kewenangan.html">Buka Pidana &amp; Kewenangan &rarr;</a>
+    <div class="lbl">Modul 3 — Graf Tindak Pidana &amp; Sanksi (Per-UU)</div>
+    <p style="margin-top:6px;font-size:13px;">Halaman khusus &amp; ringan menampilkan keterhubungan <b>Pasal/VersiPasal &rarr; Tindak Pidana &rarr; Ancaman Sanksi</b> dengan dropdown filter per regulasi.</p>
+    <a class="btn" href="graf_pidana_sanksi.html">Buka Pidana &amp; Sanksi &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 4 — Demo Proses LightRAG vs MiniRAG</div>
-    <p style="margin-top:6px;font-size:13px;">Visualisasi langkah-demi-langkah cara kerja <b>LightRAG 2-Lapis</b> vs <b>MiniRAG</b> saat menerima pertanyaan skenario hukum perikanan hingga menghasilkan jawaban.</p>
+    <div class="lbl">Modul 4 — Graf Kewenangan, Hak &amp; Lembaga (Per-UU)</div>
+    <p style="margin-top:6px;font-size:13px;">Halaman khusus &amp; ringan menampilkan keterhubungan <b>Peraturan/Pasal &rarr; Pihak/Lembaga &rarr; Kewenangan/Hak</b> dengan dropdown filter per regulasi.</p>
+    <a class="btn" href="graf_kewenangan_lembaga.html">Buka Kewenangan &amp; Lembaga &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="lbl">Modul 5 — Graf Kewajiban, Larangan &amp; Pengecualian</div>
+    <p style="margin-top:6px;font-size:13px;">Halaman khusus &amp; ringan menampilkan norma <b>Kewajiban, Larangan, dan Pengecualian</b> yang terhubung ke pasal tiap UU lewat dropdown.</p>
+    <a class="btn" href="graf_kewajiban_larangan.html">Buka Kewajiban &amp; Larangan &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="lbl">Modul 6 — Demo Proses LightRAG vs MiniRAG</div>
+    <p style="margin-top:6px;font-size:13px;">Flowchart rapi langkah-demi-langkah cara kerja <b>LightRAG 2-Lapis</b> vs <b>MiniRAG</b> saat menerima pertanyaan skenario hukum perikanan.</p>
     <a class="btn" href="demo_proses_lightrag_minirag.html">Buka Demo Proses &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 5 — Eksplorasi Graf Terfilter</div>
-    <p style="margin-top:6px;font-size:13px;">Penjelajahan graf penuh dengan <b>filter awal ringan</b> (default hanya Lapisan 1 / Top-150 node) agar browser tidak pernah macet.</p>
+    <div class="lbl">Modul 7 — Eksplorasi Graf Terfilter</div>
+    <p style="margin-top:6px;font-size:13px;">Penjelajahan graf dengan <b>filter awal ringan</b> (default hanya Lapisan 1 / Top-150 node) agar browser tidak pernah macet.</p>
     <a class="btn" href="graf_eksplorasi_terfilter.html">Buka Eksplorasi &rarr;</a>
   </div>
 </div>
@@ -834,6 +848,173 @@ applySelection();
     return _nav_head("Graf Relasi Regulasi (Per-UU & Gabungan)", "uu", need_vis=True) + body + COMMON_FOOT
 
 
+def build_thematic_per_uu_html(
+    nodes: List[Dict],
+    edges: List[Dict],
+    title: str,
+    subtitle: str,
+    active_key: str,
+    target_groups: set,
+    max_per_uu: int = 160,
+) -> str:
+    """Bangun halaman HTML tematik ringan (Pidana/Sanksi, Kewenangan/Lembaga, Kewajiban/Larangan) dengan dropdown Per-UU."""
+    node_map = {n["id"]: n for n in nodes}
+    reg_nodes = sorted(
+        [n for n in nodes if n["group"] == "peraturan" and n.get("eli_id")],
+        key=lambda x: (x["eli_id"].split("/")[0], x["eli_id"]),
+    )
+    reg_ids = [r["eli_id"] for r in reg_nodes]
+
+    # Indeks tetangga & peta node -> regulasi (dari eli_id atau tetangga Lapisan 1)
+    adj: Dict[str, List[str]] = defaultdict(list)
+    for e in edges:
+        adj[e["from"]].append(e["to"])
+        adj[e["to"]].append(e["from"])
+
+    def _infer_regs(nid: str) -> List[str]:
+        nd = node_map.get(nid, {})
+        eid = (nd.get("eli_id") or "").lower()
+        found = []
+        for rid in reg_ids:
+            rl = rid.lower()
+            if eid == rl or eid.startswith(rl + "/") or ("@" + rl) in eid:
+                found.append(rid)
+        if found:
+            return found
+        # Cek 1-hop ke node Lapisan 1 (VersiPasal / Pasal / Peraturan)
+        for nb in adj.get(nid, []):
+            neid = (node_map.get(nb, {}).get("eli_id") or "").lower()
+            for rid in reg_ids:
+                rl = rid.lower()
+                if neid == rl or neid.startswith(rl + "/") or ("@" + rl) in neid:
+                    if rid not in found:
+                        found.append(rid)
+        return found
+
+    core_nodes = [n for n in nodes if n["group"] in target_groups]
+    # Urutkan node inti berdasarkan derajat tertinggi agar relasi paling penting selalu tampil
+    core_nodes.sort(key=lambda n: len(adj.get(n["id"], [])), reverse=True)
+
+    # Kumpulkan subgraf ringan per regulasi + gabungan ringkas (semua UU top-180)
+    buckets: Dict[str, Dict[str, Any]] = {}
+    all_selected_ids = set()
+
+    def _build_bucket(cand_core: List[Dict], limit: int) -> Dict[str, Any]:
+        sel_ids = set()
+        for cn in cand_core[:limit]:
+            sel_ids.add(cn["id"])
+            # Sertakan maks 2 tetangga jangkar (versipasal/pasal/peraturan/target_groups) agar keterhubungan jelas
+            added_nb = 0
+            for nb in adj.get(cn["id"], []):
+                ng = node_map.get(nb, {}).get("group", "")
+                if ng in target_groups or ng in ("versipasal", "pasal", "peraturan"):
+                    sel_ids.add(nb)
+                    added_nb += 1
+                    if added_nb >= 2:
+                        break
+        b_nodes = [node_map[i] for i in sel_ids if i in node_map]
+        b_edges = [e for e in edges if e["from"] in sel_ids and e["to"] in sel_ids]
+        return {"nodes": b_nodes, "edges": b_edges}
+
+    reg_buckets_core: Dict[str, List[Dict]] = defaultdict(list)
+    for cn in core_nodes:
+        rlist = _infer_regs(cn["id"])
+        for rid in rlist:
+            reg_buckets_core[rid].append(cn)
+
+    buckets["all_top"] = _build_bucket(core_nodes, limit=95)
+    options_html = [
+        f'<option value="all_top" selected>Semua Regulasi (Top Keterhubungan Teratas — Ringan)</option>'
+    ]
+    for rn in reg_nodes:
+        rid = rn["eli_id"]
+        cands = reg_buckets_core.get(rid, [])
+        if not cands:
+            continue
+        buckets[rid] = _build_bucket(cands, limit=max_per_uu // 2)
+        options_html.append(
+            f'<option value="{html.escape(rid)}">{html.escape(rn["full_name"])} ({len(cands)} node inti)</option>'
+        )
+
+    # Tabel 25 norma teratas
+    table_rows = []
+    for cn in core_nodes[:25]:
+        regs_str = ", ".join(_infer_regs(cn["id"])[:2]) or "-"
+        table_rows.append(
+            f"<tr><td><span class='badge b-info'>{html.escape(cn['group'])}</span></td>"
+            f"<td><b>{html.escape(cn['full_name'][:90])}</b></td>"
+            f"<td><code>{html.escape(regs_str)}</code></td>"
+            f"<td>{html.escape((cn.get('desc') or '')[:160])}</td></tr>"
+        )
+
+    body = f"""
+<h1>{html.escape(title)}</h1>
+<p class="sub">{html.escape(subtitle)}</p>
+
+<div class="toolbar" style="align-items:center;justify-content:space-between;flex-wrap:wrap;">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+    <label for="regFilter" style="font-size:13px;font-weight:600;color:#cbd5e1;">Filter Regulasi (Per-UU):</label>
+    <select id="regFilter" style="min-width:340px;">{''.join(options_html)}</select>
+    <input type="text" id="searchBox" placeholder="Cari norma / pasal..." style="min-width:200px;" />
+    <button onclick="if(net) net.fit({{animation:true}})">Reset Zoom</button>
+  </div>
+  <div id="statBadge" class="badge b-info">Memuat...</div>
+</div>
+
+<div class="net-box" id="network"></div>
+<div class="detail-box" id="detail">Klik salah satu node untuk melihat teks lengkap, tipe entitas, dan relasinya.</div>
+
+<h2>Ringkasan 25 Entitas Teratas pada Kategori Ini</h2>
+<table>
+  <thead><tr><th>Tipe</th><th>Nama Entitas</th><th>Regulasi Terkait</th><th>Deskripsi Ringkas</th></tr></thead>
+  <tbody>{''.join(table_rows)}</tbody>
+</table>
+
+<script>
+const BUCKETS = {json.dumps(buckets, ensure_ascii=False)};
+let net = null;
+let curNodes = [];
+
+function drawBucket(key) {{
+  const b = BUCKETS[key] || BUCKETS['all_top'];
+  curNodes = b.nodes;
+  document.getElementById('statBadge').textContent = `${{b.nodes.length}} node | ${{b.edges.length}} relasi`;
+  if (net) {{ net.destroy(); net = null; }}
+  net = new vis.Network(
+    document.getElementById('network'),
+    {{ nodes: new vis.DataSet(b.nodes), edges: new vis.DataSet(b.edges) }},
+    {{
+      physics: {{ enabled: true, solver: 'forceAtlas2Based', forceAtlas2Based: {{ gravitationalConstant: -55, springLength: 130 }}, stabilization: {{ iterations: 100, fit: true }} }},
+      interaction: {{ hover: true, navigationButtons: true }},
+      edges: {{ arrows: 'to', smooth: {{ type: 'continuous' }}, font: {{ size: 10, color: '#94a3b8', strokeWidth: 0 }} }},
+      nodes: {{ font: {{ color: '#f8fafc', size: 11 }}, borderWidth: 1.5 }}
+    }}
+  );
+  net.on('click', p => {{
+    if (!p.nodes.length) return;
+    const nd = curNodes.find(x => x.id === p.nodes[0]);
+    if (!nd) return;
+    document.getElementById('detail').innerHTML = `
+      <div style="font-size:15px;font-weight:700;color:#38bdf8;margin-bottom:6px;">${{nd.full_name || nd.label}}</div>
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:6px;">Tipe: <span class="badge b-info">${{nd.group}}</span> | Lapisan: <span class="badge b-ok">${{nd.lapisan}}</span> ${{nd.eli_id ? `| ELI: <code>${{nd.eli_id}}</code>` : ''}}</div>
+      <div style="font-size:13px;color:#e2e8f0;white-space:pre-wrap;">${{nd.desc || '(Tidak ada deskripsi tambahan)'}}</div>
+    `;
+  }});
+}}
+
+document.getElementById('regFilter').addEventListener('change', e => drawBucket(e.target.value));
+document.getElementById('searchBox').addEventListener('input', e => {{
+  const q = e.target.value.trim().toLowerCase();
+  if (!net || !q) return;
+  const hit = curNodes.find(n => (n.full_name || '').toLowerCase().includes(q) || (n.eli_id || '').toLowerCase().includes(q));
+  if (hit) {{ net.selectNodes([hit.id]); net.focus(hit.id, {{ scale: 1.2, animation: true }}); }}
+}});
+drawBucket('all_top');
+</script>
+"""
+    return _nav_head(title, active_key, need_vis=True) + body + COMMON_FOOT
+
+
 def build_pidana_kewenangan_html(nodes: List[Dict], edges: List[Dict]) -> str:
     """Subgraf ringan khusus Daftar Tindak Pidana, Sanksi, dan Kewenangan Lembaga."""
     target_types = {"tindak_pidana", "sanksi", "hak"}
@@ -1137,6 +1318,30 @@ def main() -> None:
     pages = {
         "index.html": build_index_html(nodes, edges, ragas_info),
         "graf_relasi_uu31_uu45.html": build_uu31_uu45_html(nodes, edges, full_data_js=full_js_name),
+        "graf_pidana_sanksi.html": build_thematic_per_uu_html(
+            nodes,
+            edges,
+            title="Graf Tindak Pidana & Ancaman Sanksi (Filter Per-UU)",
+            subtitle="Menampilkan bagaimana Pasal/VersiPasal terhubung ke rumusan Tindak Pidana dan Ancaman Sanksi secara terpisah per regulasi agar ringan.",
+            active_key="pidana",
+            target_groups={"tindak_pidana", "tindakan_pidana", "sanksi"},
+        ),
+        "graf_kewenangan_lembaga.html": build_thematic_per_uu_html(
+            nodes,
+            edges,
+            title="Graf Kewenangan, Hak & Pihak/Lembaga (Filter Per-UU)",
+            subtitle="Menampilkan bagaimana Peraturan/Pasal terhubung ke Pihak/Lembaga dan Kewenangan/Hak secara terpisah per regulasi.",
+            active_key="wewenang",
+            target_groups={"hak", "pihak"},
+        ),
+        "graf_kewajiban_larangan.html": build_thematic_per_uu_html(
+            nodes,
+            edges,
+            title="Graf Kewajiban, Larangan & Pengecualian (Filter Per-UU)",
+            subtitle="Menampilkan keterhubungan Pasal/VersiPasal dengan norma Kewajiban, Larangan, dan Pengecualian secara terpisah per regulasi.",
+            active_key="wajib",
+            target_groups={"kewajiban", "larangan", "pengecualian"},
+        ),
         "graf_pidana_kewenangan.html": build_pidana_kewenangan_html(nodes, edges),
         "demo_proses_lightrag_minirag.html": build_demo_lightrag_minirag_html(),
         "graf_eksplorasi_terfilter.html": build_filtered_explorer_html(nodes, edges),
