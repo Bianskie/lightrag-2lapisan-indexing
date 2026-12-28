@@ -1,0 +1,31 @@
+ID_QA,Metric,Spread_Max_Min,gemma3_12b,gemma4_26b,gemma4_31b,qwen4,Question_Preview
+21,Faithfulness,1.0,1.0,0.0,1.0,0.8966,"Seperti halnya pengemudi yang menggunakan kendaraan tanpa rem yang baik, apakah nelayan yang menggunakan alat penangkapa"
+16,Context_Recall,1.0,1.0,0.0,0.0,0.1429,"Kalau saya nakhoda kapal penangkap ikan dan beroperasi tanpa SIPI yang masih berlaku, dari pasal mana saja saya bisa dik"
+83,Context_Recall,0.9091,0.0,0.6667,0.75,0.9091,"Dalam satu peristiwa pelanggaran penangkapan ikan yang sama, apakah nelayan dan perusahaan perikanan dikenai pasal yang "
+80,Context_Recall,0.8,0.8,0.2,0.4,0.0,"Jika seorang nelayan dan rekannya tertangkap menggunakan bahan peledak untuk menangkap ikan, dari pasal mana saja mereka"
+91,Context_Recall,0.7857,0.1111,0.7857,0.4444,0.0,"Dalam kasus penggunaan bahan peledak untuk menangkap ikan, apakah nelayan sebagai individu dan perusahaan perikanan seba"
+17,Context_Recall,0.7778,0.8889,0.25,0.1111,0.2857,Sama seperti pengemudi yang tahu SIM-nya sudah kadaluarsa tapi tetap mengemudi karena 'jalan sepi' — apakah kewajiban na
+1,Context_Recall,0.6667,1.0,0.7143,0.3333,0.5,"Sama seperti pengemudi yang tahu SIM-nya sudah kadaluarsa tapi tetap mengemudi, apakah nakhoda kapal asing yang beropera"
+34,Context_Recall,0.6364,0.6364,0.0,0.0,0.0,Kalau nakhoda sudah terbukti bersalah berdasarkan Pasal 102 UU No. 45 Tahun 2009 karena beroperasi di ZEEI tanpa SIPI — 
+81,Context_Recall,0.625,0.625,0.0,0.0,0.4286,"Seperti halnya pengemudi yang tahu rem blong tapi tetap berkendara, apakah nelayan yang menggunakan bahan peledak untuk "
+87,Context_Recall,0.6154,0.0,0.1429,0.6154,0.375,"Dalam satu peristiwa penangkapan ikan dengan bahan peledak, apakah nelayan dan pemilik kapal dikenai pasal yang sama dal"
+95,Context_Recall,0.6,0.4,0.6667,0.7273,1.0,"Dalam satu peristiwa pelanggaran penangkapan ikan yang sama, apakah nelayan selaku pelaku dan perusahaan yang mempekerja"
+29,Context_Recall,0.6,0.6,0.25,0.0,0.2,"Sama seperti pengemudi yang tahu rem mobilnya blong tapi tetap berkendara, apakah nakhoda yang tahu alat tangkapnya dila"
+4,Context_Recall,0.6,1.0,0.4,0.6,0.4,"Kalau saya nakhoda kapal asing dan berlayar di ZEEI tanpa SIPI, dari pasal mana saja saya bisa dikenai pidana?"
+26,Faithfulness,0.5789,1.0,0.4211,1.0,1.0,"Kalau saya terbukti bersalah mengedarkan kepiting di bawah ukuran standar, apakah saya bisa dikenai sanksi penjara dan d"
+99,Context_Recall,0.5778,0.4,0.7273,0.8,0.2222,"Dalam satu peristiwa pelanggaran perikanan yang sama, apakah manajer selaku individu dan perusahaan selaku entitas hukum"
+52,Context_Recall,0.5714,0.5714,0.4286,0.0,0.4,"Kalau saya nakhoda kapal asing dan berlayar di ZEEI tanpa SIUP, dari pasal mana saja saya bisa dikenai pidana?"
+8,Context_Recall,0.5714,1.0,0.4286,0.4286,0.6,"Jika seorang nakhoda menggunakan bahan peledak untuk menangkap ikan di perairan Indonesia, dari pasal mana saja dia bisa"
+73,Context_Recall,0.5556,0.6667,0.1111,0.25,0.25,"Sama seperti pengemudi yang melanggar rambu lalu lintas karena jalan sepi, apakah kewajiban nakhoda untuk mematuhi daera"
+23,Context_Recall,0.5417,0.6667,0.5,0.125,0.5,"Seperti halnya pengemudi yang menggunakan kendaraan tanpa rem yang baik, apakah nelayan yang menggunakan alat penangkapa"
+57,Context_Recall,0.5417,0.6667,0.25,0.125,0.625,Sama seperti pengemudi yang tahu jalan rusak tapi tetap melaju — apakah penggunaan alat tangkap Pair Trawl yang dilarang
+21,Context_Recall,0.5417,0.6667,0.1667,0.125,0.5,"Seperti halnya pengemudi yang menggunakan kendaraan tanpa rem yang baik, apakah nelayan yang menggunakan alat penangkapa"
+25,Context_Recall,0.5238,0.1667,0.1667,0.1429,0.6667,"Seperti pengemudi yang tahu rem blong tapi tetap melaju, apakah pengiriman kepiting tanpa dokumen karantina bisa diangga"
+42,Context_Recall,0.5,1.0,0.7143,0.7143,0.5,"Jika nelayan terbukti bersalah menggunakan bahan peledak untuk menangkap ikan, berapa ancaman hukuman yang dapat dijatuh"
+84,Context_Recall,0.5,1.0,0.5,0.6667,1.0,"Dalam kasus penangkapan ikan dengan bahan peledak, dari pasal mana saja nelayan bisa dikenai pidana?"
+44,Answer_Correctness,0.5,0.7156,0.5156,0.2156,0.5618,"Jika saya nakhoda kapal penangkap ikan dan berlayar tanpa SIPI serta menggunakan jaring trawl, dari pasal mana saja saya"
+60,Context_Recall,0.5,0.5,0.0,0.0,0.0,"Jika saya nelayan dan menggunakan bahan peledak untuk menangkap ikan, dari pasal mana saja saya bisa dikenai pidana?"
+11,Context_Recall,0.5,0.75,0.25,0.3333,0.3333,"Dalam kasus penggunaan bahan peledak untuk menangkap ikan, apakah nakhoda dan perusahaan perikanan dikenai pasal yang sa"
+41,Context_Recall,0.5,1.0,0.5,0.75,0.7143,"Sama seperti pengemudi yang tahu bahwa mengemudi dengan rem rusak berbahaya, apakah nelayan yang menggunakan bahan peled"
+36,Context_Recall,0.5,1.0,0.75,0.5,0.75,"Jika saya nakhoda kapal asing yang menangkap ikan di ZEEI tanpa izin dan menggunakan alat tangkap yang merusak, dari pas"
+17,Faithfulness,0.5,1.0,0.9565,0.5,0.8,Sama seperti pengemudi yang tahu SIM-nya sudah kadaluarsa tapi tetap mengemudi karena 'jalan sepi' — apakah kewajiban na

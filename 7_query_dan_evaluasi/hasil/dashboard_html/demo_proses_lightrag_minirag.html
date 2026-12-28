@@ -42,36 +42,153 @@
   .split { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   @media (max-width:900px) { .split { grid-template-columns:1fr; } }
 </style>
-<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
 </head>
 <body>
 <nav>
   <span class="brand">LightRAG 2-Lapis &amp; RAGAS Dashboard</span>
   <a href="index.html" class="">Beranda</a>
   <a href="ragas_context_analysis.html" class="">Analisis Konteks RAGAS</a>
-  <a href="graf_relasi_uu31_uu45.html" class="">Relasi UU 31/2004 &amp; UU 45/2009</a>
+  <a href="graf_relasi_uu31_uu45.html" class="">Graf Relasi Regulasi (Per-UU)</a>
   <a href="graf_pidana_kewenangan.html" class="">Tindak Pidana &amp; Kewenangan</a>
   <a href="demo_proses_lightrag_minirag.html" class="active">Demo LightRAG vs MiniRAG</a>
   <a href="graf_eksplorasi_terfilter.html" class="">Eksplorasi Terfilter</a>
 </nav>
 <div class="container">
 
+<style>
+  .flow-col { display:flex; flex-direction:column; align-items:stretch; gap:0; margin-top:14px; }
+  .flow-step {
+    position:relative;
+    background:#0f172a;
+    border:1.5px solid #334155;
+    border-left:5px solid var(--accent, #38bdf8);
+    border-radius:10px;
+    padding:12px 15px;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .flow-step:hover { transform:translateY(-2px); background:#172236; border-color:var(--accent, #38bdf8); }
+  .flow-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px; }
+  .flow-num {
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:700; letter-spacing:.03em;
+    padding:2px 8px; border-radius:999px;
+    background:var(--accent, #38bdf8); color:#0f172a;
+    white-space:nowrap;
+  }
+  .flow-tag { font-size:11px; color:#94a3b8; font-weight:600; text-transform:uppercase; }
+  .flow-title { font-size:14px; font-weight:700; color:#f8fafc; line-height:1.35; }
+  .flow-desc { font-size:12.5px; color:#cbd5e1; margin-top:4px; line-height:1.45; }
+  .flow-arrow {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:6px 0; color:#64748b; font-size:12px; font-weight:600;
+  }
+  .flow-arrow span.arr { font-size:18px; line-height:1; color:#94a3b8; }
+  .flow-split { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:600px) { .flow-split { grid-template-columns:1fr; } }
+  .flow-branch-note { text-align:center; font-size:11.5px; color:#94a3b8; padding:4px 0 2px; }
+</style>
+
 <h1>Demo Proses Interaktif: LightRAG 2-Lapis vs MiniRAG</h1>
 <p class="sub">Simulasi visual alur kerja ketika sistem menerima pertanyaan skenario: <i>"Kalau saya nakhoda kapal asing dan beroperasi di ZEEI tanpa SIPI, dari pasal mana saja saya bisa dikenai pidana?"</i></p>
 
 <div class="split">
   <div class="card">
-    <h2 style="margin-top:0;">Alur LightRAG 2-Lapis Hirarki (Gemma 4:12B + BGE-M3)</h2>
-    <div id="netLR" class="net-box" style="height:430px;"></div>
-    <p style="margin-top:10px;font-size:13px;color:#cbd5e1;">
-      <b>Keunggulan:</b> Pencarian <code>mode="mix"</code> langsung mengunci versi pasal yang berlaku lewat <b>Lapisan 1</b> (<code>UU 31/2004 &rarr; UU 45/2009</code>), menelusuri relasi kausal <b>Lapisan 2</b> (<code>rumusan tindak pidana &rarr; ancaman pidana</code>), dan membatasi konteks padat <b>&le; 7.000 token</b> (6 chunk terpilih).
+    <h2 style="margin-top:0;color:#38bdf8;">Alur LightRAG 2-Lapis Hirarki (Gemma 4:12B + BGE-M3)</h2>
+    <div class="flow-col">
+      <div class="flow-step" style="--accent:#0284c7;">
+        <div class="flow-head"><span class="flow-num">Langkah 1</span><span class="flow-tag">Input</span></div>
+        <div class="flow-title">Pertanyaan Skenario + Latar Belakang</div>
+        <div class="flow-desc">Menggabungkan <i>Background Scenario</i> &amp; <i>Question</i> (kapal asing di ZEEI tanpa SIPI).</div>
+      </div>
+
+      <div class="flow-arrow"><span class="arr">&darr;</span><span>Ekstraksi kata kunci ganda</span></div>
+
+      <div class="flow-step" style="--accent:#6366f1;">
+        <div class="flow-head"><span class="flow-num">Langkah 2</span><span class="flow-tag">Keyword &amp; Embedding</span></div>
+        <div class="flow-title">Keyword Local + Global &amp; Vektor BGE-M3</div>
+        <div class="flow-desc">Memisahkan entitas spesifik (<i>SIPI, ZEEI, nakhoda</i>) dan tema hukum (<i>sanksi pidana perikanan</i>).</div>
+      </div>
+
+      <div class="flow-arrow"><span class="arr">&darr;</span><span>Mode <code>mix</code> (Graf 2-Lapis + Vektor Chunk)</span></div>
+
+      <div class="flow-split">
+        <div class="flow-step" style="--accent:#e11d48;">
+          <div class="flow-head"><span class="flow-num">3a</span><span class="flow-tag">Lapisan 1</span></div>
+          <div class="flow-title">Silsilah &amp; Versi Regulasi</div>
+          <div class="flow-desc">Mengunci <b>UU 31/2004 &rarr; UU 45/2009</b> &amp; <b>Pasal 93 ayat (2)</b> versi terbaru beserta <code>url_sumber</code> resmi.</div>
+        </div>
+        <div class="flow-step" style="--accent:#059669;">
+          <div class="flow-head"><span class="flow-num">3b</span><span class="flow-tag">Vektor Chunk</span></div>
+          <div class="flow-title">Pemilihan Chunk Asli</div>
+          <div class="flow-desc">Memilih chunk pasal relevan lewat <i>vector similarity</i> (0% fallback WEIGHT).</div>
+        </div>
+      </div>
+
+      <div class="flow-arrow"><span class="arr">&darr;</span><span>Penautan ke norma substantif</span></div>
+
+      <div class="flow-step" style="--accent:#dc2626;">
+        <div class="flow-head"><span class="flow-num">Langkah 4</span><span class="flow-tag">Lapisan 2</span></div>
+        <div class="flow-title">Tindak Pidana &amp; Ancaman Sanksi</div>
+        <div class="flow-desc">Menarik relasi kausal: <i>merumuskan pidana</i> (tanpa SIPI di ZEEI) &rarr; <i>mengancamkan sanksi</i> (penjara maks. 6 tahun / denda maks. Rp20 Miliar).</div>
+      </div>
+
+      <div class="flow-arrow"><span class="arr">&darr;</span><span>Konteks padat &le; 7.000 token + <code>prompt_hukum.py</code></span></div>
+
+      <div class="flow-step" style="--accent:#10b981;">
+        <div class="flow-head"><span class="flow-num">Langkah 5</span><span class="flow-tag">Output Final</span></div>
+        <div class="flow-title">Jawaban Yuridis Terstruktur (4 Bagian)</div>
+        <div class="flow-desc"><b>Pasal 93 ayat (2) jo. Pasal 27 ayat (2) UU Nomor 45 Tahun 2009</b> lengkap dengan analisis, sanksi presisi, dan dasar hukum resmi.</div>
+      </div>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:#cbd5e1;">
+      <b>Keunggulan:</b> Konteks tetap fokus &amp; ringan (<b>&le; 7.000 token</b>), versi pasal selalu mutakhir (<i>Lex Posterior</i>), dan tingkat kesetiaan bukti (<i>Faithfulness</i>) mencapai <b>0.90–0.94</b>.
     </p>
   </div>
+
   <div class="card">
     <h2 style="margin-top:0;color:#fbbf24;">Alur MiniRAG Baseline (1-Lapis / Federated)</h2>
-    <div id="netMR" class="net-box" style="height:430px;"></div>
-    <p style="margin-top:10px;font-size:13px;color:#cbd5e1;">
-      <b>Tantangan:</b> Graf 1-lapis tanpa hierarki versi pasal menarik konteks sangat panjang (rata-rata <b>~152.000 karakter / ~38K token</b>), sehingga lebih rentan *noise* lintas UU dan membutuhkan *context-budgeting* saat dievaluasi RAGAS.
+    <div class="flow-col">
+      <div class="flow-step" style="--accent:#0284c7;">
+        <div class="flow-head"><span class="flow-num">Langkah 1</span><span class="flow-tag">Input</span></div>
+        <div class="flow-title">Pertanyaan Skenario</div>
+        <div class="flow-desc">Menerima pertanyaan skenario yang sama tentang kapal asing di ZEEI tanpa SIPI.</div>
+      </div>
+
+      <div class="flow-arrow"><span class="arr">&darr;</span><span>Ekstraksi keyword tunggal</span></div>
+
+      <div class="flow-step" style="--accent:#64748b;">
+        <div class="flow-head"><span class="flow-num">Langkah 2</span><span class="flow-tag">Query2Kwd</span></div>
+        <div class="flow-title">Entity Pool Datar (Flat)</div>
+        <div class="flow-desc">Mencocokkan kata kunci ke satu kumpulan entitas tanpa pemisahan lapisan regulasi maupun versi pasal.</div>
+      </div>
+
+      <div class="flow-arrow"><span class="arr">&darr;</span><span>Graph Hop 1-Lapis</span></div>
+
+      <div class="flow-step" style="--accent:#d97706;">
+        <div class="flow-head"><span class="flow-num">Langkah 3</span><span class="flow-tag">Graf Tunggal</span></div>
+        <div class="flow-title">Graf 1-Lapis (Tanpa Hierarki Versi)</div>
+        <div class="flow-desc">Hubungan perubahan antar-UU tidak terpisah tegas; entitas lintas regulasi mudah tercampur (<i>noise</i>).</div>
+      </div>
+
+      <div class="flow-arrow"><span class="arr">&darr;</span><span>Penarikan massal</span></div>
+
+      <div class="flow-step" style="--accent:#dc2626;">
+        <div class="flow-head"><span class="flow-num">Langkah 4</span><span class="flow-tag">Bottleneck Token</span></div>
+        <div class="flow-title">Konteks Sangat Panjang (~95 Chunk)</div>
+        <div class="flow-desc">Rata-rata <b>~152.000 karakter (~38.000 token)</b> — melampaui jendela konteks 8K–32K pada model LLM lokal.</div>
+      </div>
+
+      <div class="flow-arrow"><span class="arr">&darr;</span><span>Generasi jawaban</span></div>
+
+      <div class="flow-step" style="--accent:#f59e0b;">
+        <div class="flow-head"><span class="flow-num">Langkah 5</span><span class="flow-tag">Output Final</span></div>
+        <div class="flow-title">Jawaban LLM (Rawan Terpotong / Noise)</div>
+        <div class="flow-desc">Berisiko mencampur pasal dari regulasi/versi lama dan membutuhkan <i>Hybrid Verbatim / Map-Reduce</i> saat dievaluasi RAGAS.</div>
+      </div>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:#cbd5e1;">
+      <b>Tantangan:</b> Tanpa hierarki Lapisan 1 dan pembatasan token ketat, biaya komputasi tinggi dan evaluasi RAGAS memerlukan pemecahan batch konteks.
     </p>
   </div>
 </div>
@@ -82,18 +199,8 @@
   <tbody>
     <tr><td><b>1. Input &amp; Keyword</b></td><td>Menggabungkan Skenario + Pertanyaan; ekstraksi keyword <i>local</i> (entitas) &amp; <i>global</i> (tema hukum).</td><td>Ekstraksi keyword flat (<code>query2kwd</code>) dari pool entitas tanpa pemisahan versi regulasi.</td></tr>
     <tr><td><b>2. Penelusuran Graf</b></td><td>Menelusuri Lapisan 1 (silsilah UU 31/2004 &rarr; UU 45/2009) lalu melompat ke norma &amp; sanksi Lapisan 2.</td><td>Menelusuri graf tunggal 1-lapis; hubungan perubahan antar-UU sering tidak terpisah tegas.</td></tr>
-    <tr><td><b>3. Ukuran Konteks</b></td><td>Terkendali ketat (<code>max_total_tokens=7000</code>, ~6 chunk + 15 entitas + 19 relasi).</td><td>Sangat panjang (~152K karakter), melampaui context window 8K–32K model lokal.</td></tr>
-    <tr><td><b>4. Hasil Jawaban</b></td><td>Presisi menyebutkan <b>Pasal 93 ayat (2) jo Pasal 27 ayat (2) UU 45/2009</b> (penjara 6 thn &amp; denda Rp20 M).</td><td>Cenderung tercampur rujukan pasal dari regulasi/versi lain bila tidak difilter ketat.</td></tr>
+    <tr><td><b>3. Ukuran Konteks</b></td><td>Terkendali ketat (<code>max_total_tokens=7000</code>, ~6 chunk + 15 entitas + 19 relasi).</td><td>Sangat panjang (~152K karakter / ~38K token), melampaui context window 8K–32K model lokal.</td></tr>
+    <tr><td><b>4. Hasil Jawaban</b></td><td>Presisi menyebutkan <b>Pasal 93 ayat (2) jo. Pasal 27 ayat (2) UU 45/2009</b> dengan format 4 bagian.</td><td>Cenderung tercampur rujukan pasal dari regulasi/versi lain bila tidak difilter ketat.</td></tr>
   </tbody>
 </table>
-<script>
-const opts = {
-  layout: { hierarchical: { direction: 'UD', sortMethod: 'directed', levelSeparation: 75, nodeSpacing: 145 } },
-  physics: false,
-  edges: { arrows: 'to', color: '#94a3b8', font: { size: 10, color: '#cbd5e1', strokeWidth: 0 } },
-  nodes: { font: { color: '#ffffff', size: 11 }, margin: 8 }
-};
-new vis.Network(document.getElementById('netLR'), { nodes: new vis.DataSet([{"id": "Q", "label": "Pertanyaan Skenario\n(Kapal Asing ZEEI tanpa SIPI)", "shape": "box", "color": "#0284c7"}, {"id": "KW", "label": "Ekstraksi Keyword\n(Local + Global)", "shape": "ellipse", "color": "#4f46e5"}, {"id": "L1_UU", "label": "Lapisan 1: UU 31/2004\n--diubah--> UU 45/2009", "shape": "diamond", "color": "#e11d48"}, {"id": "L1_P93", "label": "Lapisan 1: Pasal 93 ayat (2)\nversi UU 45/2009", "shape": "box", "color": "#2563eb"}, {"id": "L2_TP", "label": "Lapisan 2: Tindak Pidana\nTanpa SIPI di ZEEI", "shape": "square", "color": "#b91c1c"}, {"id": "L2_SK", "label": "Lapisan 2: Sanksi Kumulatif\n6 Thn & Rp20 Miliar", "shape": "triangleDown", "color": "#dc2626"}, {"id": "CHK", "label": "6 Vector Chunks Terpilih\n(Token Terjaga <= 7.000)", "shape": "box", "color": "#059669"}, {"id": "ANS", "label": "Jawaban Chatbot Akurat\n(Pasal 93(2) jo 27(2) UU 45/2009)", "shape": "box", "color": "#10b981"}]), edges: new vis.DataSet([{"from": "Q", "to": "KW", "label": "1. Query"}, {"from": "KW", "to": "L1_UU", "label": "2a. Silsilah L1"}, {"from": "L1_UU", "to": "L1_P93", "label": "2b. Versi Berlaku"}, {"from": "L1_P93", "to": "L2_TP", "label": "3a. rumusan pidana"}, {"from": "L2_TP", "to": "L2_SK", "label": "3b. ancaman pidana"}, {"from": "KW", "to": "CHK", "label": "4. Mix Vector"}, {"from": "L2_SK", "to": "ANS", "label": "5a. Bukti Graf"}, {"from": "CHK", "to": "ANS", "label": "5b. Bukti Teks"}]) }, opts);
-new vis.Network(document.getElementById('netMR'), { nodes: new vis.DataSet([{"id": "MQ", "label": "Pertanyaan Skenario\n(Kapal Asing ZEEI tanpa SIPI)", "shape": "box", "color": "#0284c7"}, {"id": "MKW", "label": "Query2Kwd\n(Entity Pool Flat)", "shape": "ellipse", "color": "#64748b"}, {"id": "MG", "label": "Graf 1-Lapis Flat\n(Banyak Node Terisolasi / Noise)", "shape": "dot", "color": "#d97706"}, {"id": "MC", "label": "Puluhan Chunk Panjang\n(~152K Karakter / ~38K Token)", "shape": "box", "color": "#dc2626"}, {"id": "MA", "label": "Jawaban LLM\n(Rawan Noise Lintas UU / Versi)", "shape": "box", "color": "#f59e0b"}]), edges: new vis.DataSet([{"from": "MQ", "to": "MKW", "label": "1. Extract Kwd"}, {"from": "MKW", "to": "MG", "label": "2. Graph Hop"}, {"from": "MG", "to": "MC", "label": "3. Tarik Semua Chunk"}, {"from": "MC", "to": "MA", "label": "4. Generate"}]) }, opts);
-</script>
 </div></body></html>
