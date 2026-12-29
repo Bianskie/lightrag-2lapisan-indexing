@@ -1,0 +1,1539 @@
+[INFO] Server Ollama siap di http://127.0.0.1:12531
+==================================================================
+=== [QUERY FLAT] Batch Query LightRAG Flat + prompt_hukum.py ===
+  Storage    : 8_indexing_flat_tanpa_lapisan1/hasil/storage_lightrag_flat
+  Input CSV  : 7_query_dan_evaluasi/input/scenario_perikanan_qa_input.csv
+  Output CSV : 9_evaluasi_flat_tanpa_lapisan1/hasil_query/hasil_query_lightrag_flat.csv
+  Max Rows   : SEMUA (100 baris)
+==================================================================
+INFO: [] Loaded graph from /home/pharjawirya/task/lightrag_2lapis/8_indexing_flat_tanpa_lapisan1/hasil/storage_lightrag_flat/graph_chunk_entity_relation.graphml with 3386 nodes, 6279 edges
+INFO: Role LLM Configuration (initialized):
+INFO:  - extract: None/None, host=None, max_async=1, timeout=240
+INFO:  - keyword: None/None, host=None, max_async=1, timeout=240
+INFO:  - query: None/None, host=None, max_async=1, timeout=240
+INFO:  - vlm: None/None, host=None, max_async=1, timeout=240
+INFO: [] Process 2723224 KV load full_docs with 571 records
+INFO: [] Process 2723224 KV load text_chunks with 571 records
+INFO: [] Process 2723224 KV load full_entities with 571 records
+INFO: [] Process 2723224 KV load full_relations with 571 records
+INFO: [] Process 2723224 KV load entity_chunks with 3386 records
+INFO: [] Process 2723224 KV load relation_chunks with 6279 records
+INFO:nano-vectordb:Load (3386, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/home/pharjawirya/task/lightrag_2lapis/8_indexing_flat_tanpa_lapisan1/hasil/storage_lightrag_flat/vdb_entities.json'} 3386 data
+INFO:nano-vectordb:Load (6279, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/home/pharjawirya/task/lightrag_2lapis/8_indexing_flat_tanpa_lapisan1/hasil/storage_lightrag_flat/vdb_relationships.json'} 6279 data
+INFO:nano-vectordb:Load (571, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/home/pharjawirya/task/lightrag_2lapis/8_indexing_flat_tanpa_lapisan1/hasil/storage_lightrag_flat/vdb_chunks.json'} 571 data
+INFO: [] Process 2723224 KV load llm_response_cache with 1435 records
+INFO: [] Process 2723224 doc status load doc_status with 571 records
+========================================================================
+BATCH QUERY LIGHTRAG FLAT (TANPA LAPISAN 1) + prompt_hukum.py
+  Storage   : /home/pharjawirya/task/lightrag_2lapis/8_indexing_flat_tanpa_lapisan1/hasil/storage_lightrag_flat
+  Input CSV : /home/pharjawirya/task/lightrag_2lapis/7_query_dan_evaluasi/input/scenario_perikanan_qa_input.csv (100 baris)
+  Output CSV: /home/pharjawirya/task/lightrag_2lapis/9_evaluasi_flat_tanpa_lapisan1/hasil_query/hasil_query_lightrag_flat.csv
+  LLM / Emb : gemma4:12b (think=False, num_ctx=14336, num_predict=2048) / bge-m3:latest
+========================================================================
+LightRAG Flat QA:   0%|          | 0/100 [00:00<?, ?it/s]INFO: keyword LLM func: 1 new workers initialized (Timeouts: Func: 240s, Worker: 480s, Health Check: 495s)
+INFO:  == LLM cache == saving: mix:keywords:bbc2226be5a8e9074953ed059e2710ef
+INFO: Embedding func: 1 new workers initialized (Timeouts: Func: 30s, Worker: 60s, Health Check: 75s)
+INFO: Query nodes: nakhoda kapal asing, Zona Ekonomi Eksklusif Indonesia, ZEEI, Surat Izin Penangkapan Ikan, SIPI, petugas pengawas perikanan, dermaga PSDKP Bitung (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 59 relations
+INFO: Query edges: legal consequences, criminal liability, fishing regulations, maritime law (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 65 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 28 relations
+INFO: Selecting 17 from 38 entity-related chunks by vector similarity
+INFO: Find 11 additional chunks in 10 relations (deduplicated 10)
+INFO: Selecting 11 from 11 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 53 -> 35 (deduplicated 18)
+INFO: Final context: 7 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R2/1 E3/2 R2/2 E1/3 R1/3 E1/4
+[OK 1/100] ID_QA=0 | Answer=2464 chars | Context=21927 chars
+LightRAG Flat QA:   1%|          | 1/100 [00:19<32:31, 19.71s/it]INFO:  == LLM cache == saving: mix:keywords:b2b840a57ea81456985ee783d438550d
+INFO: Query nodes: nakhoda kapal penangkap ikan, berbendera asing, Zona Ekonomi Eksklusif Indonesia, ZEEI, Surat Izin Penangkapan Ikan, SIPI, petugas pengawas perikanan, dermaga PSDKP Bitung (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 59 relations
+INFO: Query edges: Skenario Kasus, sanksi pidana, pengawasan perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 65 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 28 relations
+INFO: Selecting 30 from 55 entity-related chunks by vector similarity
+INFO: Find 8 additional chunks in 7 relations (deduplicated 17)
+INFO: Selecting 8 from 8 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 63 -> 43 (deduplicated 20)
+INFO: Final context: 12 entities, 28 relations, 6 chunks
+INFO: Final chunks S+F/O: E3/1 R1/1 E3/2 R1/2 E2/3 R1/3
+[OK 2/100] ID_QA=1 | Answer=2154 chars | Context=22310 chars
+LightRAG Flat QA:   2%|▏         | 2/100 [00:28<22:04, 13.52s/it]INFO:  == LLM cache == saving: mix:keywords:57a19fb4fc13451a43a60e2fb5dbab6f
+INFO: Query nodes: nakhoda kapal penangkap ikan, berbendera asing, Zona Ekonomi Eksklusif Indonesia (ZEEI), Surat Izin Penangkapan Ikan (SIPI), petugas pengawas perikanan, dermaga PSDKP Bitung (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 59 relations
+INFO: Query edges: Skenario Kasus, sanksi penjara dan denda, hukum perikanan, Zona Ekonomi Eksklusif (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 65 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 28 relations
+INFO: Selecting 17 from 40 entity-related chunks by vector similarity
+INFO: Find 16 additional chunks in 13 relations (deduplicated 12)
+INFO: Selecting 16 from 16 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 58 -> 40 (deduplicated 18)
+INFO: Final context: 7 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: E3/1 R2/1 E2/2 R1/2 E3/3 R1/3 E2/4
+[OK 3/100] ID_QA=2 | Answer=1445 chars | Context=21522 chars
+LightRAG Flat QA:   3%|▎         | 3/100 [00:36<17:36, 10.89s/it]INFO:  == LLM cache == saving: mix:keywords:20657220dc405f024004d61bda58598a
+INFO: Query nodes: nakhoda kapal, perusahaan pelayaran, Zona Ekonomi Eksklusif Indonesia (ZEEI), Surat Izin Penangkapan Ikan (SIPI), PSDKP Bitung, UU No. 45 Tahun 2009 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 186 relations
+INFO: Query edges: pelanggaran perikanan, sanksi hukum, tanggung jawab hukum, regulasi perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 192 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 24 relations
+INFO: Selecting 27 from 90 entity-related chunks by vector similarity
+INFO: Find 25 additional chunks in 19 relations (deduplicated 6)
+INFO: Selecting 25 from 25 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 77 -> 55 (deduplicated 22)
+INFO: Final context: 11 entities, 24 relations, 7 chunks
+INFO: Final chunks S+F/O: E4/1 R1/1 E2/2 R1/2 E1/3 R1/3 E1/4
+[OK 4/100] ID_QA=3 | Answer=2340 chars | Context=22916 chars
+LightRAG Flat QA:   4%|▍         | 4/100 [00:46<16:45, 10.47s/it]INFO:  == LLM cache == saving: mix:keywords:930bab28478d960d112f034b7f9fb630
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, Zona Ekonomi Eksklusif Indonesia (ZEEI), Surat Izin Penangkapan Ikan (SIPI), pidana (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 53 relations
+INFO: Query edges: legal consequences, criminal liability, maritime law, fishing regulations (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 59 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 28 relations
+INFO: Selecting 17 from 37 entity-related chunks by vector similarity
+INFO: Find 13 additional chunks in 12 relations (deduplicated 12)
+INFO: Selecting 13 from 13 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 37 (deduplicated 18)
+INFO: Final context: 7 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R2/1 E3/2 R1/2 E2/3 R1/3 E2/4
+[OK 5/100] ID_QA=4 | Answer=2627 chars | Context=22363 chars
+LightRAG Flat QA:   5%|▌         | 5/100 [00:56<16:26, 10.38s/it]INFO:  == LLM cache == saving: mix:keywords:8bd51feb95c07bbd2eb1878ec435b66c
+INFO: Query nodes: nakhoda kapal penangkap ikan asing, ZEEI, SIPI, Pasal 93 ayat (2) UU No. 45 Tahun 2009, patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 35 relations
+INFO: Query edges: legal obligation, maritime law, transit rights, regulatory compliance (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 17 entities, 41 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 30 relations
+INFO: Selecting 22 from 217 entity-related chunks by vector similarity
+INFO: Find 7 additional chunks in 5 relations (deduplicated 13)
+INFO: Selecting 7 from 7 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 54 -> 46 (deduplicated 8)
+INFO: Final context: 12 entities, 30 relations, 6 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 R1/1 E1/2 R1/2 C1/3
+[OK 6/100] ID_QA=5 | Answer=2661 chars | Context=22198 chars
+LightRAG Flat QA:   6%|▌         | 6/100 [01:07<16:15, 10.37s/it]INFO:  == LLM cache == saving: mix:keywords:0c3888e5abcf206eb8f6d45095cc373b
+INFO: Query nodes: nakhoda kapal penangkap ikan asing, ZEEI, SIPI, Pasal 93 ayat (2) UU No. 45 Tahun 2009 tentang Perikanan, sumber daya perikanan Indonesia (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 165 relations
+INFO: Query edges: tindak pidana perikanan, sanksi hukum, hukum perikanan, persidangan, sanksi penjara dan denda (top_k:6, cosine:0.2)
+INFO: Global query: 6 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 12 entities, 171 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 25 relations
+INFO: Selecting 27 from 81 entity-related chunks by vector similarity
+INFO: Find 20 additional chunks in 14 relations (deduplicated 10)
+INFO: Selecting 20 from 20 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 72 -> 60 (deduplicated 12)
+INFO: Final context: 12 entities, 25 relations, 6 chunks
+INFO: Final chunks S+F/O: E2/1 R2/1 C1/2 E1/2 R1/2 E2/3
+[OK 7/100] ID_QA=6 | Answer=1655 chars | Context=21257 chars
+LightRAG Flat QA:   7%|▋         | 7/100 [01:15<15:08,  9.76s/it]INFO:  == LLM cache == saving: mix:keywords:14e23c2f2b154422d639b143cb277bbe
+INFO: Query nodes: nakhoda, perusahaan pelayaran, kapal penangkap ikan asing, ZEEI, SIPI, UU No. 45 Tahun 2009 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 171 relations
+INFO: Query edges: pelanggaran izin kapal, sanksi hukum, tanggung jawab hukum, peraturan perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 177 relations, 25 vector chunks
+INFO: After truncation: 10 entities, 24 relations
+INFO: Selecting 15 from 92 entity-related chunks by vector similarity
+INFO: Find 26 additional chunks in 18 relations (deduplicated 1)
+INFO: Selecting 26 from 26 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 66 -> 49 (deduplicated 17)
+INFO: Final context: 10 entities, 24 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R3/1 E1/2 R2/2 E2/3 R2/3 E1/4
+[OK 8/100] ID_QA=7 | Answer=2616 chars | Context=22884 chars
+LightRAG Flat QA:   8%|▊         | 8/100 [01:25<15:08,  9.88s/it]INFO:  == LLM cache == saving: mix:keywords:1b013aba9c2f8e2b6f74db9b161150d9
+INFO: Query nodes: nakhoda kapal penangkap ikan, bahan peledak, perairan Indonesia, habitat penting, spesies laut, pasal (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 66 relations
+INFO: Query edges: legal consequences, criminal law, fishing regulations, maritime law, penalties (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 72 relations, 25 vector chunks
+INFO: After truncation: 10 entities, 29 relations
+INFO: Selecting 22 from 73 entity-related chunks by vector similarity
+INFO: Find 11 additional chunks in 9 relations (deduplicated 8)
+INFO: Selecting 11 from 11 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 58 -> 39 (deduplicated 19)
+INFO: Final context: 10 entities, 29 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E4/2 R1/2 E2/3 R4/3 E1/4
+[OK 9/100] ID_QA=8 | Answer=2498 chars | Context=24178 chars
+LightRAG Flat QA:   9%|▉         | 9/100 [01:35<14:59,  9.88s/it]INFO:  == LLM cache == saving: mix:keywords:79e133a51d582638469bb160571f8198
+INFO: Query nodes: nakhoda, awak kapal, bahan peledak, menangkap ikan, pidana (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 27 relations
+INFO: Query edges: legal liability, criminal law, joint action, justification of efficiency, illegal fishing practices (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 33 relations, 25 vector chunks
+INFO: After truncation: 15 entities, 31 relations
+INFO: Selecting 25 from 68 entity-related chunks by vector similarity
+INFO: Find 5 additional chunks in 5 relations (deduplicated 15)
+INFO: Selecting 5 from 5 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 38 (deduplicated 17)
+INFO: Final context: 15 entities, 31 relations, 6 chunks
+INFO: Final chunks S+F/O: E3/1 R1/1 E1/2 R2/2 E1/3 R3/3
+[OK 10/100] ID_QA=9 | Answer=2440 chars | Context=22797 chars
+LightRAG Flat QA:  10%|█         | 10/100 [01:45<14:41,  9.80s/it]INFO:  == LLM cache == saving: mix:keywords:3e8d1dfb80d36366e576e9baeb7cd860
+INFO: Query nodes: nakhoda kapal penangkap ikan, bahan peledak, perairan Indonesia, persidangan, hakim (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 63 relations
+INFO: Query edges: Skenario Kasus, sanksi penjara, denda, ekosistem laut, keberlanjutan sumber daya ikan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 69 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 31 relations
+INFO: Selecting 22 from 49 entity-related chunks by vector similarity
+INFO: Find 9 additional chunks in 9 relations (deduplicated 11)
+INFO: Selecting 9 from 9 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 40 (deduplicated 16)
+INFO: Final context: 11 entities, 31 relations, 7 chunks
+INFO: Final chunks S+F/O: E3/1 R1/1 E3/2 R1/2 E1/3 R1/3 E2/4
+[OK 11/100] ID_QA=10 | Answer=1705 chars | Context=21848 chars
+LightRAG Flat QA:  11%|█         | 11/100 [01:53<13:56,  9.40s/it]INFO:  == LLM cache == saving: mix:keywords:8cc692fa93ec8bd2f8037b9b3f2fffb3
+INFO: Query nodes: nakhoda, perusahaan perikanan, bahan peledak, menangkap ikan, manajemen perusahaan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 27 relations
+INFO: Query edges: legal liability, criminal charges, corporate responsibility, sanctions, fishing regulations (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 32 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 28 relations
+INFO: Selecting 15 from 96 entity-related chunks by vector similarity
+INFO: Find 12 additional chunks in 11 relations (deduplicated 8)
+INFO: Selecting 12 from 12 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 52 -> 37 (deduplicated 15)
+INFO: Final context: 12 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: E5/1 R1/1 E2/2 R1/2 E3/3 R1/3 E2/4
+[OK 12/100] ID_QA=11 | Answer=2598 chars | Context=23853 chars
+LightRAG Flat QA:  12%|█▏        | 12/100 [02:03<13:56,  9.50s/it]INFO:  == LLM cache == saving: mix:keywords:8ad7e1e31e0a013ca3fbfb97764d5412
+INFO: Query nodes: nakhoda kapal, radio kapalnya tidak berfungsi, pelabuhan, petugas patroli laut, pidana, jadwal mendesak (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 52 relations
+INFO: Query edges: legal consequences, maritime law, criminal liability, safety regulations, navigation safety (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 17 entities, 58 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 30 relations
+INFO: Selecting 17 from 221 entity-related chunks by vector similarity
+INFO: Find 9 additional chunks in 9 relations (deduplicated 10)
+INFO: Selecting 9 from 9 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 51 -> 34 (deduplicated 17)
+INFO: Final context: 9 entities, 30 relations, 6 chunks
+INFO: Final chunks S+F/O: E3/1 R1/1 E1/2 R1/2 E1/3 R1/3
+[OK 13/100] ID_QA=12 | Answer=2530 chars | Context=23191 chars
+LightRAG Flat QA:  13%|█▎        | 13/100 [02:13<13:57,  9.62s/it]INFO:  == LLM cache == saving: mix:keywords:69fbc85cbeaa8342bbc9ef74ee3461c8
+INFO: Query nodes: nakhoda kapal kargo, sistem komunikasi darurat, Pasal 130 ayat (1) UU No. 17 Tahun 2008, perjalanan singkat, cuaca cerah, rute aman, rem blong (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 38 relations
+INFO: Query edges: kewajiban nakhoda, persyaratan keselamatan, analisis hukum, tanggung jawab hukum, skenario kasus (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 43 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 30 relations
+INFO: Selecting 22 from 51 entity-related chunks by vector similarity
+INFO: Find 7 additional chunks in 5 relations (deduplicated 15)
+INFO: Selecting 7 from 7 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 54 -> 39 (deduplicated 15)
+INFO: Final context: 11 entities, 30 relations, 7 chunks
+INFO: Final chunks S+F/O: E3/1 R1/1 E3/2 R1/2 E3/3 R1/3 E1/4
+[OK 14/100] ID_QA=13 | Answer=2773 chars | Context=22585 chars
+LightRAG Flat QA:  14%|█▍        | 14/100 [02:23<13:58,  9.75s/it]INFO:  == LLM cache == saving: mix:keywords:14e7b6c842bfa8fc017d464110d37f64
+INFO: Query nodes: nakhoda kapal tanker, radio rusak, Pasal 305 UU No. 17 Tahun 2008 tentang Pelayaran, sanksi penjara, denda (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 29 relations
+INFO: Query edges: tindak pidana pelayaran, sanksi pidana, hukum pelayaran, pertimbangan hakim, keselamatan kapal (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 34 relations, 25 vector chunks
+INFO: After truncation: 14 entities, 31 relations
+INFO: Selecting 30 from 34 entity-related chunks by vector similarity
+INFO: Find no additional relations-related chunks from 31 relations
+INFO: Round-robin merged chunks: 55 -> 48 (deduplicated 7)
+INFO: Final context: 14 entities, 31 relations, 8 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 C1/2 E2/2 E2/3 C1/4 E2/4 C1/5
+[OK 15/100] ID_QA=14 | Answer=3679 chars | Context=22036 chars
+LightRAG Flat QA:  15%|█▌        | 15/100 [02:34<14:32, 10.27s/it]INFO:  == LLM cache == saving: mix:keywords:a2fd734d02143f4de098d1160b6b61d2
+INFO: Query nodes: kapal tanker, radio tidak berfungsi, Nakhoda, Subjek A, Perusahaan pelayaran, Subjek B, UU No. 17 Tahun 2008 tentang Pelayaran, otoritas pelabuhan, penuntut umum (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 41 relations
+INFO: Query edges: pelanggaran keselamatan kapal, tanggung jawab hukum, sanksi hukum, analisis hukum, perbandingan pasal (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 47 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 29 relations
+INFO: Selecting 25 from 41 entity-related chunks by vector similarity
+INFO: Find 4 additional chunks in 4 relations (deduplicated 19)
+INFO: Selecting 4 from 4 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 54 -> 37 (deduplicated 17)
+INFO: Final context: 12 entities, 29 relations, 7 chunks
+INFO: Final chunks S+F/O: E5/1 R2/1 E1/2 R1/2 E1/3 R1/3 E2/4
+[OK 16/100] ID_QA=15 | Answer=3163 chars | Context=22339 chars
+LightRAG Flat QA:  16%|█▌        | 16/100 [02:45<14:41, 10.50s/it]INFO:  == LLM cache == saving: mix:keywords:5a0b8d0605ed0849273c609b40cc4718
+INFO: Query nodes: nakhoda kapal penangkap ikan, wilayah pengelolaan perikanan Indonesia, Surat Ijin Penangkapan Ikan, SIPI, petugas patroli laut, pidana (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 76 relations
+INFO: Query edges: legal consequences, criminal liability, fishing regulations, maritime law (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 82 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 28 relations
+INFO: Selecting 17 from 36 entity-related chunks by vector similarity
+INFO: Find 13 additional chunks in 10 relations (deduplicated 11)
+INFO: Selecting 13 from 13 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 39 (deduplicated 16)
+INFO: Final context: 7 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R1/1 C1/2 E4/2 R2/2 E3/3 R1/3
+[OK 17/100] ID_QA=16 | Answer=1952 chars | Context=22646 chars
+LightRAG Flat QA:  17%|█▋        | 17/100 [02:54<13:37,  9.85s/it]INFO:  == LLM cache == saving: mix:keywords:c962adc5e00ba2dd592e26db771d7c66
+INFO: Query nodes: nakhoda kapal penangkap ikan, wilayah perikanan Indonesia, SIPI, Pasal 93 Ayat (1) UU No. 45 Tahun 2009 (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 167 relations
+INFO: Query edges: legal obligation, fishing permit validity, maritime law, regulatory compliance, safety conditions (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 172 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 25 relations
+INFO: Selecting 20 from 122 entity-related chunks by vector similarity
+INFO: Find 24 additional chunks in 18 relations (deduplicated 9)
+INFO: Selecting 24 from 24 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 69 -> 55 (deduplicated 14)
+INFO: Final context: 9 entities, 25 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E2/2 R1/2 C1/3 E1/3 R1/3
+[OK 18/100] ID_QA=17 | Answer=2912 chars | Context=23240 chars
+LightRAG Flat QA:  18%|█▊        | 18/100 [03:04<13:37,  9.97s/it]INFO:  == LLM cache == saving: mix:keywords:d7603ac2443ca3c5f185b355eaf4e60e
+INFO: Query nodes: nakhoda kapal penangkap ikan, SIPI, Pasal 27 Ayat (1) UU No. 45 Tahun 2009 tentang Perikanan, sumber daya perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 38 relations
+INFO: Query edges: Skenario Kasus, tindak pidana perikanan, sanksi penjara dan denda, pertimbangan hakim (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 44 relations, 25 vector chunks
+INFO: After truncation: 13 entities, 29 relations
+INFO: Selecting 32 from 41 entity-related chunks by vector similarity
+INFO: Find 3 additional chunks in 3 relations (deduplicated 17)
+INFO: Selecting 3 from 3 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 60 -> 53 (deduplicated 7)
+INFO: Final context: 13 entities, 29 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 R1/1 E1/2 R4/2 C1/3 E1/3
+[OK 19/100] ID_QA=18 | Answer=2147 chars | Context=21226 chars
+LightRAG Flat QA:  19%|█▉        | 19/100 [03:13<12:58,  9.62s/it]INFO:  == LLM cache == saving: mix:keywords:5866f8667be6429258dd25c1cf6459bf
+INFO: Query nodes: kapal penangkap ikan, SIPI, Nakhoda, Subjek A, Perusahaan perikanan, Subjek B, UU No. 45 Tahun 2009 tentang Perikanan, otoritas perikanan, petugas patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 40 relations
+INFO: Query edges: pelanggaran perikanan, sanksi hukum, tanggung jawab hukum, perbandingan pasal, ketentuan hukum (top_k:6, cosine:0.2)
+INFO: Global query: 6 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 12 entities, 46 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 26 relations
+INFO: Selecting 27 from 104 entity-related chunks by vector similarity
+INFO: Find 14 additional chunks in 9 relations (deduplicated 13)
+INFO: Selecting 14 from 14 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 66 -> 49 (deduplicated 17)
+INFO: Final context: 12 entities, 26 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R2/2 C1/3 E1/3 R1/3
+[OK 20/100] ID_QA=19 | Answer=2539 chars | Context=23031 chars
+LightRAG Flat QA:  20%|██        | 20/100 [03:23<12:54,  9.68s/it]INFO:  == LLM cache == saving: mix:keywords:a6efac091a6a87f95d0a3131436fbe36
+INFO: Query nodes: nelayan, bahan peledak, ekosistem laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 36 relations
+INFO: Query edges: penangkapan ikan, bahan peledak, kerusakan ekosistem laut, pidana, pasal hukum (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 13 entities, 41 relations, 25 vector chunks
+INFO: After truncation: 10 entities, 34 relations
+INFO: Selecting 25 from 56 entity-related chunks by vector similarity
+INFO: Find 14 additional chunks in 14 relations (deduplicated 9)
+INFO: Selecting 14 from 14 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 64 -> 47 (deduplicated 17)
+INFO: Final context: 10 entities, 34 relations, 7 chunks
+INFO: Final chunks S+F/O: E3/1 R1/1 E3/2 R3/2 E4/3 R1/3 E1/4
+[OK 21/100] ID_QA=20 | Answer=2232 chars | Context=22771 chars
+LightRAG Flat QA:  21%|██        | 21/100 [03:31<12:15,  9.30s/it]INFO:  == LLM cache == saving: mix:keywords:e5845dce8d86a8439a77aa6fc51102d7
+INFO: Query nodes: nelayan, alat penangkapan ikan, lingkungan laut, pengemudi, kendaraan tanpa rem (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 21 relations
+INFO: Query edges: Skenario Kasus, sanksi, kerusakan ekosistem laut, tanggung jawab hukum (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 26 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 26 relations
+INFO: Selecting 25 from 34 entity-related chunks by vector similarity
+INFO: Find 6 additional chunks in 6 relations (deduplicated 11)
+INFO: Selecting 6 from 6 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 46 (deduplicated 10)
+INFO: Final context: 11 entities, 26 relations, 8 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 R1/1 C1/2 E2/2 R1/2 E1/3 R1/3
+[OK 22/100] ID_QA=21 | Answer=3030 chars | Context=22366 chars
+LightRAG Flat QA:  22%|██▏       | 22/100 [03:41<12:17,  9.45s/it]INFO: Query nodes: nelayan, bahan peledak, ekosistem laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 36 relations
+INFO: Query edges: penangkapan ikan, bahan peledak, kerusakan ekosistem laut, pidana, pasal hukum (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 13 entities, 41 relations, 25 vector chunks
+INFO: After truncation: 10 entities, 34 relations
+INFO: Selecting 25 from 56 entity-related chunks by vector similarity
+INFO: Find 14 additional chunks in 14 relations (deduplicated 9)
+INFO: Selecting 14 from 14 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 64 -> 47 (deduplicated 17)
+INFO: Final context: 10 entities, 34 relations, 7 chunks
+INFO: Final chunks S+F/O: E3/1 R1/1 E3/2 R3/2 E4/3 R1/3 E1/4
+[OK 23/100] ID_QA=22 | Answer=2696 chars | Context=22771 chars
+LightRAG Flat QA:  23%|██▎       | 23/100 [03:46<10:30,  8.19s/it]INFO: Query nodes: nelayan, alat penangkapan ikan, lingkungan laut, pengemudi, kendaraan tanpa rem (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 21 relations
+INFO: Query edges: Skenario Kasus, sanksi, kerusakan ekosistem laut, tanggung jawab hukum (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 26 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 26 relations
+INFO: Selecting 25 from 34 entity-related chunks by vector similarity
+INFO: Find 6 additional chunks in 6 relations (deduplicated 11)
+INFO: Selecting 6 from 6 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 46 (deduplicated 10)
+INFO: Final context: 11 entities, 26 relations, 8 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 R1/1 C1/2 E2/2 R1/2 E1/3 R1/3
+[OK 24/100] ID_QA=23 | Answer=2827 chars | Context=22366 chars
+LightRAG Flat QA:  24%|██▍       | 24/100 [03:51<09:13,  7.28s/it]INFO:  == LLM cache == saving: mix:keywords:a69cd5360944801ffc5d2a027996fbe7
+INFO: Query nodes: perusahaan perikanan, ikan beku, Balikpapan, Jakarta, Pelabuhan Tanjung Priok, kepiting, dokumen karantina ikan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 26 relations
+INFO: Query edges: Skenario Kasus, pidana, pengiriman muatan, dokumen karantina, standar ukuran (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 32 relations, 25 vector chunks
+INFO: After truncation: 14 entities, 25 relations
+INFO: Selecting 17 from 27 entity-related chunks by vector similarity
+INFO: Find 4 additional chunks in 4 relations (deduplicated 16)
+INFO: Selecting 4 from 4 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 46 -> 28 (deduplicated 18)
+INFO: Final context: 14 entities, 25 relations, 6 chunks
+INFO: Final chunks S+F/O: E4/1 R1/1 E4/2 R1/2 E3/3 R1/3
+[OK 25/100] ID_QA=24 | Answer=3351 chars | Context=23838 chars
+LightRAG Flat QA:  25%|██▌       | 25/100 [04:02<10:25,  8.33s/it]INFO:  == LLM cache == saving: mix:keywords:7c2fc44972d874f57f0b9f59e85007e6
+INFO: Query nodes: perusahaan perikanan, ikan beku, Balikpapan, Jakarta, Pelabuhan Tanjung Priok, kepiting, ukuran standar, dokumen karantina ikan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 26 relations
+INFO: Query edges: Skenario Kasus, pelanggaran, kerugian langsung, pengiriman muatan (top_k:6, cosine:0.2)
+INFO: Global query: 12 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 18 entities, 32 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 27 relations
+INFO: Selecting 15 from 50 entity-related chunks by vector similarity
+INFO: Find 11 additional chunks in 10 relations (deduplicated 13)
+INFO: Selecting 11 from 11 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 51 -> 35 (deduplicated 16)
+INFO: Final context: 7 entities, 27 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R1/2 E1/3 R2/3 E1/4
+[OK 26/100] ID_QA=25 | Answer=3499 chars | Context=22073 chars
+LightRAG Flat QA:  26%|██▌       | 26/100 [04:14<11:32,  9.36s/it]INFO:  == LLM cache == saving: mix:keywords:51b4f8f376d2860808cb0f891625fde3
+INFO: Query nodes: ikan beku, Balikpapan, Jakarta, Pelabuhan Tanjung Priok, kepiting, ukuran standar (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 8 relations
+INFO: Query edges: Skenario Kasus, sanksi penjara, denda, perusahaan perikanan, dokumen karantina ikan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 14 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 14 relations
+INFO: Selecting 17 from 215 entity-related chunks by vector similarity
+INFO: Find 11 additional chunks in 10 relations (deduplicated 3)
+INFO: Selecting 11 from 11 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 53 -> 47 (deduplicated 6)
+INFO: Final context: 9 entities, 14 relations, 8 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 R1/1 C1/2 E2/2 R1/2 C1/3 E1/3
+[OK 27/100] ID_QA=26 | Answer=3072 chars | Context=23867 chars
+LightRAG Flat QA:  27%|██▋       | 27/100 [04:25<12:10, 10.01s/it]INFO:  == LLM cache == saving: mix:keywords:f1872d64df5889f9d361630a0ed0e846
+INFO: Query nodes: perusahaan perikanan, ikan beku, Balikpapan, Jakarta, Pelabuhan Tanjung Priok, kepiting, ukuran standar, dokumen karantina ikan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 26 relations
+INFO: Query edges: legal liability, corporate responsibility, maritime shipping case, regulatory compliance, legal consequences (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 17 entities, 32 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 25 relations
+INFO: Selecting 17 from 128 entity-related chunks by vector similarity
+INFO: Find 13 additional chunks in 10 relations (deduplicated 14)
+INFO: Selecting 13 from 13 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 37 (deduplicated 18)
+INFO: Final context: 7 entities, 25 relations, 6 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R1/2 E1/3 R1/3
+[OK 28/100] ID_QA=27 | Answer=3263 chars | Context=24158 chars
+LightRAG Flat QA:  28%|██▊       | 28/100 [04:37<12:31, 10.43s/it]INFO:  == LLM cache == saving: mix:keywords:1d30eadfebf94093401186a95a2a2a73
+INFO: Query nodes: nakhoda, Laut Utara Jawa, Trawl, Surat Izin Penangkapan Ikan, SIPI, pidana (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 41 relations
+INFO: Query edges: legal consequences, criminal liability, fishing regulations, maritime law, penalties (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 47 relations, 25 vector chunks
+INFO: After truncation: 8 entities, 27 relations
+INFO: Selecting 17 from 96 entity-related chunks by vector similarity
+INFO: Find 12 additional chunks in 10 relations (deduplicated 7)
+INFO: Selecting 12 from 12 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 54 -> 35 (deduplicated 19)
+INFO: Final context: 8 entities, 27 relations, 6 chunks
+INFO: Final chunks S+F/O: E1/1 R4/1 E3/2 R1/2 E1/3 R2/3
+[OK 29/100] ID_QA=28 | Answer=2575 chars | Context=23511 chars
+LightRAG Flat QA:  29%|██▉       | 29/100 [04:46<12:00, 10.15s/it]INFO:  == LLM cache == saving: mix:keywords:5f81bae1b6e749fa7a17027c91eaca10
+INFO: Query nodes: nakhoda kapal penangkap ikan, Laut Utara Jawa, petugas patroli, alat tangkap Trawl, Surat Izin Penangkapan Ikan (SIPI) (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 50 relations
+INFO: Query edges: Skenario Kasus, sanksi, pelanggaran hukum, tanggung jawab nakhoda (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 56 relations, 25 vector chunks
+INFO: After truncation: 5 entities, 28 relations
+INFO: Selecting 12 from 227 entity-related chunks by vector similarity
+INFO: Find 12 additional chunks in 9 relations (deduplicated 6)
+INFO: Selecting 12 from 12 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 49 -> 34 (deduplicated 15)
+INFO: Final context: 5 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 R1/1 E1/2 R1/2 E1/3 R3/3
+[OK 30/100] ID_QA=29 | Answer=3509 chars | Context=24369 chars
+LightRAG Flat QA:  30%|███       | 30/100 [04:57<12:12, 10.47s/it]INFO:  == LLM cache == saving: mix:keywords:9d32ccb5419044d3c3ad873301c17790
+INFO: Query nodes: nakhoda kapal penangkap ikan, Laut Utara Jawa, alat tangkap Trawl, Surat Izin Penangkapan Ikan, SIPI (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 50 relations
+INFO: Query edges: Skenario Kasus, sanksi pidana, penjara, denda, hukum perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 56 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 27 relations
+INFO: Selecting 25 from 48 entity-related chunks by vector similarity
+INFO: Find 10 additional chunks in 7 relations (deduplicated 12)
+INFO: Selecting 10 from 10 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 60 -> 47 (deduplicated 13)
+INFO: Final context: 11 entities, 27 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E2/1 R1/1 E2/2 R1/2 E2/3 R1/3
+[OK 31/100] ID_QA=30 | Answer=2832 chars | Context=22047 chars
+LightRAG Flat QA:  31%|███       | 31/100 [05:08<11:56, 10.38s/it]INFO:  == LLM cache == saving: mix:keywords:1f6d21274d77a81511d6c04af0f8c282
+INFO: Query nodes: nakhoda kapal, perusahaan pelayaran, Laut Utara Jawa, alat tangkap Trawl, Surat Izin Penangkapan Ikan (SIPI), petugas patroli (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 50 relations
+INFO: Query edges: pelanggaran hukum, sanksi hukum, tanggung jawab hukum, peraturan perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 56 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 27 relations
+INFO: Selecting 22 from 43 entity-related chunks by vector similarity
+INFO: Find 8 additional chunks in 8 relations (deduplicated 12)
+INFO: Selecting 8 from 8 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 40 (deduplicated 15)
+INFO: Final context: 11 entities, 27 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E2/1 R1/1 E2/2 R1/2 E3/3 R1/3
+[OK 32/100] ID_QA=31 | Answer=3102 chars | Context=22278 chars
+LightRAG Flat QA:  32%|███▏      | 32/100 [05:18<11:47, 10.41s/it]INFO:  == LLM cache == saving: mix:keywords:bb83b89c14b4c6d7463ddc6ec8776301
+INFO: Query nodes: nakhoda kapal asing, Zona Ekonomi Eksklusif Indonesia, ZEEI, Surat Izin Penangkapan Ikan, SIPI, pidana (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 59 relations
+INFO: Query edges: legal consequences, criminal liability, maritime law, illegal fishing, regulatory compliance (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 65 relations, 25 vector chunks
+INFO: After truncation: 13 entities, 28 relations
+INFO: Selecting 30 from 53 entity-related chunks by vector similarity
+INFO: Find 8 additional chunks in 8 relations (deduplicated 14)
+INFO: Selecting 8 from 8 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 63 -> 43 (deduplicated 20)
+INFO: Final context: 13 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E5/2 R2/2 E3/3 R2/3 E4/4
+[OK 33/100] ID_QA=32 | Answer=1864 chars | Context=24117 chars
+LightRAG Flat QA:  33%|███▎      | 33/100 [05:27<11:12, 10.03s/it]INFO:  == LLM cache == saving: mix:keywords:ebea949a92fb7adee7869f72c290467f
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, Zona Ekonomi Eksklusif Indonesia (ZEEI), Surat Izin Penangkapan Ikan (SIPI), patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 56 relations
+INFO: Query edges: sanksi pidana, perizinan kapal, hukum laut, pelanggaran wilayah (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 62 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 26 relations
+INFO: Selecting 27 from 54 entity-related chunks by vector similarity
+INFO: Find 5 additional chunks in 5 relations (deduplicated 17)
+INFO: Selecting 5 from 5 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 57 -> 37 (deduplicated 20)
+INFO: Final context: 11 entities, 26 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R1/1 E4/2 R1/2 E3/3 R2/3 E3/4
+[OK 34/100] ID_QA=33 | Answer=1864 chars | Context=22812 chars
+LightRAG Flat QA:  34%|███▍      | 34/100 [05:36<10:35,  9.62s/it]INFO:  == LLM cache == saving: mix:keywords:7990eccc2c0ba03eb2eb48cff291ff1a
+INFO: Query nodes: nakhoda kapal penangkap ikan, berbendera asing, Zona Ekonomi Eksklusif Indonesia (ZEEI), Surat Izin Penangkapan Ikan (SIPI), Pasal 102 UU No. 45 Tahun 2009, sanksi penjara, denda (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 65 relations
+INFO: Query edges: legal scenario, maritime law, fishing regulations, judicial sentencing, legal sanctions (top_k:6, cosine:0.2)
+INFO: Global query: 7 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 13 entities, 71 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 26 relations
+INFO: Selecting 17 from 96 entity-related chunks by vector similarity
+INFO: Find 16 additional chunks in 11 relations (deduplicated 9)
+INFO: Selecting 16 from 16 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 58 -> 39 (deduplicated 19)
+INFO: Final context: 9 entities, 26 relations, 6 chunks
+INFO: Final chunks S+F/O: E3/1 R1/1 E2/2 R6/2 E3/3 R1/3
+[OK 35/100] ID_QA=34 | Answer=1411 chars | Context=22683 chars
+LightRAG Flat QA:  35%|███▌      | 35/100 [05:44<09:59,  9.23s/it]INFO:  == LLM cache == saving: mix:keywords:2aefda516144a15f1272aeefcf671f06
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, ZEEI, Surat Izin Penangkapan Ikan (SIPI), perusahaan pelayaran, UU No. 45 Tahun 2009 (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 46 relations
+INFO: Query edges: pelanggaran perizinan, tuntutan hukum, ancaman sanksi, ketentuan hukum (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 52 relations, 25 vector chunks
+INFO: After truncation: 8 entities, 31 relations
+INFO: Selecting 17 from 155 entity-related chunks by vector similarity
+INFO: Find 14 additional chunks in 10 relations (deduplicated 8)
+INFO: Selecting 14 from 14 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 50 (deduplicated 6)
+INFO: Final context: 8 entities, 31 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 R2/1 E1/2 R1/2 E1/3 R4/3
+[OK 36/100] ID_QA=35 | Answer=2234 chars | Context=23190 chars
+LightRAG Flat QA:  36%|███▌      | 36/100 [05:54<09:55,  9.30s/it]INFO:  == LLM cache == saving: mix:keywords:b059de25a5b14637ae54a5aa22e16a4c
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, Zona Ekonomi Eksklusif Indonesia (ZEEI), Surat Izin Penangkapan Ikan (SIPI), alat tangkap yang merusak lingkungan, kapal pengawas, penahanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 59 relations
+INFO: Query edges: legal consequences, criminal liability, maritime law, illegal fishing, environmental damage (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 65 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 30 relations
+INFO: Selecting 17 from 62 entity-related chunks by vector similarity
+INFO: Find 15 additional chunks in 13 relations (deduplicated 10)
+INFO: Selecting 15 from 15 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 57 -> 39 (deduplicated 18)
+INFO: Final context: 7 entities, 30 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R3/1 E3/2 R1/2 E3/3 R3/3 E2/4
+[OK 37/100] ID_QA=36 | Answer=2191 chars | Context=23881 chars
+LightRAG Flat QA:  37%|███▋      | 37/100 [06:03<09:43,  9.26s/it]INFO:  == LLM cache == saving: mix:keywords:cc6254f6ceadbb5a36c4cba941580c8b
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, ZEEI, Surat Izin Penangkapan Ikan, SIPI, kapal pengawas, penahanan, SIM (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 44 relations
+INFO: Query edges: legal violation, maritime law, fishing regulations, illegal fishing, legal comparison (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 50 relations, 25 vector chunks
+INFO: After truncation: 8 entities, 27 relations
+INFO: Selecting 15 from 100 entity-related chunks by vector similarity
+INFO: Find 17 additional chunks in 12 relations (deduplicated 10)
+INFO: Selecting 17 from 17 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 57 -> 37 (deduplicated 20)
+INFO: Final context: 8 entities, 27 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R2/1 E1/2 R2/2 E3/3 R1/3 E2/4
+[OK 38/100] ID_QA=37 | Answer=2548 chars | Context=24267 chars
+LightRAG Flat QA:  38%|███▊      | 38/100 [06:13<09:42,  9.39s/it]INFO:  == LLM cache == saving: mix:keywords:2b014624706cab4ed9ae65703cc1b9e4
+INFO: Query nodes: nakhoda kapal penangkap ikan asing, ZEEI, SIPI, kapal pengawas (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 54 relations
+INFO: Query edges: sanksi pidana, pelanggaran hukum laut, sanksi kumulatif (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 59 relations, 25 vector chunks
+INFO: After truncation: 16 entities, 29 relations
+INFO: Selecting 32 from 53 entity-related chunks by vector similarity
+INFO: Find 4 additional chunks in 4 relations (deduplicated 19)
+INFO: Selecting 4 from 4 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 61 -> 43 (deduplicated 18)
+INFO: Final context: 16 entities, 29 relations, 6 chunks
+INFO: Final chunks S+F/O: E3/1 R1/1 E2/2 R1/2 E4/3 R1/3
+[OK 39/100] ID_QA=38 | Answer=1629 chars | Context=22535 chars
+LightRAG Flat QA:  39%|███▉      | 39/100 [06:20<09:02,  8.90s/it]INFO:  == LLM cache == saving: mix:keywords:df2ae372b4f8f5765f43e952544854cf
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, SIPI, alat tangkap yang merusak, perusahaan pelayaran (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 32 relations
+INFO: Query edges: pelanggaran perikanan, ZEEI, tanggung jawab hukum, UU No. 45 Tahun 2009 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 7 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 13 entities, 38 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 27 relations
+INFO: Selecting 17 from 76 entity-related chunks by vector similarity
+INFO: Find 14 additional chunks in 11 relations (deduplicated 13)
+INFO: Selecting 14 from 14 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 38 (deduplicated 18)
+INFO: Final context: 11 entities, 27 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R2/1 C1/2 E1/2 R1/2 E2/3 R1/3
+[OK 40/100] ID_QA=39 | Answer=2774 chars | Context=23301 chars
+LightRAG Flat QA:  40%|████      | 40/100 [06:31<09:23,  9.39s/it]INFO:  == LLM cache == saving: mix:keywords:b8ed2cee9a3d9c15ce7e7dcc02f0a2c4
+INFO: Query nodes: nelayan, bahan peledak, Indonesia, habitat penting, pasal (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 70 relations
+INFO: Query edges: penangkapan ikan menggunakan bahan peledak, pidana, wilayah pengelolaan perikanan, skenario kasus (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 76 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 30 relations
+INFO: Selecting 22 from 83 entity-related chunks by vector similarity
+INFO: Find 27 additional chunks in 19 relations (deduplicated 6)
+INFO: Selecting 27 from 27 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 74 -> 54 (deduplicated 20)
+INFO: Final context: 9 entities, 30 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R1/1 E2/2 R1/2 E3/3 R1/3 E1/4
+[OK 41/100] ID_QA=40 | Answer=2194 chars | Context=24277 chars
+LightRAG Flat QA:  41%|████      | 41/100 [06:40<09:07,  9.28s/it]INFO:  == LLM cache == saving: mix:keywords:6c7a4dc306bdba83062f9b9100e8fdb4
+INFO: Query nodes: nelayan, bahan peledak, biodiversitas, ekosistem laut, pengemudi, rem rusak (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 36 relations
+INFO: Query edges: legal violation, environmental impact, ethical dilemma, knowledge of consequences (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 17 entities, 42 relations, 25 vector chunks
+INFO: After truncation: 10 entities, 34 relations
+INFO: Selecting 20 from 160 entity-related chunks by vector similarity
+INFO: Find 13 additional chunks in 13 relations (deduplicated 13)
+INFO: Selecting 13 from 13 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 58 -> 50 (deduplicated 8)
+INFO: Final context: 10 entities, 34 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R1/1 E1/2 R1/2 C1/3 E1/3 R1/3
+[OK 42/100] ID_QA=41 | Answer=3639 chars | Context=24391 chars
+LightRAG Flat QA:  42%|████▏     | 42/100 [06:51<09:24,  9.73s/it]INFO:  == LLM cache == saving: mix:keywords:de77abe43241f090ad937e41448cfeb9
+INFO: Query nodes: nelayan, bahan peledak, perairan yang dilindungi, UU No. 31 Tahun 2004, Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 221 relations
+INFO: Query edges: hukuman, ancaman hukuman, kasus hukum, pelanggaran lingkungan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 227 relations, 25 vector chunks
+INFO: After truncation: 6 entities, 23 relations
+INFO: Selecting 15 from 149 entity-related chunks by vector similarity
+INFO: Find 29 additional chunks in 15 relations (deduplicated 4)
+INFO: Selecting 29 from 29 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 69 -> 57 (deduplicated 12)
+INFO: Final context: 6 entities, 23 relations, 8 chunks
+INFO: Final chunks S+F/O: R2/1 E1/1 C1/2 E1/2 R3/2 E1/3 R2/3 E1/4
+[OK 43/100] ID_QA=42 | Answer=1767 chars | Context=23543 chars
+LightRAG Flat QA:  43%|████▎     | 43/100 [06:59<08:56,  9.41s/it]INFO:  == LLM cache == saving: mix:keywords:52422762fd888febd027d131e4b1d80f
+INFO: Query nodes: nelayan, perusahaan perikanan, bahan peledak, UU No. 31 Tahun 2004 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 221 relations
+INFO: Query edges: kasus penangkapan ikan, pertanggungjawaban hukum, perbandingan pasal, pelanggaran hukum perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 225 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 21 relations
+INFO: Selecting 17 from 104 entity-related chunks by vector similarity
+INFO: Find 23 additional chunks in 13 relations (deduplicated 11)
+INFO: Selecting 23 from 23 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 65 -> 43 (deduplicated 22)
+INFO: Final context: 7 entities, 21 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R1/1 E1/2 R1/2 E1/3 R1/3 E1/4
+[OK 44/100] ID_QA=43 | Answer=2845 chars | Context=24407 chars
+LightRAG Flat QA:  44%|████▍     | 44/100 [07:09<08:54,  9.54s/it]INFO:  == LLM cache == saving: mix:keywords:2720c77f1e5fddb543cabc5a2afeb644
+INFO: Query nodes: nakhoda kapal penangkap ikan, Surat Izin Penangkapan Ikan, SIPI, jaring trawl, patroli laut, Indonesia (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 50 relations
+INFO: Query edges: legal consequences, criminal liability, fishing regulations, maritime law violations (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 56 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 27 relations
+INFO: Selecting 15 from 31 entity-related chunks by vector similarity
+INFO: Find 9 additional chunks in 9 relations (deduplicated 9)
+INFO: Selecting 9 from 9 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 49 -> 34 (deduplicated 15)
+INFO: Final context: 7 entities, 27 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R2/1 C1/2 E2/2 R2/2 E4/3 R3/3
+[OK 45/100] ID_QA=44 | Answer=2715 chars | Context=22140 chars
+LightRAG Flat QA:  45%|████▌     | 45/100 [07:19<08:53,  9.70s/it]INFO:  == LLM cache == saving: mix:keywords:6f68b829433da85e66645c579d3c5710
+INFO: Query nodes: nakhoda kapal penangkap ikan, perairan Indonesia, Surat Izin Penangkapan Ikan, SIPI, SIM (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 71 relations
+INFO: Query edges: legal violation, fishing regulations, legal analogy, personal consumption (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 77 relations, 25 vector chunks
+INFO: After truncation: 6 entities, 27 relations
+INFO: Selecting 12 from 98 entity-related chunks by vector similarity
+INFO: Find 19 additional chunks in 13 relations (deduplicated 6)
+INFO: Selecting 19 from 19 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 39 (deduplicated 17)
+INFO: Final context: 6 entities, 27 relations, 7 chunks
+INFO: Final chunks S+F/O: E3/1 R2/1 E2/2 R2/2 E3/3 R1/3 E1/4
+[OK 46/100] ID_QA=45 | Answer=2767 chars | Context=24287 chars
+LightRAG Flat QA:  46%|████▌     | 46/100 [07:29<08:49,  9.80s/it]INFO:  == LLM cache == saving: mix:keywords:b2ec00e527d57d32af612bb798b1edba
+INFO: Query nodes: nakhoda kapal penangkap ikan, perairan Indonesia, Surat Izin Penangkapan Ikan, SIPI, patroli laut, Pasal 93 ayat (1), Pasal 27 ayat (1), UU No. 45 Tahun 2009, Undang-Undang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 167 relations
+INFO: Query edges: Skenario Kasus, ancaman hukuman maksimal, pelanggaran perikanan, hukum perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 173 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 25 relations
+INFO: Selecting 22 from 161 entity-related chunks by vector similarity
+INFO: Find 25 additional chunks in 17 relations (deduplicated 7)
+INFO: Selecting 25 from 25 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 72 -> 65 (deduplicated 7)
+INFO: Final context: 9 entities, 25 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 R1/1 E1/2 R1/2 C1/3 E1/3
+[OK 47/100] ID_QA=46 | Answer=1654 chars | Context=22675 chars
+LightRAG Flat QA:  47%|████▋     | 47/100 [07:38<08:19,  9.43s/it]INFO:  == LLM cache == saving: mix:keywords:0cfa51ed096a030fb3e14db80b95b18c
+INFO: Query nodes: nakhoda kapal, perusahaan pelayaran, SIPI, jaring trawl, UU No. 45 Tahun 2009 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 167 relations
+INFO: Query edges: pelanggaran izin penangkapan ikan, penggunaan alat tangkap yang dilarang, tanggung jawab hukum, pasal hukum (top_k:6, cosine:0.2)
+INFO: Global query: 7 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 12 entities, 171 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 24 relations
+INFO: Selecting 15 from 143 entity-related chunks by vector similarity
+INFO: Find 28 additional chunks in 19 relations (deduplicated 2)
+INFO: Selecting 28 from 28 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 68 -> 50 (deduplicated 18)
+INFO: Final context: 7 entities, 24 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R1/1 E2/2 R5/2 E1/3 R1/3 E1/4
+[OK 48/100] ID_QA=47 | Answer=3208 chars | Context=23812 chars
+LightRAG Flat QA:  48%|████▊     | 48/100 [07:49<08:40, 10.01s/it]INFO:  == LLM cache == saving: mix:keywords:b62ff15ece60ba4b3f4874d2d5d710bd
+INFO: Query nodes: nakhoda kapal asing, Zona Ekonomi Eksklusif Indonesia, Surat Izin Penangkapan Ikan, SIPI, pidana (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 86 relations
+INFO: Query edges: legal consequences, criminal liability, maritime law, illegal fishing (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 92 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 29 relations
+INFO: Selecting 20 from 51 entity-related chunks by vector similarity
+INFO: Find 15 additional chunks in 13 relations (deduplicated 13)
+INFO: Selecting 15 from 15 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 60 -> 40 (deduplicated 20)
+INFO: Final context: 9 entities, 29 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R2/1 E3/2 R1/2 E3/3 R3/3 E3/4
+[OK 49/100] ID_QA=48 | Answer=2242 chars | Context=23218 chars
+LightRAG Flat QA:  49%|████▉     | 49/100 [07:58<08:19,  9.79s/it]INFO:  == LLM cache == saving: mix:keywords:becf9d948f8aacd24cd5dc8559f0d67a
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, Zona Ekonomi Eksklusif Indonesia, Surat Izin Penangkapan Ikan, SIPI, patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 70 relations
+INFO: Query edges: legal status, criminal sanctions, maritime law, fishing regulations, illegal fishing (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 76 relations, 25 vector chunks
+INFO: After truncation: 8 entities, 27 relations
+INFO: Selecting 12 from 92 entity-related chunks by vector similarity
+INFO: Find 15 additional chunks in 12 relations (deduplicated 8)
+INFO: Selecting 15 from 15 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 52 -> 36 (deduplicated 16)
+INFO: Final context: 8 entities, 27 relations, 6 chunks
+INFO: Final chunks S+F/O: E3/1 R2/1 E4/2 R2/2 E3/3 R2/3
+[OK 50/100] ID_QA=49 | Answer=2352 chars | Context=23570 chars
+LightRAG Flat QA:  50%|█████     | 50/100 [08:08<08:04,  9.70s/it]INFO:  == LLM cache == saving: mix:keywords:3e3a381ab60be4b8cb7381c758467aaa
+INFO: Query nodes: nakhoda kapal penangkap ikan, berbendera asing, Zona Ekonomi Eksklusif Indonesia, Surat Izin Penangkapan Ikan, SIPI, patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 70 relations
+INFO: Query edges: Skenario Kasus, sanksi penjara dan denda, hukum laut, prosedur hukum (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 76 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 29 relations
+INFO: Selecting 17 from 30 entity-related chunks by vector similarity
+INFO: Find 13 additional chunks in 12 relations (deduplicated 10)
+INFO: Selecting 13 from 13 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 37 (deduplicated 18)
+INFO: Final context: 7 entities, 29 relations, 8 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E2/2 R2/2 E2/3 R1/3 E2/4 R2/4
+[OK 51/100] ID_QA=50 | Answer=1550 chars | Context=22306 chars
+LightRAG Flat QA:  51%|█████     | 51/100 [08:17<07:41,  9.42s/it]INFO:  == LLM cache == saving: mix:keywords:9256d4a1bcb047270f23dbd20f6c8e22
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, Zona Ekonomi Eksklusif Indonesia, Surat Izin Penangkapan Ikan (SIPI), perusahaan pemilik kapal, UU No. 45 Tahun 2009 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 54 relations
+INFO: Query edges: pelanggaran izin kapal, sanksi hukum, tanggung jawab hukum, peraturan perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 60 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 27 relations
+INFO: Selecting 20 from 97 entity-related chunks by vector similarity
+INFO: Find 14 additional chunks in 11 relations (deduplicated 11)
+INFO: Selecting 14 from 14 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 59 -> 39 (deduplicated 20)
+INFO: Final context: 12 entities, 27 relations, 6 chunks
+INFO: Final chunks S+F/O: E1/1 R2/1 E2/2 R1/2 E2/3 R4/3
+[OK 52/100] ID_QA=51 | Answer=2761 chars | Context=22549 chars
+LightRAG Flat QA:  52%|█████▏    | 52/100 [08:27<07:48,  9.75s/it]INFO:  == LLM cache == saving: mix:keywords:8fae2818f3e44f72ff960878a5e54ca4
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, Zona Ekonomi Ekslusif Indonesia (ZEEI), Surat Izin Usaha Perikanan (SIUP), petugas patroli laut, pidana (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 46 relations
+INFO: Query edges: legal consequences, criminal liability, maritime law, fishing regulations (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 52 relations, 25 vector chunks
+INFO: After truncation: 8 entities, 29 relations
+INFO: Selecting 20 from 91 entity-related chunks by vector similarity
+INFO: Find 12 additional chunks in 11 relations (deduplicated 10)
+INFO: Selecting 12 from 12 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 57 -> 37 (deduplicated 20)
+INFO: Final context: 8 entities, 29 relations, 6 chunks
+INFO: Final chunks S+F/O: E3/1 R2/1 E2/2 R1/2 E3/3 R1/3
+[OK 53/100] ID_QA=52 | Answer=2033 chars | Context=23180 chars
+LightRAG Flat QA:  53%|█████▎    | 53/100 [08:36<07:24,  9.45s/it]INFO:  == LLM cache == saving: mix:keywords:1e3ecc93cac6ddb38a56ef5a1d8e28d2
+INFO: Query nodes: nakhoda kapal penangkap ikan, berbendera asing, ZEEI, Surat Izin Usaha Perikanan, SIUP, petugas patroli laut, UU No. 45 Tahun 2009 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 33 relations
+INFO: Query edges: Skenario Kasus, pelanggaran serius, hukum perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 39 relations, 25 vector chunks
+INFO: After truncation: 10 entities, 29 relations
+INFO: Selecting 25 from 168 entity-related chunks by vector similarity
+INFO: Find 5 additional chunks in 4 relations (deduplicated 13)
+INFO: Selecting 5 from 5 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 50 (deduplicated 5)
+INFO: Final context: 10 entities, 29 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 R1/1 C1/2 E2/2 R1/2 E1/3
+[OK 54/100] ID_QA=53 | Answer=3368 chars | Context=22739 chars
+LightRAG Flat QA:  54%|█████▍    | 54/100 [08:48<07:43, 10.07s/it]INFO:  == LLM cache == saving: mix:keywords:c3ab10bb95258a39789d3ddd41d73581
+INFO: Query nodes: nakhoda kapal penangkap ikan, berbendera asing, ZEEI, Surat Izin Usaha Perikanan, SIUP, pemerintah Indonesia, petugas patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 52 relations
+INFO: Query edges: Skenario Kasus, sanksi denda dan penjara, hukum laut (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 58 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 30 relations
+INFO: Selecting 25 from 35 entity-related chunks by vector similarity
+INFO: Find 6 additional chunks in 6 relations (deduplicated 17)
+INFO: Selecting 6 from 6 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 39 (deduplicated 17)
+INFO: Final context: 11 entities, 30 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E2/2 R1/2 E3/3 R1/3 E2/4
+[OK 55/100] ID_QA=54 | Answer=1797 chars | Context=21459 chars
+LightRAG Flat QA:  55%|█████▌    | 55/100 [08:56<07:14,  9.66s/it]INFO:  == LLM cache == saving: mix:keywords:1f3323d9dbe19d1c04442da4f6255478
+INFO: Query nodes: nakhoda kapal, perusahaan pelayaran, Surat Izin Usaha Perikanan, SIUP, ZEEI, UU No. 45 Tahun 2009 tentang Perikanan, petugas patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 26 relations
+INFO: Query edges: pelanggaran izin kapal, sanksi hukum, tanggung jawab hukum, peraturan perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 32 relations, 25 vector chunks
+INFO: After truncation: 15 entities, 27 relations
+INFO: Selecting 27 from 99 entity-related chunks by vector similarity
+INFO: Find 9 additional chunks in 8 relations (deduplicated 6)
+INFO: Selecting 9 from 9 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 61 -> 43 (deduplicated 18)
+INFO: Final context: 15 entities, 27 relations, 6 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 C1/2 E1/2 R4/2 E2/3
+[OK 56/100] ID_QA=55 | Answer=2913 chars | Context=21891 chars
+LightRAG Flat QA:  56%|█████▌    | 56/100 [09:07<07:18,  9.96s/it]INFO:  == LLM cache == saving: mix:keywords:3236ffcf0e640df3a8ce9843db79db44
+INFO: Query nodes: nakhoda kapal asing, Zona Ekonomi Eksklusif Indonesia, ZEEI, Surat Izin Penangkapan Ikan, SIPI, patroli laut, peraturan perikanan, pidana (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 59 relations
+INFO: Query edges: legal consequences, fishing regulations, criminal liability, maritime law (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 65 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 28 relations
+INFO: Selecting 20 from 63 entity-related chunks by vector similarity
+INFO: Find 10 additional chunks in 10 relations (deduplicated 11)
+INFO: Selecting 10 from 10 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 35 (deduplicated 20)
+INFO: Final context: 9 entities, 28 relations, 6 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E4/2 R3/2 E2/3 R2/3
+[OK 57/100] ID_QA=56 | Answer=2331 chars | Context=22730 chars
+LightRAG Flat QA:  57%|█████▋    | 57/100 [09:17<07:04,  9.87s/it]INFO:  == LLM cache == saving: mix:keywords:de3b951a777604a455ffd47dfbdf1722
+INFO: Query nodes: nakhoda kapal, Pair Trawl, perairan Indonesia, terumbu karang, ekosistem laut, patroli laut, ZEEI (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 62 relations
+INFO: Query edges: legal violation, environmental impact, maritime law, illegal fishing, legal interpretation (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 17 entities, 68 relations, 25 vector chunks
+INFO: After truncation: 10 entities, 32 relations
+INFO: Selecting 20 from 70 entity-related chunks by vector similarity
+INFO: Find 17 additional chunks in 15 relations (deduplicated 6)
+INFO: Selecting 17 from 17 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 62 -> 43 (deduplicated 19)
+INFO: Final context: 10 entities, 32 relations, 6 chunks
+INFO: Final chunks S+F/O: E2/1 R2/1 E1/2 R2/2 E1/3 R1/3
+[OK 58/100] ID_QA=57 | Answer=2201 chars | Context=23621 chars
+LightRAG Flat QA:  58%|█████▊    | 58/100 [09:26<06:46,  9.67s/it]INFO:  == LLM cache == saving: mix:keywords:4e6acea90c4ed6d6a42aa4064d8e7aac
+INFO: Query nodes: nakhoda kapal penangkap ikan, berbendera asing, ZEEI, SIPI, sumber daya ikan Indonesia (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 32 relations
+INFO: Query edges: Skenario Kasus, sanksi penjara dan denda, hukum laut (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 38 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 30 relations
+INFO: Selecting 22 from 29 entity-related chunks by vector similarity
+INFO: Find 4 additional chunks in 4 relations (deduplicated 19)
+INFO: Selecting 4 from 4 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 51 -> 36 (deduplicated 15)
+INFO: Final context: 11 entities, 30 relations, 8 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R1/2 E1/3 R1/3 E1/4 R3/4
+[OK 59/100] ID_QA=58 | Answer=1631 chars | Context=22253 chars
+LightRAG Flat QA:  59%|█████▉    | 59/100 [09:34<06:17,  9.22s/it]INFO:  == LLM cache == saving: mix:keywords:ee5ef2373f66986acdf5b03d5de1941f
+INFO: Query nodes: nakhoda kapal, perusahaan pelayaran, kapal penangkap ikan berbendera asing, ZEEI, SIPI, patroli laut, UU No. 45 Tahun 2009 (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 40 relations
+INFO: Query edges: pelanggaran hukum, sanksi hukum, tanggung jawab hukum, peraturan perundang-undangan (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 17 entities, 46 relations, 25 vector chunks
+INFO: After truncation: 13 entities, 21 relations
+INFO: Selecting 30 from 86 entity-related chunks by vector similarity
+INFO: Find 17 additional chunks in 7 relations (deduplicated 13)
+INFO: Selecting 17 from 17 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 72 -> 67 (deduplicated 5)
+INFO: Final context: 13 entities, 21 relations, 6 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 C1/2 E1/2 R1/2 E1/3
+[OK 60/100] ID_QA=59 | Answer=2680 chars | Context=22236 chars
+LightRAG Flat QA:  60%|██████    | 60/100 [09:44<06:18,  9.46s/it]INFO:  == LLM cache == saving: mix:keywords:782689fd1d7cd7b4ff5cd03e3ce78438
+INFO: Query nodes: nelayan, bahan peledak, bom ikan, perairan Indonesia, petugas patroli laut, pasal (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 31 relations
+INFO: Query edges: legal consequences, criminal law, fishing regulations, penalties (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 37 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 32 relations
+INFO: Selecting 20 from 52 entity-related chunks by vector similarity
+INFO: Find 11 additional chunks in 10 relations (deduplicated 7)
+INFO: Selecting 11 from 11 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 41 (deduplicated 15)
+INFO: Final context: 9 entities, 32 relations, 8 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E4/2 R1/2 E3/3 R1/3 C1/4 E4/4
+[OK 61/100] ID_QA=60 | Answer=2013 chars | Context=23924 chars
+LightRAG Flat QA:  61%|██████    | 61/100 [09:53<06:05,  9.37s/it]INFO:  == LLM cache == saving: mix:keywords:c3ed4bd824d9dc8942e0b23f6d1e8172
+INFO: Query nodes: nelayan, bahan peledak, bom ikan, perairan Indonesia, petugas patroli laut, rem blong (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 27 relations
+INFO: Query edges: legal consequences, illegal fishing, criminal liability, intent and knowledge, legal defense (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 33 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 33 relations
+INFO: Selecting 22 from 55 entity-related chunks by vector similarity
+INFO: Find 10 additional chunks in 10 relations (deduplicated 9)
+INFO: Selecting 10 from 10 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 57 -> 43 (deduplicated 14)
+INFO: Final context: 11 entities, 33 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R11/1 C1/2 E3/2 R2/2 E1/3 R1/3
+[OK 62/100] ID_QA=61 | Answer=3094 chars | Context=22234 chars
+LightRAG Flat QA:  62%|██████▏   | 62/100 [10:03<06:04,  9.59s/it]INFO:  == LLM cache == saving: mix:keywords:be4bc617f4447d65d96bab328b848c2c
+INFO: Query nodes: nelayan, bahan peledak, Pasal 84 ayat (1) Jo Pasal 8 ayat (1) UU No. 45 Tahun 2009 tentang Perikanan, sanksi penjara, denda (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 56 relations
+INFO: Query edges: tindak pidana perikanan, sanksi hukum, pertimbangan hakim, pelanggaran keselamatan perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 7 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 13 entities, 62 relations, 25 vector chunks
+INFO: After truncation: 13 entities, 26 relations
+INFO: Selecting 27 from 38 entity-related chunks by vector similarity
+INFO: Find 4 additional chunks in 3 relations (deduplicated 13)
+INFO: Selecting 4 from 4 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 46 (deduplicated 10)
+INFO: Final context: 13 entities, 26 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E2/1 R3/1 C1/2 E1/2 R1/2 E2/3
+[OK 63/100] ID_QA=62 | Answer=1968 chars | Context=20630 chars
+LightRAG Flat QA:  63%|██████▎   | 63/100 [10:12<05:49,  9.46s/it]INFO:  == LLM cache == saving: mix:keywords:6264a46b7a3ffe0b327af141bb67098b
+INFO: Query nodes: nelayan, perusahaan perikanan, bahan peledak, bom ikan, UU No. 45 Tahun 2009 tentang Perikanan, petugas patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 165 relations
+INFO: Query edges: pelanggaran perikanan, sanksi hukum, tanggung jawab hukum, peraturan perundang-undangan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 171 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 24 relations
+INFO: Selecting 25 from 72 entity-related chunks by vector similarity
+INFO: Find 14 additional chunks in 13 relations (deduplicated 14)
+INFO: Selecting 14 from 14 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 64 -> 46 (deduplicated 18)
+INFO: Final context: 11 entities, 24 relations, 8 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 C1/2 E1/2 R2/2 E1/3 R1/3 E1/4
+[OK 64/100] ID_QA=63 | Answer=2540 chars | Context=22516 chars
+LightRAG Flat QA:  64%|██████▍   | 64/100 [10:22<05:45,  9.60s/it]INFO:  == LLM cache == saving: mix:keywords:0150c31528769dd7faa4aaebf036506c
+INFO: Query nodes: nakhoda kapal, Surat Izin Penangkapan Ikan, SIPI, jaring trawl, patroli laut, pidana (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 60 relations
+INFO: Query edges: legal consequences, criminal liability, fishing regulations, maritime law (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 66 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 28 relations
+INFO: Selecting 15 from 30 entity-related chunks by vector similarity
+INFO: Find 14 additional chunks in 10 relations (deduplicated 10)
+INFO: Selecting 14 from 14 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 54 -> 37 (deduplicated 17)
+INFO: Final context: 7 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E2/1 R2/1 E2/2 R2/2 E3/3 R1/3
+[OK 65/100] ID_QA=64 | Answer=3185 chars | Context=22163 chars
+LightRAG Flat QA:  65%|██████▌   | 65/100 [10:33<05:49,  9.99s/it]INFO:  == LLM cache == saving: mix:keywords:79932f773334e1c8f81e630ce69470f9
+INFO: Query nodes: nakhoda kapal penangkap ikan, Surat Izin Penangkapan Ikan, SIPI, Surat Persetujuan Berlayar, SPB, patroli laut, SIM, STNK (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 62 relations
+INFO: Query edges: legal violation, maritime law, fishing regulations, case scenario (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 68 relations, 25 vector chunks
+INFO: After truncation: 8 entities, 28 relations
+INFO: Selecting 12 from 92 entity-related chunks by vector similarity
+INFO: Find 13 additional chunks in 10 relations (deduplicated 5)
+INFO: Selecting 13 from 13 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 50 -> 33 (deduplicated 17)
+INFO: Final context: 8 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R2/1 E3/2 R1/2 E2/3 R2/3 E3/4
+[OK 66/100] ID_QA=65 | Answer=3578 chars | Context=24220 chars
+LightRAG Flat QA:  66%|██████▌   | 66/100 [10:45<05:55, 10.46s/it]INFO:  == LLM cache == saving: mix:keywords:74a1911891233dcde3de0810823d99e3
+INFO: Query nodes: nakhoda kapal penangkap ikan, SIPI, jaring trawl, patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 74 relations
+INFO: Query edges: Skenario Kasus, sanksi penjara, denda, pemeriksaan lebih lanjut (top_k:6, cosine:0.2)
+INFO: Global query: 7 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 13 entities, 80 relations, 25 vector chunks
+INFO: After truncation: 13 entities, 29 relations
+INFO: Selecting 22 from 43 entity-related chunks by vector similarity
+INFO: Find 9 additional chunks in 8 relations (deduplicated 11)
+INFO: Selecting 9 from 9 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 39 (deduplicated 17)
+INFO: Final context: 13 entities, 29 relations, 6 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E3/2 R1/2 E2/3 R4/3
+[OK 67/100] ID_QA=66 | Answer=2634 chars | Context=22417 chars
+LightRAG Flat QA:  67%|██████▋   | 67/100 [10:55<05:39, 10.29s/it]INFO:  == LLM cache == saving: mix:keywords:b472c73ab7e9494673034f10974635bb
+INFO: Query nodes: nakhoda kapal penangkap ikan, SIPI, jaring trawl, SPB, patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 74 relations
+INFO: Query edges: pelanggaran, peristiwa pelanggaran, pasal, UU No. 45 Tahun 2009 (top_k:6, cosine:0.2)
+INFO: Global query: 7 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 13 entities, 80 relations, 25 vector chunks
+INFO: After truncation: 8 entities, 27 relations
+INFO: Selecting 20 from 89 entity-related chunks by vector similarity
+INFO: Find 14 additional chunks in 10 relations (deduplicated 10)
+INFO: Selecting 14 from 14 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 59 -> 39 (deduplicated 20)
+INFO: Final context: 8 entities, 27 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R2/1 E2/2 R1/2 E2/3 R1/3 E1/4
+[OK 68/100] ID_QA=67 | Answer=2370 chars | Context=23219 chars
+LightRAG Flat QA:  68%|██████▊   | 68/100 [11:04<05:18,  9.95s/it]INFO:  == LLM cache == saving: mix:keywords:a0d1db6c35d470a04e9e28c4917861a7
+INFO: Query nodes: nakhoda kapal, kapal penangkap ikan berbendera asing, Zona Ekonomi Eksklusif Indonesia, ZEEI, Surat Izin Penangkapan Ikan, SIPI, petugas patroli laut, ZEEI Laut Sulawesi (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 56 relations
+INFO: Query edges: legal consequences, criminal liability, maritime law, fishing regulations (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 62 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 28 relations
+INFO: Selecting 17 from 38 entity-related chunks by vector similarity
+INFO: Find 14 additional chunks in 12 relations (deduplicated 12)
+INFO: Selecting 14 from 14 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 56 -> 37 (deduplicated 19)
+INFO: Final context: 7 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: E3/1 R2/1 E3/2 R2/2 E2/3 R1/3 E2/4
+[OK 69/100] ID_QA=68 | Answer=2426 chars | Context=22415 chars
+LightRAG Flat QA:  69%|██████▉   | 69/100 [11:13<05:02,  9.75s/it]INFO:  == LLM cache == saving: mix:keywords:38d80f974afddec2b741564adbdf01d1
+INFO: Query nodes: nakhoda kapal penangkap ikan, berbendera asing, ZEEI, SIPI, petugas patroli laut, Pasal 102 UU No. 45 Tahun 2009 (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 46 relations
+INFO: Query edges: Skenario Kasus, sanksi hukum, perpanjangan dokumen, pelanggaran hukum laut (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 52 relations, 25 vector chunks
+INFO: After truncation: 13 entities, 31 relations
+INFO: Selecting 32 from 43 entity-related chunks by vector similarity
+INFO: Find 4 additional chunks in 4 relations (deduplicated 17)
+INFO: Selecting 4 from 4 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 61 -> 56 (deduplicated 5)
+INFO: Final context: 13 entities, 31 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R4/2 C1/3 E2/3 R2/3
+[OK 70/100] ID_QA=69 | Answer=1876 chars | Context=20840 chars
+LightRAG Flat QA:  70%|███████   | 70/100 [11:21<04:38,  9.28s/it]INFO:  == LLM cache == saving: mix:keywords:cd9828b58051728c3e7e3a996f8d763f
+INFO: Query nodes: nakhoda kapal penangkap ikan, berbendera asing, ZEEI, SIPI, Pasal 102 UU No. 45 Tahun 2009 tentang Perikanan, sumber daya perikanan Indonesia (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 37 relations
+INFO: Query edges: Skenario Kasus, sanksi penjara dan denda, hukum perikanan, pertimbangan hakim (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 43 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 28 relations
+INFO: Selecting 22 from 32 entity-related chunks by vector similarity
+INFO: Find 4 additional chunks in 4 relations (deduplicated 15)
+INFO: Selecting 4 from 4 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 51 -> 41 (deduplicated 10)
+INFO: Final context: 11 entities, 28 relations, 8 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R1/2 E1/3 R1/3 E1/4 R1/4
+[OK 71/100] ID_QA=70 | Answer=1664 chars | Context=22209 chars
+LightRAG Flat QA:  71%|███████   | 71/100 [11:30<04:24,  9.14s/it]INFO:  == LLM cache == saving: mix:keywords:9cbe7d7bce29eee31a39fee8af43c381
+INFO: Query nodes: kapal penangkap ikan berbendera asing, ZEEI, SIPI, Nakhoda, Subjek A, Perusahaan pelayaran, Subjek B, UU No. 45 Tahun 2009 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 46 relations
+INFO: Query edges: pelanggaran izin penangkapan ikan, ketentuan dan ancaman sanksi, tanggung jawab hukum, skenario kasus (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 52 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 28 relations
+INFO: Selecting 15 from 92 entity-related chunks by vector similarity
+INFO: Find 15 additional chunks in 9 relations (deduplicated 4)
+INFO: Selecting 15 from 15 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 39 (deduplicated 16)
+INFO: Final context: 9 entities, 28 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R2/1 E2/2 R1/2 E1/3 R4/3 C1/4
+[OK 72/100] ID_QA=71 | Answer=2768 chars | Context=22930 chars
+LightRAG Flat QA:  72%|███████▏  | 72/100 [11:41<04:32,  9.73s/it]INFO:  == LLM cache == saving: mix:keywords:fe38bcdf25487d3572e6eccd44274a00
+INFO: Query nodes: nakhoda kapal ikan, Pelabuhan Perikanan Bitung, Laut Maluku, rumpon, Perairan Samudera Pasifik, SIPI kapal, Tim Patroli Pengawasan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 28 relations
+INFO: Query edges: Skenario Kasus, penangkapan ikan, pelanggaran wilayah, pidana, daerah penangkapan yang diizinkan (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 33 relations, 25 vector chunks
+INFO: After truncation: 9 entities, 32 relations
+INFO: Selecting 20 from 79 entity-related chunks by vector similarity
+INFO: Find 8 additional chunks in 8 relations (deduplicated 13)
+INFO: Selecting 8 from 8 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 53 -> 48 (deduplicated 5)
+INFO: Final context: 9 entities, 32 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 C1/2 E1/2 R1/2 E1/3 R2/3
+[OK 73/100] ID_QA=72 | Answer=3029 chars | Context=21909 chars
+LightRAG Flat QA:  73%|███████▎  | 73/100 [11:52<04:30, 10.02s/it]INFO:  == LLM cache == saving: mix:keywords:bdf448bd58b17a60705a50344eaeb070
+INFO: Query nodes: nakhoda kapal ikan, SIPI, daerah penangkapan yang tidak diizinkan, stok ikan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 57 relations
+INFO: Query edges: kewajiban nakhoda, daerah penangkapan ikan, kepatuhan hukum, skenario kasus (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 17 entities, 63 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 27 relations
+INFO: Selecting 17 from 82 entity-related chunks by vector similarity
+INFO: Find 13 additional chunks in 8 relations (deduplicated 14)
+INFO: Selecting 13 from 13 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 40 (deduplicated 15)
+INFO: Final context: 7 entities, 27 relations, 8 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 C1/2 E2/2 R1/2 E3/3 R2/3 E1/4
+[OK 74/100] ID_QA=73 | Answer=3358 chars | Context=24550 chars
+LightRAG Flat QA:  74%|███████▍  | 74/100 [12:03<04:27, 10.30s/it]INFO:  == LLM cache == saving: mix:keywords:5258c483376bfa49da0144b122dc6da1
+INFO: Query nodes: nakhoda kapal ikan, Pasal 100 UU No. 31 Tahun 2004, UU No. 31 Tahun 2004 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 221 relations
+INFO: Query edges: tindak pidana perikanan, sanksi denda dan kurungan, hukum perikanan, daerah penangkapan tidak diizinkan (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 226 relations, 25 vector chunks
+INFO: After truncation: 10 entities, 21 relations
+INFO: Selecting 25 from 168 entity-related chunks by vector similarity
+INFO: Find 28 additional chunks in 14 relations (deduplicated 9)
+INFO: Selecting 28 from 28 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 78 -> 70 (deduplicated 8)
+INFO: Final context: 10 entities, 21 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E1/1 R2/1 C1/2 E1/2 R1/2 C1/3
+[OK 75/100] ID_QA=74 | Answer=1966 chars | Context=23152 chars
+LightRAG Flat QA:  75%|███████▌  | 75/100 [12:12<04:09,  9.97s/it]INFO:  == LLM cache == saving: mix:keywords:2c61ca4996e8e16bd4b9e93bba4c3596
+INFO: Query nodes: kapal ikan, nakhoda, Subjek A, perusahaan perikanan, Subjek B, SIPI, UU No. 31 Tahun 2004 tentang Perikanan, penuntut umum (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 239 relations
+INFO: Query edges: pelanggaran daerah penangkapan ikan, tanggung jawab hukum, sanksi pidana, analisis hukum, perbandingan pasal (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 244 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 22 relations
+INFO: Selecting 25 from 102 entity-related chunks by vector similarity
+INFO: Find 25 additional chunks in 15 relations (deduplicated 8)
+INFO: Selecting 25 from 25 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 75 -> 52 (deduplicated 23)
+INFO: Final context: 11 entities, 22 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E2/2 R2/2 E1/3 R1/3 E1/4
+[OK 76/100] ID_QA=75 | Answer=2887 chars | Context=24273 chars
+LightRAG Flat QA:  76%|███████▌  | 76/100 [12:23<04:04, 10.18s/it]INFO:  == LLM cache == saving: mix:keywords:60ef40d3f384e255418e618fa4d3c66a
+INFO: Query nodes: benih lobster, Indonesia, luar negeri, pekerja, pasal (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 32 relations
+INFO: Query edges: kasus pengedaran benih lobster, pidana, perusahaan perikanan, pengedaran ilegal, hukum perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 12 entities, 36 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 25 relations
+INFO: Selecting 22 from 35 entity-related chunks by vector similarity
+INFO: Find 2 additional chunks in 2 relations (deduplicated 12)
+INFO: Selecting 2 from 2 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 49 -> 44 (deduplicated 5)
+INFO: Final context: 12 entities, 25 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R1/2 C1/3 E3/3 C1/4
+[OK 77/100] ID_QA=76 | Answer=3157 chars | Context=22306 chars
+LightRAG Flat QA:  77%|███████▋  | 77/100 [12:33<03:58, 10.35s/it]INFO:  == LLM cache == saving: mix:keywords:1ef764b3675d5a09f57cb0f3b99f774e
+INFO: Query nodes: pengedaran benih lobster, perairan Indonesia, luar negeri, batas kecepatan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 44 relations
+INFO: Query edges: legal consequences, repeated offenses, aggravating factors, illegal trade, sentencing (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 50 relations, 25 vector chunks
+INFO: After truncation: 5 entities, 27 relations
+INFO: Selecting 7 from 145 entity-related chunks by vector similarity
+INFO: Find 23 additional chunks in 20 relations (deduplicated 2)
+INFO: Selecting 23 from 23 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 52 (deduplicated 3)
+INFO: Final context: 5 entities, 27 relations, 8 chunks
+INFO: Final chunks S+F/O: C1/1 E2/1 R1/1 C1/2 E1/2 R1/2 C1/3 E1/3
+[OK 78/100] ID_QA=77 | Answer=2151 chars | Context=24515 chars
+LightRAG Flat QA:  78%|███████▊  | 78/100 [12:43<03:41, 10.09s/it]INFO:  == LLM cache == saving: mix:keywords:a4f542f2ed502c7db5f3d53f7e6fcb66
+INFO: Query nodes: perusahaan perikanan, benih lobster, wilayah perairan Indonesia, pengiriman ke luar negeri (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 24 relations
+INFO: Query edges: Skenario Kasus, sanksi penjara, denda, pengedaran ilegal, hukum perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 30 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 24 relations
+INFO: Selecting 17 from 157 entity-related chunks by vector similarity
+INFO: Find 8 additional chunks in 7 relations (deduplicated 9)
+INFO: Selecting 8 from 8 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 50 -> 38 (deduplicated 12)
+INFO: Final context: 7 entities, 24 relations, 8 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 C1/2 E1/2 R1/2 C1/3 E1/3 R2/3
+[OK 79/100] ID_QA=78 | Answer=2873 chars | Context=23002 chars
+LightRAG Flat QA:  79%|███████▉  | 79/100 [12:54<03:39, 10.46s/it]INFO:  == LLM cache == saving: mix:keywords:9e1de3251d4eec340aa5b82b30652ed2
+INFO: Query nodes: perusahaan perikanan, benih lobster, wilayah perairan Indonesia, pengedaran ilegal, penangkapan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 43 relations
+INFO: Query edges: pengedaran benih lobster yang dilarang, ketentuan dan ancaman sanksi, pasal hukum, tanggung jawab hukum pekerja dan perusahaan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 13 entities, 47 relations, 25 vector chunks
+INFO: After truncation: 13 entities, 25 relations
+INFO: Selecting 15 from 92 entity-related chunks by vector similarity
+INFO: Find 10 additional chunks in 7 relations (deduplicated 6)
+INFO: Selecting 10 from 10 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 50 -> 35 (deduplicated 15)
+INFO: Final context: 13 entities, 25 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R2/1 E2/2 R4/2 E1/3 R3/3 E2/4
+[OK 80/100] ID_QA=79 | Answer=3570 chars | Context=24585 chars
+LightRAG Flat QA:  80%|████████  | 80/100 [13:06<03:35, 10.79s/it]INFO:  == LLM cache == saving: mix:keywords:c2c44934f54ab0d4e66f5767d70a7079
+INFO: Query nodes: Koja Doi, bahan peledak, petugas patroli laut, nelayan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 6 relations
+INFO: Query edges: Skenario Kasus, penangkapan ikan, aktivitas ilegal, pidana, pasal (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 11 relations, 25 vector chunks
+INFO: After truncation: 8 entities, 11 relations
+INFO: Selecting 12 from 41 entity-related chunks by vector similarity
+INFO: Find 7 additional chunks in 5 relations (deduplicated 3)
+INFO: Selecting 7 from 7 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 44 -> 33 (deduplicated 11)
+INFO: Final context: 8 entities, 11 relations, 11 chunks
+INFO: Final chunks S+F/O: C1/1 E2/1 R1/1 E3/2 R1/2 E2/3 R1/3 C1/4 E2/4 R1/4 E1/5
+[OK 81/100] ID_QA=80 | Answer=2133 chars | Context=22571 chars
+LightRAG Flat QA:  81%|████████  | 81/100 [13:15<03:13, 10.20s/it]INFO:  == LLM cache == saving: mix:keywords:3633c432f974fa08db59802587109a70
+INFO: Query nodes: nelayan, bahan peledak, perairan yang dilindungi, patroli laut, rem blong (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 27 relations
+INFO: Query edges: Skenario Kasus, sanksi, efisiensi, tanggung jawab hukum (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 33 relations, 25 vector chunks
+INFO: After truncation: 5 entities, 33 relations
+INFO: Selecting 10 from 148 entity-related chunks by vector similarity
+INFO: Find 13 additional chunks in 12 relations (deduplicated 7)
+INFO: Selecting 13 from 13 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 48 -> 43 (deduplicated 5)
+INFO: Final context: 5 entities, 33 relations, 8 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 C1/2 E1/2 R11/2 E1/3 R3/3 C1/4
+[OK 82/100] ID_QA=81 | Answer=2910 chars | Context=22887 chars
+LightRAG Flat QA:  82%|████████▏ | 82/100 [13:25<03:05, 10.32s/it]INFO:  == LLM cache == saving: mix:keywords:6fb3f9ab9046a873df89467297fe6b1a
+INFO: Query nodes: nelayan, bahan peledak, Indonesia, persidangan, hakim (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 32 relations
+INFO: Query edges: Skenario Kasus, sanksi penjara dan denda, wilayah pengelolaan perikanan, kelestarian sumber daya ikan, hukum perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 38 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 32 relations
+INFO: Selecting 27 from 165 entity-related chunks by vector similarity
+INFO: Find 5 additional chunks in 5 relations (deduplicated 16)
+INFO: Selecting 5 from 5 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 57 -> 49 (deduplicated 8)
+INFO: Final context: 11 entities, 32 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R1/2 E1/3 R1/3 C1/4
+[OK 83/100] ID_QA=82 | Answer=2101 chars | Context=23098 chars
+LightRAG Flat QA:  83%|████████▎ | 83/100 [13:34<02:47,  9.84s/it]INFO:  == LLM cache == saving: mix:keywords:4b4ba1f5fc0f3c6ce6d507a8a02fde58
+INFO: Query nodes: Koja Doi, bahan peledak, nelayan, perusahaan perikanan, UU No. 45 Tahun 2009 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 150 relations
+INFO: Query edges: pelanggaran penangkapan ikan, ketentuan hukum, ancaman sanksi, tanggung jawab hukum (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 156 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 24 relations
+INFO: Selecting 15 from 85 entity-related chunks by vector similarity
+INFO: Find 22 additional chunks in 15 relations (deduplicated 7)
+INFO: Selecting 22 from 22 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 62 -> 44 (deduplicated 18)
+INFO: Final context: 7 entities, 24 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R1/1 E1/2 R2/2 E4/3 R1/3 E1/4
+[OK 84/100] ID_QA=83 | Answer=2421 chars | Context=22032 chars
+LightRAG Flat QA:  84%|████████▍ | 84/100 [13:44<02:36,  9.80s/it]INFO:  == LLM cache == saving: mix:keywords:ba44068af06387708f2ae3e6256083af
+INFO: Query nodes: nelayan, bahan peledak, patroli laut, persidangan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 29 relations
+INFO: Query edges: penangkapan ikan, penggunaan bahan peledak, pidana, pasal hukum, perairan Indonesia (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 13 entities, 33 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 33 relations
+INFO: Selecting 22 from 62 entity-related chunks by vector similarity
+INFO: Find 11 additional chunks in 11 relations (deduplicated 7)
+INFO: Selecting 11 from 11 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 58 -> 43 (deduplicated 15)
+INFO: Final context: 12 entities, 33 relations, 8 chunks
+INFO: Final chunks S+F/O: E3/1 R1/1 E4/2 R1/2 E4/3 R11/3 E1/4 R1/4
+[OK 85/100] ID_QA=84 | Answer=2673 chars | Context=23823 chars
+LightRAG Flat QA:  85%|████████▌ | 85/100 [13:53<02:26,  9.78s/it]INFO:  == LLM cache == saving: mix:keywords:8e6f4ca157274cd23d4b41569dea0b98
+INFO: Query nodes: nelayan, bahan peledak, perairan Indonesia, patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 31 relations
+INFO: Query edges: penangkapan ikan, pidana bersamaan, perencanaan pencurian, tindakan dilarang (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 17 entities, 37 relations, 25 vector chunks
+INFO: After truncation: 16 entities, 33 relations
+INFO: Selecting 37 from 72 entity-related chunks by vector similarity
+INFO: Find 9 additional chunks in 9 relations (deduplicated 12)
+INFO: Selecting 9 from 9 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 71 -> 56 (deduplicated 15)
+INFO: Final context: 16 entities, 33 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E3/2 R1/2 E3/3 R1/3 E2/4
+[OK 86/100] ID_QA=85 | Answer=2791 chars | Context=23902 chars
+LightRAG Flat QA:  86%|████████▌ | 86/100 [14:03<02:18,  9.88s/it]INFO:  == LLM cache == saving: mix:keywords:61a4025ddcb4f9da5553a78636e85bdc
+INFO: Query nodes: nelayan, bahan peledak, perairan Indonesia, ekosistem laut, sumber daya ikan, sanksi penjara, denda (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 30 relations
+INFO: Query edges: legal sanctions, judicial consideration, environmental damage, maritime law, criminal liability (top_k:6, cosine:0.2)
+INFO: Global query: 11 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 17 entities, 36 relations, 25 vector chunks
+INFO: After truncation: 16 entities, 33 relations
+INFO: Selecting 37 from 53 entity-related chunks by vector similarity
+INFO: Find 4 additional chunks in 4 relations (deduplicated 19)
+INFO: Selecting 4 from 4 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 66 -> 51 (deduplicated 15)
+INFO: Final context: 16 entities, 33 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R1/1 E4/2 R1/2 E2/3 R2/3 C1/4
+[OK 87/100] ID_QA=86 | Answer=1862 chars | Context=23142 chars
+LightRAG Flat QA:  87%|████████▋ | 87/100 [14:12<02:02,  9.46s/it]INFO:  == LLM cache == saving: mix:keywords:6f3b995e57bd144ab5185427997b4559
+INFO: Query nodes: nelayan, pemilik kapal, UU No. 31 Tahun 2004 tentang Perikanan, patroli laut, Indonesia (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 229 relations
+INFO: Query edges: penangkapan ikan dengan bahan peledak, ketentuan hukum, ancaman sanksi, tanggung jawab hukum (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 233 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 21 relations
+INFO: Selecting 15 from 104 entity-related chunks by vector similarity
+INFO: Find 23 additional chunks in 13 relations (deduplicated 7)
+INFO: Selecting 23 from 23 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 63 -> 44 (deduplicated 19)
+INFO: Final context: 7 entities, 21 relations, 7 chunks
+INFO: Final chunks S+F/O: E3/1 R2/1 E1/2 R1/2 E1/3 R1/3 E2/4
+[OK 88/100] ID_QA=87 | Answer=3038 chars | Context=24704 chars
+LightRAG Flat QA:  88%|████████▊ | 88/100 [14:23<01:58,  9.91s/it]INFO:  == LLM cache == saving: mix:keywords:f7ace6c0b5ba50b0020247d663e5d064
+INFO: Query nodes: nelayan, perairan Indonesia, bahan peledak, patroli laut (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 31 relations
+INFO: Query edges: penangkapan ikan dengan bahan peledak, pelanggaran hukum perikanan, pidana, pasal hukum (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 13 entities, 35 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 33 relations
+INFO: Selecting 25 from 63 entity-related chunks by vector similarity
+INFO: Find 11 additional chunks in 11 relations (deduplicated 8)
+INFO: Selecting 11 from 11 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 61 -> 45 (deduplicated 16)
+INFO: Final context: 12 entities, 33 relations, 8 chunks
+INFO: Final chunks S+F/O: E4/1 R1/1 E1/2 R1/2 E3/3 R1/3 E4/4 R11/4
+[OK 89/100] ID_QA=88 | Answer=1968 chars | Context=24247 chars
+LightRAG Flat QA:  89%|████████▉ | 89/100 [14:31<01:44,  9.49s/it]INFO:  == LLM cache == saving: mix:keywords:65105c354019d60431f30b6350521904
+INFO: Query nodes: nelayan, bahan peledak, perairan Indonesia, patroli laut, rem blong (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 28 relations
+INFO: Query edges: legal liability, criminal intent, fishery law violation, legal scenario, mens rea (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 33 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 31 relations
+INFO: Selecting 15 from 49 entity-related chunks by vector similarity
+INFO: Find 17 additional chunks in 14 relations (deduplicated 6)
+INFO: Selecting 17 from 17 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 57 -> 45 (deduplicated 12)
+INFO: Final context: 7 entities, 31 relations, 9 chunks
+INFO: Final chunks S+F/O: C1/1 E2/1 R1/1 E1/2 R1/2 C1/3 E2/3 R1/3 E1/4
+[OK 90/100] ID_QA=89 | Answer=3190 chars | Context=23705 chars
+LightRAG Flat QA:  90%|█████████ | 90/100 [14:42<01:38,  9.89s/it]INFO:  == LLM cache == saving: mix:keywords:ba38a79c6a9335adc247b5734c264e22
+INFO: Query nodes: bahan peledak, perairan Indonesia, penjara, denda (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 195 relations
+INFO: Query edges: sanksi pidana, hukuman pidana, peraturan hukum, penangkapan nelayan (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 201 relations, 25 vector chunks
+INFO: After truncation: 6 entities, 23 relations
+INFO: Selecting 12 from 90 entity-related chunks by vector similarity
+INFO: Find 33 additional chunks in 17 relations (deduplicated 4)
+INFO: Selecting 33 from 33 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 70 -> 57 (deduplicated 13)
+INFO: Final context: 6 entities, 23 relations, 9 chunks
+INFO: Final chunks S+F/O: E4/1 R1/1 E2/2 R1/2 E2/3 R1/3 E1/4 R1/4 E1/5
+[OK 91/100] ID_QA=90 | Answer=2248 chars | Context=23365 chars
+LightRAG Flat QA:  91%|█████████ | 91/100 [14:52<01:28,  9.86s/it]INFO:  == LLM cache == saving: mix:keywords:2355a6aa62e741ec17d7bd89e15de70f
+INFO: Query nodes: nelayan, perusahaan perikanan, bahan peledak, perairan Indonesia, operator di lapangan, pemilik kapal, UU No. 31 Tahun 2004 (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 229 relations
+INFO: Query edges: penangkapan ikan menggunakan bahan peledak, tanggung jawab hukum, sanksi pidana, korporasi, UU No. 31 Tahun 2004 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 12 entities, 229 relations, 25 vector chunks
+INFO: After truncation: 12 entities, 21 relations
+INFO: Selecting 20 from 105 entity-related chunks by vector similarity
+INFO: Find 18 additional chunks in 10 relations (deduplicated 12)
+INFO: Selecting 18 from 18 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 63 -> 42 (deduplicated 21)
+INFO: Final context: 12 entities, 21 relations, 7 chunks
+INFO: Final chunks S+F/O: E2/1 R1/1 E2/2 R2/2 E1/3 R4/3 E2/4
+[OK 92/100] ID_QA=91 | Answer=3202 chars | Context=24592 chars
+LightRAG Flat QA:  92%|█████████▏| 92/100 [15:03<01:21, 10.17s/it]INFO:  == LLM cache == saving: mix:keywords:6c775441a904c49553b59f1793279d03
+INFO: Query nodes: nelayan, bom rakitan, Pulau Sali Besar, pidana, pasal (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 6 relations
+INFO: Query edges: legal consequences, criminal liability, fishing regulations, illegal fishing (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 12 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 12 relations
+INFO: Selecting 15 from 87 entity-related chunks by vector similarity
+INFO: Find 4 additional chunks in 4 relations (deduplicated 4)
+INFO: Selecting 4 from 4 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 44 -> 29 (deduplicated 15)
+INFO: Final context: 11 entities, 12 relations, 10 chunks
+INFO: Final chunks S+F/O: E4/1 R1/1 E3/2 R1/2 E1/3 R4/3 E1/4 R1/4 C1/5 E2/5
+[OK 93/100] ID_QA=92 | Answer=2611 chars | Context=23161 chars
+LightRAG Flat QA:  93%|█████████▎| 93/100 [15:13<01:09,  9.99s/it]INFO:  == LLM cache == saving: mix:keywords:b3d3a8f8dc7ce9425042c276d3f5efac
+INFO: Query nodes: bom rakitan, Pulau Sali Besar, nelayan, ikan, rem blong (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 6 relations
+INFO: Query edges: legal implications, illegal fishing, environmental impact, legal analysis, harm to others (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 12 relations, 25 vector chunks
+INFO: After truncation: 14 entities, 12 relations
+INFO: Selecting 27 from 52 entity-related chunks by vector similarity
+INFO: Find 3 additional chunks in 3 relations (deduplicated 5)
+INFO: Selecting 3 from 3 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 55 -> 45 (deduplicated 10)
+INFO: Final context: 14 entities, 12 relations, 10 chunks
+INFO: Final chunks S+F/O: E5/1 R1/1 E2/2 R2/2 E1/3 R1/3 E4/4 C1/5 E1/5 C1/6
+[OK 94/100] ID_QA=93 | Answer=2973 chars | Context=24345 chars
+LightRAG Flat QA:  94%|█████████▍| 94/100 [15:24<01:02, 10.34s/it]INFO:  == LLM cache == saving: mix:keywords:68093ab74f9b02b0a51f6b86bee13ec3
+INFO: Query nodes: nelayan, bom rakitan, Pulau Sali Besar, sanksi penjara, denda, hakim (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 7 relations
+INFO: Query edges: legal sanctions, criminal law, judicial sentencing, illegal fishing, simultaneous penalties (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 16 entities, 13 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 13 relations
+INFO: Selecting 15 from 149 entity-related chunks by vector similarity
+INFO: Find 5 additional chunks in 5 relations (deduplicated 6)
+INFO: Selecting 5 from 5 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 45 -> 34 (deduplicated 11)
+INFO: Final context: 7 entities, 13 relations, 10 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R3/2 E1/3 R1/3 C1/4 E1/4 R1/4 E1/5
+[OK 95/100] ID_QA=94 | Answer=1754 chars | Context=21620 chars
+LightRAG Flat QA:  95%|█████████▌| 95/100 [15:32<00:48,  9.75s/it]INFO:  == LLM cache == saving: mix:keywords:dcede144f5c61bbab199dfd292f79269
+INFO: Query nodes: nelayan, perusahaan, bom rakitan, Pulau Sali Besar, UU No. 31 Tahun 2004 tentang Perikanan (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 237 relations
+INFO: Query edges: pelanggaran penangkapan ikan, ketentuan dan ancaman sanksi, tanggung jawab hukum, skenario kasus (top_k:6, cosine:0.2)
+INFO: Global query: 10 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 15 entities, 241 relations, 25 vector chunks
+INFO: After truncation: 7 entities, 22 relations
+INFO: Selecting 17 from 106 entity-related chunks by vector similarity
+INFO: Find 28 additional chunks in 15 relations (deduplicated 6)
+INFO: Selecting 28 from 28 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 70 -> 49 (deduplicated 21)
+INFO: Final context: 7 entities, 22 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R2/2 E3/3 R1/3 E3/4
+[OK 96/100] ID_QA=95 | Answer=2361 chars | Context=24423 chars
+LightRAG Flat QA:  96%|█████████▌| 96/100 [15:41<00:38,  9.63s/it]INFO:  == LLM cache == saving: mix:keywords:48744703ba6b99e2995b910dd1f3098f
+INFO: Query nodes: manajer pabrik perikanan, Balikpapan, kepiting bertelur, Pelabuhan Tanjung Priok, ekspor, pidana (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 24 relations
+INFO: Query edges: legal consequences, criminal liability, export regulations, illegal trade, legal analysis (top_k:6, cosine:0.2)
+INFO: Global query: 12 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 18 entities, 30 relations, 25 vector chunks
+INFO: After truncation: 13 entities, 25 relations
+INFO: Selecting 25 from 36 entity-related chunks by vector similarity
+INFO: Find 3 additional chunks in 3 relations (deduplicated 13)
+INFO: Selecting 3 from 3 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 53 -> 48 (deduplicated 5)
+INFO: Final context: 13 entities, 25 relations, 8 chunks
+INFO: Final chunks S+F/O: E1/1 R1/1 E1/2 R1/2 E1/3 R1/3 E1/4 E1/5
+[OK 97/100] ID_QA=96 | Answer=3345 chars | Context=22470 chars
+LightRAG Flat QA:  97%|█████████▋| 97/100 [15:52<00:30, 10.07s/it]INFO:  == LLM cache == saving: mix:keywords:9b637a34876ec13eb306376e90f51d04
+INFO: Query nodes: kepiting bertelur, Pasal 88 UU No. 31 Tahun 2004, manajer pabrik perikanan, permintaan pasar tinggi (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 241 relations
+INFO: Query edges: legal analysis, regulatory compliance, absolute prohibition, fishery regulations, legal justification (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 246 relations, 25 vector chunks
+INFO: After truncation: 11 entities, 23 relations
+INFO: Selecting 20 from 104 entity-related chunks by vector similarity
+INFO: Find 25 additional chunks in 14 relations (deduplicated 8)
+INFO: Selecting 25 from 25 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 70 -> 52 (deduplicated 18)
+INFO: Final context: 11 entities, 23 relations, 7 chunks
+INFO: Final chunks S+F/O: C1/1 E3/1 R2/1 E1/2 R1/2 E1/3 R2/3
+[OK 98/100] ID_QA=97 | Answer=2612 chars | Context=25221 chars
+LightRAG Flat QA:  98%|█████████▊| 98/100 [16:03<00:20, 10.10s/it]INFO:  == LLM cache == saving: mix:keywords:47a4ffa16ca91d9fed7c495ecf68fe30
+INFO: Query nodes: manajer pabrik perikanan, kepiting bertelur, Pasal 16 ayat (1) UU No. 31 Tahun 2004 tentang Perikanan, mengedarkan kepiting bertelur (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 229 relations
+INFO: Query edges: tindak pidana perikanan, sanksi hukum, hukuman penjara dan denda, pertimbangan hakim, sumber daya ikan (top_k:6, cosine:0.2)
+INFO: Global query: 8 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 235 relations, 25 vector chunks
+INFO: After truncation: 8 entities, 21 relations
+INFO: Selecting 17 from 107 entity-related chunks by vector similarity
+INFO: Find 26 additional chunks in 15 relations (deduplicated 7)
+INFO: Selecting 26 from 26 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 68 -> 46 (deduplicated 22)
+INFO: Final context: 8 entities, 21 relations, 7 chunks
+INFO: Final chunks S+F/O: E1/1 R3/1 E1/2 R4/2 E1/3 R1/3 E2/4
+[OK 99/100] ID_QA=98 | Answer=2088 chars | Context=24654 chars
+LightRAG Flat QA:  99%|█████████▉| 99/100 [16:12<00:09,  9.80s/it]INFO:  == LLM cache == saving: mix:keywords:03ad828bd8533c16027f423b4bbdcb65
+INFO: Query nodes: manajer pabrik perikanan, perusahaan, kepiting bertelur, UU No. 31 Tahun 2004 tentang Perikanan, individu, entitas hukum (top_k:6, cosine:0.2)
+INFO: Local query: 6 entities, 237 relations
+INFO: Query edges: pelanggaran perikanan, tanggung jawab hukum, sanksi hukum, pertanggungjawaban korporasi, perbandingan pasal (top_k:6, cosine:0.2)
+INFO: Global query: 9 entities, 6 relations
+INFO: Naive query: 25 chunks (chunk_top_k:25 cosine:0.2)
+INFO: Raw search results: 14 entities, 241 relations, 25 vector chunks
+INFO: After truncation: 13 entities, 21 relations
+INFO: Selecting 27 from 103 entity-related chunks by vector similarity
+INFO: Find 22 additional chunks in 14 relations (deduplicated 10)
+INFO: Selecting 22 from 22 relation-related chunks by vector similarity
+INFO: Round-robin merged chunks: 74 -> 53 (deduplicated 21)
+INFO: Final context: 13 entities, 21 relations, 6 chunks
+INFO: Final chunks S+F/O: E2/1 R1/1 E1/2 R1/2 E1/3 R1/3
+[OK 100/100] ID_QA=99 | Answer=2551 chars | Context=22809 chars
+LightRAG Flat QA: 100%|██████████| 100/100 [16:22<00:00,  9.79s/it]LightRAG Flat QA: 100%|██████████| 100/100 [16:22<00:00,  9.82s/it]
+========================================================================
+[SUKSES] 100 jawaban LightRAG Flat tersimpan di: /home/pharjawirya/task/lightrag_2lapis/9_evaluasi_flat_tanpa_lapisan1/hasil_query/hasil_query_lightrag_flat.csv
+Kolom: ID_QA, Question, Background_Scenario, Combined_Query, Ground_Truth, Answer, Context
+========================================================================
