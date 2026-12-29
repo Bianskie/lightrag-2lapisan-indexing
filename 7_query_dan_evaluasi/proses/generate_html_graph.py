@@ -359,6 +359,7 @@ COMMON_HEAD = """<!DOCTYPE html>
   <a href="graf_kewenangan_lembaga.html" class="{a_wewenang}">Kewenangan &amp; Lembaga</a>
   <a href="graf_kewajiban_larangan.html" class="{a_wajib}">Kewajiban &amp; Larangan</a>
   <a href="demo_proses_lightrag_minirag.html" class="{a_demo}">Demo Proses</a>
+  <a href="perbandingan_2lapis_vs_flat.html" class="{a_cmp}">2-Lapis vs Flat</a>
   <a href="graf_eksplorasi_terfilter.html" class="{a_exp}">Eksplorasi</a>
 </nav>
 <div class="container">
@@ -383,6 +384,7 @@ def _nav_head(title: str, active: str, need_vis: bool = False) -> str:
         a_wewenang="active" if active == "wewenang" else "",
         a_wajib="active" if active == "wajib" else "",
         a_demo="active" if active == "demo" else "",
+        a_cmp="active" if active == "cmp" else "",
         a_exp="active" if active == "exp" else "",
     )
 
@@ -520,7 +522,12 @@ def build_index_html(nodes: List[Dict], edges: List[Dict], ragas_info: Optional[
     <a class="btn" href="demo_proses_lightrag_minirag.html">Buka Demo Proses &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 7 — Eksplorasi Graf Terfilter</div>
+    <div class="lbl">Modul 7 — Perbandingan LightRAG 2-Lapis vs Flat</div>
+    <p style="margin-top:6px;font-size:13px;">Tabel skor RAGAS 4 model judge lokal (<b>2-Lapis menang 12/12 sel</b>), tabel Win/Tie/Loss 100 soal, dan <b>workflow visual</b> perbandingan arsitektur 2-Lapis vs Flat (ringan, tanpa graf berat).</p>
+    <a class="btn" href="perbandingan_2lapis_vs_flat.html">Buka 2-Lapis vs Flat &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="lbl">Modul 8 — Eksplorasi Graf Terfilter</div>
     <p style="margin-top:6px;font-size:13px;">Penjelajahan graf dengan <b>filter awal ringan</b> (default hanya Lapisan 1 / Top-150 node) agar browser tidak pernah macet.</p>
     <a class="btn" href="graf_eksplorasi_terfilter.html">Buka Eksplorasi &rarr;</a>
   </div>
@@ -1066,6 +1073,190 @@ def build_pidana_kewenangan_html(nodes: List[Dict], edges: List[Dict]) -> str:
     )
 
 
+def build_2lapis_vs_flat_html(root_dir: Path) -> str:
+    """Halaman ringan (pure HTML/CSS) perbandingan skor RAGAS + workflow LightRAG 2-Lapis vs Flat 1-Lapis."""
+    from compare_2lapis_vs_flat import compute_comparison
+
+    comp = compute_comparison(root_dir)
+    rows = comp["summary"]
+    wtl = comp["wtl"]
+    gpt_ref = comp.get("gpt54_2lapis_ref")
+
+    avg_df = sum(r["Faithfulness_Delta"] for r in rows) / max(1, len(rows))
+    avg_dc = sum(r["Context_Recall_Delta"] for r in rows) / max(1, len(rows))
+    avg_da = sum(r["Answer_Correctness_Delta"] for r in rows) / max(1, len(rows))
+    wins_total = sum(
+        (1 if r["Faithfulness_Delta"] > 0 else 0)
+        + (1 if r["Context_Recall_Delta"] > 0 else 0)
+        + (1 if r["Answer_Correctness_Delta"] > 0 else 0)
+        for r in rows
+    )
+    cells_total = 3 * len(rows)
+
+    def _bar_pair(v2: float, vf: float) -> str:
+        p2 = max(0.0, min(100.0, v2 * 100.0))
+        pf = max(0.0, min(100.0, vf * 100.0))
+        return (
+            f"<div style='display:flex;flex-direction:column;gap:4px;min-width:130px;'>"
+            f"<div style='display:flex;align-items:center;gap:6px;font-size:11.5px;'>"
+            f"<span style='width:46px;color:#38bdf8;font-weight:700;'>2-Lapis</span>"
+            f"<div class='bar-wrap' style='flex:1;'><div class='bar-fill' style='width:{p2:.1f}%;background:#38bdf8;'></div></div>"
+            f"<span style='width:44px;text-align:right;font-weight:700;'>{v2:.4f}</span></div>"
+            f"<div style='display:flex;align-items:center;gap:6px;font-size:11.5px;'>"
+            f"<span style='width:46px;color:#fbbf24;font-weight:600;'>Flat</span>"
+            f"<div class='bar-wrap' style='flex:1;'><div class='bar-fill' style='width:{pf:.1f}%;background:#f59e0b;'></div></div>"
+            f"<span style='width:44px;text-align:right;color:#cbd5e1;'>{vf:.4f}</span></div>"
+            f"</div>"
+        )
+
+    score_rows_html = []
+    for r in rows:
+        badge_note = " <span class='badge b-ok'>Terbaik vs GPT-5.4</span>" if r["Model"] == "gemma4_31b" else ""
+        score_rows_html.append(
+            f"<tr>"
+            f"<td><b>{html.escape(r['Model'])}</b>{badge_note}</td>"
+            f"<td>{_bar_pair(r['Faithfulness_2Lapis'], r['Faithfulness_Flat'])}"
+            f"<div style='font-size:11px;color:#34d399;margin-top:2px;'>Δ {r['Faithfulness_Delta']:+.4f} ({r['Faithfulness_RelPct']:+.1f}%)</div></td>"
+            f"<td>{_bar_pair(r['Context_Recall_2Lapis'], r['Context_Recall_Flat'])}"
+            f"<div style='font-size:11px;color:#34d399;margin-top:2px;'>Δ {r['Context_Recall_Delta']:+.4f} ({r['Context_Recall_RelPct']:+.1f}%)</div></td>"
+            f"<td>{_bar_pair(r['Answer_Correctness_2Lapis'], r['Answer_Correctness_Flat'])}"
+            f"<div style='font-size:11px;color:#34d399;margin-top:2px;'>Δ {r['Answer_Correctness_Delta']:+.4f} ({r['Answer_Correctness_RelPct']:+.1f}%)</div></td>"
+            f"</tr>"
+        )
+
+    wtl_html = []
+    for w in wtl:
+        wtl_html.append(
+            f"<tr><td><b>{html.escape(w['Model'])}</b></td><td>{html.escape(w['Metric'])}</td>"
+            f"<td><span class='badge b-ok'>{w['2Lapis_Win']} soal</span></td>"
+            f"<td><span class='badge b-info'>{w['Tie']} soal</span></td>"
+            f"<td><span class='badge b-warn'>{w['Flat_Win']} soal</span></td></tr>"
+        )
+
+    gpt_note = ""
+    if gpt_ref:
+        gpt_note = (
+            f"<div class='detail-box' style='margin-top:12px;'>"
+            f"<b>Catatan Referensi OpenAI GPT-5.4 (khusus 2-Lapis):</b> "
+            f"Faithfulness = <b>{gpt_ref['Faithfulness']:.4f}</b> | "
+            f"Context Recall = <b>{gpt_ref['Context_Recall']:.4f}</b> | "
+            f"Answer Correctness = <b>{gpt_ref['Answer_Correctness']:.4f}</b>. "
+            f"Evaluasi Flat untuk GPT-5.4 belum dijalankan karena API key OpenAI tidak aktif; "
+            f"berdasarkan uji keselarasan terhadap GPT-5.4, <b>gemma4_31b</b> adalah judge lokal paling akurat &amp; stabil."
+            f"</div>"
+        )
+
+    body = f"""
+<style>
+  .wf-col {{ display:flex; flex-direction:column; gap:0; margin-top:12px; }}
+  .wf-box {{
+    background:#0f172a; border:1.5px solid #334155; border-left:5px solid var(--c, #38bdf8);
+    border-radius:10px; padding:11px 14px;
+  }}
+  .wf-top {{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; }}
+  .wf-pill {{ font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--c, #38bdf8); color:#0f172a; }}
+  .wf-tag {{ font-size:11px; color:#94a3b8; font-weight:600; text-transform:uppercase; }}
+  .wf-title {{ font-size:14px; font-weight:700; color:#f8fafc; }}
+  .wf-desc {{ font-size:12.5px; color:#cbd5e1; margin-top:3px; line-height:1.45; }}
+  .wf-arr {{ text-align:center; padding:5px 0; color:#94a3b8; font-size:12px; font-weight:600; }}
+</style>
+
+<h1>Perbandingan LightRAG 2-Lapis Hirarki vs LightRAG Flat (1-Lapis)</h1>
+<p class="sub">Hasil eksperimen ablasi pada <b>6 dokumen regulasi yang sama</b>, <b>100 skenario QA yang sama</b>, <b>Gemma 4:12B + BGE-M3</b>, dan <b>prompt kontrol <code>prompt_hukum.py</code> yang identik</b>.</p>
+
+<div class="grid">
+  <div class="card"><div class="lbl">Dominasi LightRAG 2-Lapis</div><div class="val" style="color:#34d399;">{wins_total}/{cells_total} Sel</div><div class="lbl">Menang di seluruh 4 judge &times; 3 metrik</div></div>
+  <div class="card"><div class="lbl">Rata-rata Kenaikan Faithfulness</div><div class="val">{avg_df:+.4f}</div><div class="lbl">Gemma 4:31B: 0.8884 &rarr; 0.9275</div></div>
+  <div class="card"><div class="lbl">Rata-rata Kenaikan Context Recall</div><div class="val">{avg_dc:+.4f}</div><div class="lbl">Gemma 4:31B: +38.8% relatif!</div></div>
+  <div class="card"><div class="lbl">Rata-rata Kenaikan Correctness</div><div class="val">{avg_da:+.4f}</div><div class="lbl">Gemma 4:26B: +0.0384 (+7.6%)</div></div>
+</div>
+
+<h2>1. Tabel Perbandingan Skor RAGAS (4 Model Judge Lokal)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Model LLM Judge</th>
+      <th>Faithfulness</th>
+      <th>Context Recall</th>
+      <th>Answer Correctness</th>
+    </tr>
+  </thead>
+  <tbody>
+    {''.join(score_rows_html)}
+  </tbody>
+</table>
+{gpt_note}
+
+<h2>2. Workflow &amp; Perbedaan Cara Kerja: 2-Lapis Hirarki vs Flat (1-Lapis)</h2>
+<div class="split">
+  <div class="card">
+    <h2 style="margin-top:0;color:#38bdf8;">Alur LightRAG 2-Lapis Hirarki (Dengan Metadata JDIH)</h2>
+    <div class="wf-col">
+      <div class="wf-box" style="--c:#0284c7;">
+        <div class="wf-top"><span class="wf-pill">Tahap 1–2</span><span class="wf-tag">Input &amp; Ekstraksi</span></div>
+        <div class="wf-title">Metadata JDIH BPK + Ekstraksi MinerU v4</div>
+        <div class="wf-desc">Parsing status berlaku, silsilah perubahan, &amp; <code>url_sumber</code> resmi + ekstraksi teks 6 PDF regulasi.</div>
+      </div>
+      <div class="wf-arr">&darr; Bangun graf silsilah deterministik</div>
+      <div class="wf-box" style="--c:#e11d48;">
+        <div class="wf-top"><span class="wf-pill">Tahap 3–4</span><span class="wf-tag">Lapisan 1 &amp; Jangkar</span></div>
+        <div class="wf-title">Graf Lapisan 1 + Injeksi Header Jangkar VersiPasal</div>
+        <div class="wf-desc">Setiap chunk diberi jangkar eksplisit (mis. <code>Pasal 93 ayat (2) versi UU 45/2009</code>) sebelum masuk LLM.</div>
+      </div>
+      <div class="wf-arr">&darr; Indexing norma substantif (Gemma 4:12B)</div>
+      <div class="wf-box" style="--c:#6366f1;">
+        <div class="wf-top"><span class="wf-pill">Tahap 5–6</span><span class="wf-tag">Lapisan 2 &amp; Merging Opsi B</span></div>
+        <div class="wf-title">Penautan L1+L2 + Real Chunk Grounding</div>
+        <div class="wf-desc">Menautkan Tindak Pidana, Sanksi, &amp; Kewenangan ke VersiPasal Lapisan 1; kontrak <code>source_id</code> 100% sah (0% fallback WEIGHT).</div>
+      </div>
+      <div class="wf-arr">&darr; Retrieval <code>mode="mix"</code> + <code>prompt_hukum.py</code></div>
+      <div class="wf-box" style="--c:#10b981;">
+        <div class="wf-top"><span class="wf-pill">Hasil</span><span class="wf-tag">Unggul di 12/12 Metrik</span></div>
+        <div class="wf-title">Bukti Tepat Versi + Jawaban Minim Halusinasi</div>
+        <div class="wf-desc">Context Recall naik hingga <b>+38.8%</b> &amp; Faithfulness mencapai <b>0.9275–0.9404</b>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;color:#fbbf24;">Alur LightRAG Flat / 1-Lapis (Korpus Dokumen Saja)</h2>
+    <div class="wf-col">
+      <div class="wf-box" style="--c:#0284c7;">
+        <div class="wf-top"><span class="wf-pill">Tahap 1</span><span class="wf-tag">Input Mentah</span></div>
+        <div class="wf-title">6 Dokumen Chunk Mentah MinerU (Tanpa Metadata JDIH)</div>
+        <div class="wf-desc">Langsung memakai teks chunk mentah tanpa <code>metadata_regulasi.json</code> maupun status keberlakuan.</div>
+      </div>
+      <div class="wf-arr">&darr; Tanpa Lapisan 1 &amp; tanpa jangkar VersiPasal</div>
+      <div class="wf-box" style="--c:#d97706;">
+        <div class="wf-top"><span class="wf-pill">Tahap 2</span><span class="wf-tag">Indexing 1-Lapis</span></div>
+        <div class="wf-title">Indexing LightRAG Standar (Gemma 4:12B + BGE-M3)</div>
+        <div class="wf-desc">LLM mengekstrak entitas &amp; relasi secara datar tanpa struktur hierarki perubahan antar-UU.</div>
+      </div>
+      <div class="wf-arr">&darr; Tanpa penautan silsilah perubahan</div>
+      <div class="wf-box" style="--c:#ef4444;">
+        <div class="wf-top"><span class="wf-pill">Tahap 3</span><span class="wf-tag">Retrieval Datar</span></div>
+        <div class="wf-title">Retrieval <code>mode="mix"</code> + <code>prompt_hukum.py</code></div>
+        <div class="wf-desc">Pencarian lebih mudah kehilangan konteks perubahan pasal (UU 31/2004 vs UU 45/2009) &amp; relasi lintas-pasal.</div>
+      </div>
+      <div class="wf-arr">&darr; Evaluasi RAGAS 100 Skenario</div>
+      <div class="wf-box" style="--c:#f59e0b;">
+        <div class="wf-top"><span class="wf-pill">Hasil</span><span class="wf-tag">Baseline Pembanding</span></div>
+        <div class="wf-title">Skor Lebih Rendah di Seluruh Metrik</div>
+        <div class="wf-desc">Context Recall turun (<code>0.1874</code> pada Gemma 4:31B) &amp; Faithfulness lebih rendah (<code>0.8884</code>).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2>3. Perbandingan Head-to-Head per Baris (100 Skenario QA)</h2>
+<table>
+  <thead><tr><th>Model Judge</th><th>Metrik</th><th>2-Lapis Menang</th><th>Seri (Tie)</th><th>Flat Menang</th></tr></thead>
+  <tbody>{''.join(wtl_html)}</tbody>
+</table>
+"""
+    return _nav_head("Perbandingan LightRAG 2-Lapis vs Flat", "cmp", need_vis=False) + body + COMMON_FOOT
+
+
 def build_demo_lightrag_minirag_html() -> str:
     """Visualisasi demo interaktif perbandingan alur proses LightRAG 2-Lapis vs MiniRAG (flowchart HTML/CSS rapi)."""
     body = """
@@ -1344,6 +1535,7 @@ def main() -> None:
         ),
         "graf_pidana_kewenangan.html": build_pidana_kewenangan_html(nodes, edges),
         "demo_proses_lightrag_minirag.html": build_demo_lightrag_minirag_html(),
+        "perbandingan_2lapis_vs_flat.html": build_2lapis_vs_flat_html(Path(__file__).resolve().parent.parent.parent),
         "graf_eksplorasi_terfilter.html": build_filtered_explorer_html(nodes, edges),
     }
     for fname, content in pages.items():
