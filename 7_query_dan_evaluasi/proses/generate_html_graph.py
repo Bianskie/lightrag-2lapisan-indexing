@@ -354,10 +354,7 @@ COMMON_HEAD = """<!DOCTYPE html>
   <span class="brand">LightRAG 2-Lapis &amp; RAGAS Dashboard</span>
   <a href="index.html" class="{a_idx}">Beranda</a>
   <a href="ragas_context_analysis.html" class="{a_rag}">Analisis RAGAS</a>
-  <a href="graf_relasi_uu31_uu45.html" class="{a_uu}">Peraturan (Per-UU)</a>
-  <a href="graf_pidana_sanksi.html" class="{a_pidana}">Pidana &amp; Sanksi</a>
-  <a href="graf_kewenangan_lembaga.html" class="{a_wewenang}">Kewenangan &amp; Lembaga</a>
-  <a href="graf_kewajiban_larangan.html" class="{a_wajib}">Kewajiban &amp; Larangan</a>
+  <a href="graf_relasi_uu31_uu45.html" class="{a_uu}">Graf Regulasi (Per-UU)</a>
   <a href="demo_proses_lightrag_minirag.html" class="{a_demo}">Demo Proses</a>
   <a href="perbandingan_2lapis_vs_flat.html" class="{a_cmp}">2-Lapis vs Flat</a>
   <a href="graf_eksplorasi_terfilter.html" class="{a_exp}">Eksplorasi</a>
@@ -380,9 +377,6 @@ def _nav_head(title: str, active: str, need_vis: bool = False) -> str:
         a_idx="active" if active == "idx" else "",
         a_rag="active" if active == "rag" else "",
         a_uu="active" if active == "uu" else "",
-        a_pidana="active" if active in ("pidana", "pid") else "",
-        a_wewenang="active" if active == "wewenang" else "",
-        a_wajib="active" if active == "wajib" else "",
         a_demo="active" if active == "demo" else "",
         a_cmp="active" if active == "cmp" else "",
         a_exp="active" if active == "exp" else "",
@@ -497,37 +491,22 @@ def build_index_html(nodes: List[Dict], edges: List[Dict], ragas_info: Optional[
     <a class="btn" href="ragas_context_analysis.html">Buka Analisis RAGAS &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 2 — Graf Peraturan &amp; Silsilah (Per-UU)</div>
-    <p style="margin-top:6px;font-size:13px;">Dropdown interaktif untuk memilih <b>setiap UU/Permen secara terpisah</b> (UU 31/2004, UU 45/2009, Permen KP 05/2005, Permen KKP 56/2016, UU Drt 12/1951, KUHP) atau <b>Graf Gabungan Penuh</b> (on-demand).</p>
-    <a class="btn" href="graf_relasi_uu31_uu45.html">Buka Graf Peraturan &rarr;</a>
+    <div class="lbl">Modul 2 — Graf Regulasi Interaktif (Per-UU &amp; Toggle Kategori)</div>
+    <p style="margin-top:6px;font-size:13px;">Satu halaman ringan untuk memilih <b>setiap UU/Permen via dropdown</b> sekaligus <b>buka/tutup kategori</b> (Peraturan, Pasal, Tindak Pidana, Sanksi, Kewajiban, Hak/Wewenang, Pihak, Putusan) dengan <i>lazy-load</i> per regulasi.</p>
+    <a class="btn" href="graf_relasi_uu31_uu45.html">Buka Graf Regulasi &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 3 — Graf Tindak Pidana &amp; Sanksi (Per-UU)</div>
-    <p style="margin-top:6px;font-size:13px;">Halaman khusus &amp; ringan menampilkan keterhubungan <b>Pasal/VersiPasal &rarr; Tindak Pidana &rarr; Ancaman Sanksi</b> dengan dropdown filter per regulasi.</p>
-    <a class="btn" href="graf_pidana_sanksi.html">Buka Pidana &amp; Sanksi &rarr;</a>
-  </div>
-  <div class="card">
-    <div class="lbl">Modul 4 — Graf Kewenangan, Hak &amp; Lembaga (Per-UU)</div>
-    <p style="margin-top:6px;font-size:13px;">Halaman khusus &amp; ringan menampilkan keterhubungan <b>Peraturan/Pasal &rarr; Pihak/Lembaga &rarr; Kewenangan/Hak</b> dengan dropdown filter per regulasi.</p>
-    <a class="btn" href="graf_kewenangan_lembaga.html">Buka Kewenangan &amp; Lembaga &rarr;</a>
-  </div>
-  <div class="card">
-    <div class="lbl">Modul 5 — Graf Kewajiban, Larangan &amp; Pengecualian</div>
-    <p style="margin-top:6px;font-size:13px;">Halaman khusus &amp; ringan menampilkan norma <b>Kewajiban, Larangan, dan Pengecualian</b> yang terhubung ke pasal tiap UU lewat dropdown.</p>
-    <a class="btn" href="graf_kewajiban_larangan.html">Buka Kewajiban &amp; Larangan &rarr;</a>
-  </div>
-  <div class="card">
-    <div class="lbl">Modul 6 — Demo Proses LightRAG vs MiniRAG</div>
-    <p style="margin-top:6px;font-size:13px;">Flowchart rapi langkah-demi-langkah cara kerja <b>LightRAG 2-Lapis</b> vs <b>MiniRAG</b> saat menerima pertanyaan skenario hukum perikanan.</p>
+    <div class="lbl">Modul 3 — Demo Proses LightRAG vs MiniRAG</div>
+    <p style="margin-top:6px;font-size:13px;">Penjelasan ringkas, padat, dan visual cara kerja <b>LightRAG 2-Lapis</b> vs <b>MiniRAG</b> saat menjawab pertanyaan hukum.</p>
     <a class="btn" href="demo_proses_lightrag_minirag.html">Buka Demo Proses &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 7 — Perbandingan LightRAG 2-Lapis vs Flat</div>
-    <p style="margin-top:6px;font-size:13px;">Tabel skor RAGAS 4 model judge lokal (<b>2-Lapis menang 12/12 sel</b>), tabel Win/Tie/Loss 100 soal, dan <b>workflow visual</b> perbandingan arsitektur 2-Lapis vs Flat (ringan, tanpa graf berat).</p>
+    <div class="lbl">Modul 4 — Perbandingan LightRAG 2-Lapis vs Flat</div>
+    <p style="margin-top:6px;font-size:13px;">Tabel skor RAGAS 4 model judge lokal (<b>2-Lapis menang 12/12 sel</b>), tabel Win/Tie/Loss 100 soal, dan workflow visual perbandingan arsitektur.</p>
     <a class="btn" href="perbandingan_2lapis_vs_flat.html">Buka 2-Lapis vs Flat &rarr;</a>
   </div>
   <div class="card">
-    <div class="lbl">Modul 8 — Eksplorasi Graf Terfilter</div>
+    <div class="lbl">Modul 5 — Eksplorasi Graf Terfilter</div>
     <p style="margin-top:6px;font-size:13px;">Penjelajahan graf dengan <b>filter awal ringan</b> (default hanya Lapisan 1 / Top-150 node) agar browser tidak pernah macet.</p>
     <a class="btn" href="graf_eksplorasi_terfilter.html">Buka Eksplorasi &rarr;</a>
   </div>
@@ -638,143 +617,325 @@ renderRows();
     return _nav_head("Analisis Konteks RAGAS — Gemma vs GPT vs Qwen", "rag", need_vis=False) + body + COMMON_FOOT
 
 
-def build_uu31_uu45_html(nodes: List[Dict], edges: List[Dict], full_data_js: str = "graf_gabungan_data.js") -> str:
-    """Visualisasi graf relasi regulasi interaktif dengan dropdown per-UU + lazy-load graf gabungan penuh."""
-    # Ambil seluruh node Peraturan secara dinamis dari gabungan.graphml
+def export_per_uu_graph_datasets(nodes: List[Dict], edges: List[Dict], out_dir: Path) -> List[Dict[str, Any]]:
+    """
+    Memecah graf gabungan menjadi file JS kecil per-UU (lazy-load), masing-masing memuat
+    Lapisan 1 (Peraturan, Perubahan, Putusan, Pasal/VersiPasal) + norma Lapisan 2 terkait
+    (tindak_pidana, sanksi, hak, kewajiban, pihak, larangan, pengecualian, konsep) agar
+    halaman HTML tetap super ringan (< 30 KB) namun setiap kategori bisa dibuka/tutup instan!
+    """
+    node_map = {n["id"]: n for n in nodes}
+    adj: Dict[str, List[str]] = defaultdict(list)
+    for e in edges:
+        adj[e["from"]].append(e["to"])
+        adj[e["to"]].append(e["from"])
+
     reg_nodes = sorted(
         [n for n in nodes if n["group"] == "peraturan" and n.get("eli_id")],
         key=lambda x: (x["eli_id"].split("/")[0], x["eli_id"]),
     )
 
-    # Kumpulkan subgraf Lapisan 1 yang ringan (tanpa ratusan sub-ayat/angka) untuk seluruh regulasi
-    l1_nodes = [
-        n for n in nodes
-        if n["lapisan"] == "1"
-        and (
-            n["group"] in ("peraturan", "peristiwaperubahan", "putusanpengadilan", "butiramar")
-            or (n["group"] in ("pasal", "versipasal") and "/ayat/" not in n["eli_id"].lower() and "/angka/" not in n["eli_id"].lower())
-        )
-    ]
-    l1_ids = {n["id"] for n in l1_nodes}
-    l1_edges = [e for e in edges if e["from"] in l1_ids and e["to"] in l1_ids]
+    def _slug(s: str) -> str:
+        return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
 
-    # Buat peta regulasi -> daftar ID node ringan miliknya (untuk filter cepat di browser)
-    reg_options_html = [
-        '<option value="pair_uu31_45" selected>Pasangan Utama: UU 31/2004 &amp; UU 45/2009 (Default Ringan)</option>',
-        '<option value="all_peraturan">Ringkasan Semua Regulasi (Hanya Node Peraturan &amp; Perubahan)</option>',
-    ]
-    reg_meta = []
+    def _matches_reg(nd: Dict, reg_id: str, reg_label: str) -> bool:
+        eid = (nd.get("eli_id") or "").lower()
+        nm = (nd.get("full_name") or "").lower()
+        rk = reg_id.lower()
+        if eid == rk or eid.startswith(rk + "/") or ("@" + rk) in eid:
+            return True
+        if reg_label.lower() in nm:
+            return True
+        if rk == "uu/2004/31" and "uu perikanan" in nm:
+            return True
+        return False
+
+    def _collect_subgraph(reg_pairs: List[Tuple[str, str]], max_l2_per_group: int = 45) -> Dict[str, Any]:
+        # 1. Kumpulkan node Lapisan 1 utama untuk regulasi terpilih (tanpa ledakan ratusan sub-ayat)
+        core_l1 = set()
+        for n in nodes:
+            if n["lapisan"] != "1":
+                continue
+            eid_low = (n.get("eli_id") or "").lower()
+            if not any(_matches_reg(n, rid, rlbl) for rid, rlbl in reg_pairs):
+                continue
+            if n["group"] in ("peraturan", "peristiwaperubahan", "putusanpengadilan", "butiramar") or (
+                n["group"] in ("pasal", "versipasal") and "/ayat/" not in eid_low and "/angka/" not in eid_low
+            ):
+                core_l1.add(n["id"])
+
+        # Sertakan juga semua node L1 (termasuk sub-ayat) hanya sebagai jembatan 1-hop mencari norma L2
+        bridge_l1 = set(core_l1)
+        for n in nodes:
+            if n["lapisan"] == "1" and any(_matches_reg(n, rid, rlbl) for rid, rlbl in reg_pairs):
+                bridge_l1.add(n["id"])
+
+        # 2. Kumpulkan norma Lapisan 2 yang bertetangga langsung dengan bridge_l1 (dibatasi per kategori agar tetap ringan)
+        l2_by_group: Dict[str, List[str]] = defaultdict(list)
+        seen_l2 = set()
+        for b_id in bridge_l1:
+            for nb in adj.get(b_id, []):
+                if nb in seen_l2 or nb not in node_map:
+                    continue
+                nd = node_map[nb]
+                if nd["lapisan"] == "2":
+                    seen_l2.add(nb)
+                    l2_by_group[nd["group"]].append(nb)
+
+        keep_ids = set(core_l1)
+        # Tambahkan tetangga L1 tingkat Peraturan/PeristiwaPerubahan/Putusan agar silsilah antar-UU tetap terlihat
+        for c_id in list(core_l1):
+            for nb in adj.get(c_id, []):
+                nd = node_map.get(nb)
+                if nd and nd["group"] in ("peraturan", "peristiwaperubahan", "putusanpengadilan", "butiramar"):
+                    keep_ids.add(nb)
+
+        for grp, cand_ids in l2_by_group.items():
+            cand_ids.sort(key=lambda x: len(adj.get(x, [])), reverse=True)
+            for cid in cand_ids[:max_l2_per_group]:
+                keep_ids.add(cid)
+                # Pastikan minimal 1 jangkar L1 penghubungnya ikut agar node L2 tidak mengambang
+                for nb in adj.get(cid, []):
+                    if nb in bridge_l1:
+                        keep_ids.add(nb)
+                        break
+
+        sub_nodes = [node_map[i] for i in keep_ids if i in node_map]
+        sub_edges = [e for e in edges if e["from"] in keep_ids and e["to"] in keep_ids]
+        return {"nodes": sub_nodes, "edges": sub_edges}
+
+    datasets_meta: List[Dict[str, Any]] = []
+
+    def _write_ds(key: str, label: str, payload: Dict[str, Any], is_default: bool = False) -> None:
+        fname = f"data_{key}.js"
+        fpath = out_dir / fname
+        js_txt = f"window.GRAPH_DATASETS = window.GRAPH_DATASETS || {{}}; window.GRAPH_DATASETS[{json.dumps(key)}] = {json.dumps(payload, ensure_ascii=False)};\n"
+        fpath.write_text(js_txt, encoding="utf-8")
+        datasets_meta.append(
+            {
+                "key": key,
+                "label": label,
+                "file": fname,
+                "n_nodes": len(payload["nodes"]),
+                "n_edges": len(payload["edges"]),
+                "default": is_default,
+            }
+        )
+
+    # 1. Default ringan: Pasangan UU 31/2004 & UU 45/2009
+    _write_ds(
+        "pair_uu31_45",
+        "Pasangan Utama: UU 31/2004 & UU 45/2009 (Default Ringan)",
+        _collect_subgraph([("uu/2004/31", "UU Nomor 31 Tahun 2004"), ("uu/2009/45", "UU Nomor 45 Tahun 2009")], max_l2_per_group=45),
+        is_default=True,
+    )
+
+    # 2. Ringkasan semua peraturan (hanya node Peraturan, PeristiwaPerubahan, PutusanPengadilan, ButirAmar)
+    ov_ids = {n["id"] for n in nodes if n["group"] in ("peraturan", "peristiwaperubahan", "putusanpengadilan", "butiramar")}
+    _write_ds(
+        "all_peraturan",
+        "Ringkasan Semua Regulasi (Peraturan, Perubahan & Putusan MK)",
+        {
+            "nodes": [n for n in nodes if n["id"] in ov_ids],
+            "edges": [e for e in edges if e["from"] in ov_ids and e["to"] in ov_ids],
+        },
+    )
+
+    # 3. Satu dataset kecil per masing-masing UU/Permen di korpus
     for rn in reg_nodes:
-        eid = rn["eli_id"]
-        label = rn["full_name"]
-        reg_options_html.append(f'<option value="reg:{html.escape(eid)}">{html.escape(label)} ({html.escape(eid)})</option>')
-        reg_meta.append({"id": eid, "label": label})
-    reg_options_html.append(
+        rid = rn["eli_id"]
+        rlbl = rn["full_name"]
+        key = "reg_" + _slug(rid)
+        _write_ds(key, f"{rlbl} ({rid})", _collect_subgraph([(rid, rlbl)], max_l2_per_group=55))
+
+    return datasets_meta
+
+
+def build_uu31_uu45_html(
+    datasets_meta: List[Dict[str, Any]],
+    full_data_js: str = "graf_gabungan_data.js",
+) -> str:
+    """Satu halaman graf interaktif super ringan: pilih UU via dropdown + buka/tutup kategori lewat tombol legend."""
+    options_html = []
+    for ds in datasets_meta:
+        sel = " selected" if ds.get("default") else ""
+        options_html.append(
+            f'<option value="{html.escape(ds["key"])}"{sel}>{html.escape(ds["label"])} [{ds["n_nodes"]} node]</option>'
+        )
+    options_html.append(
         '<option value="full_merged">Semua Regulasi — Graf Gabungan Penuh (Lapisan 1 + 2, Muat On-Demand)</option>'
     )
 
-    legend_items = []
-    for g, col in [
-        ("peraturan", "#e11d48"),
-        ("peristiwaperubahan", "#f43f5e"),
-        ("pasal", "#0284c7"),
-        ("versipasal", "#2563eb"),
-        ("putusanpengadilan", "#8b5cf6"),
-        ("tindak_pidana", "#b91c1c"),
-        ("sanksi", "#dc2626"),
-        ("hak", "#0891b2"),
-    ]:
-        legend_items.append(
-            f'<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#cbd5e1;">'
-            f'<span style="width:11px;height:11px;border-radius:3px;background:{col};display:inline-block;"></span>{g}</span>'
-        )
+    categories = [
+        ("peraturan", "Peraturan", "#e11d48", 1),
+        ("peristiwaperubahan", "Perubahan", "#f43f5e", 1),
+        ("putusanpengadilan", "Putusan", "#8b5cf6", 1),
+        ("butiramar", "Amar Putusan", "#a855f7", 1),
+        ("pasal", "Pasal", "#0284c7", 1),
+        ("versipasal", "Versi Pasal", "#2563eb", 1),
+        ("tindak_pidana", "Tindak Pidana", "#b91c1c", 2),
+        ("sanksi", "Sanksi", "#dc2626", 2),
+        ("kewajiban", "Kewajiban", "#d97706", 2),
+        ("larangan", "Larangan", "#ea580c", 2),
+        ("hak", "Hak / Wewenang", "#0891b2", 2),
+        ("pihak", "Pihak / Lembaga", "#059669", 2),
+        ("pengecualian", "Pengecualian", "#ca8a04", 2),
+        ("konsep", "Konsep", "#64748b", 2),
+    ]
 
     body = f"""
-<h1>Graf Relasi Regulasi Per-UU &amp; Graf Gabungan</h1>
-<p class="sub">Pilih satu peraturan spesifik lewat dropdown untuk melihat relasi grafnya secara terpisah dan ringan, atau pilih <b>Graf Gabungan Penuh</b> (tidak dijadikan default agar halaman tetap cepat dibuka).</p>
+<style>
+  .cat-bar {{
+    display:flex; gap:7px; flex-wrap:wrap; align-items:center;
+    margin-bottom:10px; padding:10px 12px;
+    background:#1e293b; border:1px solid #334155; border-radius:10px;
+  }}
+  .cat-chip {{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 10px; border-radius:999px; font-size:12px; font-weight:600;
+    cursor:pointer; user-select:none; border:1.5px solid #475569;
+    background:#0f172a; color:#f1f5f9; transition:all .15s ease;
+  }}
+  .cat-chip:hover {{ border-color:#38bdf8; }}
+  .cat-chip.off {{ opacity:0.35; text-decoration:line-through; background:#0b1220; border-color:#1e293b; }}
+  .cat-dot {{ width:10px; height:10px; border-radius:3px; display:inline-block; flex-shrink:0; }}
+  .cat-cnt {{ font-size:11px; color:#94a3b8; font-weight:500; }}
+  .preset-bar {{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }}
+  .preset-btn {{
+    background:#1e293b; color:#e2e8f0; border:1px solid #475569;
+    padding:5px 10px; border-radius:7px; font-size:12px; font-weight:600; cursor:pointer;
+  }}
+  .preset-btn:hover {{ background:#334155; border-color:#38bdf8; color:#38bdf8; }}
+</style>
+
+<h1>Graf Regulasi Interaktif (Per-UU &amp; Filter Kategori Buka/Tutup)</h1>
+<p class="sub">Pilih regulasi melalui dropdown (dimuat <i>on-demand</i> agar tetap ringan), lalu <b>klik kategori di bawah</b> untuk membuka atau menutup <i>Peraturan, Pasal, Tindak Pidana, Sanksi, Kewajiban, Hak/Wewenang, Pihak/Lembaga, Putusan</i> sesuai kebutuhan.</p>
 
 <div class="toolbar" style="align-items:center;justify-content:space-between;flex-wrap:wrap;">
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
     <label for="uuSelect" style="font-size:13px;font-weight:600;color:#cbd5e1;">Pilih Regulasi:</label>
-    <select id="uuSelect" style="min-width:340px;">
-      {''.join(reg_options_html)}
+    <select id="uuSelect" style="min-width:360px;">
+      {''.join(options_html)}
     </select>
-    <input type="text" id="nodeSearch" placeholder="Cari pasal / entitas..." style="min-width:200px;" />
+    <input type="text" id="nodeSearch" placeholder="Cari pasal / pidana / lembaga..." style="min-width:210px;" />
     <button onclick="resetView()">Reset Zoom</button>
   </div>
   <div id="graphStats" class="badge b-info">Memuat...</div>
 </div>
 
-<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;padding:8px 12px;background:#1e293b;border:1px solid #334155;border-radius:8px;">
-  {''.join(legend_items)}
+<div class="preset-bar">
+  <span style="font-size:12px;color:#94a3b8;font-weight:600;">Preset Cepat:</span>
+  <button class="preset-btn" onclick="setPreset('all')">Buka Semua</button>
+  <button class="preset-btn" onclick="setPreset('none')">Tutup Semua</button>
+  <button class="preset-btn" onclick="setPreset('l1')">Hanya Lapisan 1 (Struktur UU)</button>
+  <button class="preset-btn" onclick="setPreset('pidana')">Pidana &amp; Sanksi</button>
+  <button class="preset-btn" onclick="setPreset('wewenang')">Hak, Wewenang &amp; Lembaga</button>
+  <button class="preset-btn" onclick="setPreset('wajib')">Kewajiban, Larangan &amp; Pengecualian</button>
 </div>
 
+<div id="catBar" class="cat-bar"></div>
+
 <div id="fullWarn" style="display:none;margin-bottom:10px;padding:10px 14px;background:#3b2f13;border:1px solid #92400e;border-radius:8px;color:#fde68a;font-size:13px;">
-  <b>Mode Graf Gabungan Penuh:</b> Memuat seluruh node Lapisan 1 + Lapisan 2 secara <i>on-demand</i>. Navigasi mungkin sedikit lebih berat dibanding tampilan per-UU.
+  <b>Mode Graf Gabungan Penuh:</b> Memuat seluruh 7.687 node (Lapisan 1 + 2) secara <i>on-demand</i>. Gunakan tombol kategori di atas untuk menutup kategori yang tidak diperlukan agar lebih ringan.
 </div>
 
 <div class="net-box" id="network"></div>
-<div class="detail-box" id="detail">Klik salah satu node pada graf untuk melihat detail informasi, status, ELI ID, dan URL sumber resmi.</div>
+<div class="detail-box" id="detail">Klik salah satu node pada graf untuk melihat teks lengkap, kategori, ELI ID, status, dan URL sumber resmi.</div>
 
 <script>
-const L1_NODES = {json.dumps(l1_nodes, ensure_ascii=False)};
-const L1_EDGES = {json.dumps(l1_edges, ensure_ascii=False)};
-const REG_META = {json.dumps(reg_meta, ensure_ascii=False)};
+const DATASETS_META = {json.dumps(datasets_meta, ensure_ascii=False)};
 const FULL_DATA_JS = {json.dumps(full_data_js)};
+const CATEGORIES = {json.dumps(categories, ensure_ascii=False)};
 
+window.GRAPH_DATASETS = window.GRAPH_DATASETS || {{}};
+let rawDataset = {{ nodes: [], edges: [] }};
+let visibleNodes = [];
 let network = null;
-let currentNodes = [];
-let currentEdges = [];
-let fullLoaded = false;
+let currentKey = 'pair_uu31_45';
 
-function matchReg(node, eliKey) {{
-  const eid = (node.eli_id || '').toLowerCase();
-  const nm = (node.full_name || '').toLowerCase();
-  const k = eliKey.toLowerCase();
-  if (eid === k || eid.startsWith(k + '/') || eid.includes('@' + k)) return true;
-  const meta = REG_META.find(r => r.id.toLowerCase() === k);
-  if (meta) {{
-    const lbl = meta.label.toLowerCase();
-    if (nm === lbl || nm.includes(lbl)) return true;
-  }}
-  if (k === 'uu/2004/31' && nm.includes('uu perikanan')) return true;
-  return false;
+// Default: buka semua kategori utama (kecuali 'konsep' yg sangat padat agar tampilan awal bersih & ringan)
+const enabledCats = new Set(CATEGORIES.map(c => c[0]).filter(k => k !== 'konsep'));
+
+function normGroup(g) {{
+  if (g === 'tindakan_pidana') return 'tindak_pidana';
+  return g;
 }}
 
-function renderGraph(nodesArr, edgesArr, isFull = false) {{
-  currentNodes = nodesArr;
-  currentEdges = edgesArr;
-  const stats = document.getElementById('graphStats');
-  stats.textContent = `${{nodesArr.length.toLocaleString()}} node | ${{edgesArr.length.toLocaleString()}} relasi`;
+function renderCategoryBar() {{
+  const counts = {{}};
+  rawDataset.nodes.forEach(n => {{
+    const g = normGroup(n.group);
+    counts[g] = (counts[g] || 0) + 1;
+  }});
+  const bar = document.getElementById('catBar');
+  bar.innerHTML = CATEGORIES.map(([key, label, color, layer]) => {{
+    const cnt = counts[key] || 0;
+    const isOn = enabledCats.has(key);
+    return `<div class="cat-chip ${{isOn ? '' : 'off'}}" onclick="toggleCat('${{key}}')" title="Klik untuk ${{isOn ? 'menutup' : 'membuka'}} kategori ${{label}} (Lapisan ${{layer}})">`
+         + `<span class="cat-dot" style="background:${{color}};"></span>`
+         + `<span>${{label}}</span>`
+         + `<span class="cat-cnt">(${{cnt}})</span>`
+         + `</div>`;
+  }}).join('');
+}}
+
+function toggleCat(key) {{
+  if (enabledCats.has(key)) enabledCats.delete(key);
+  else enabledCats.add(key);
+  renderCategoryBar();
+  drawFiltered();
+}}
+
+function setPreset(mode) {{
+  enabledCats.clear();
+  if (mode === 'all') {{
+    CATEGORIES.forEach(c => enabledCats.add(c[0]));
+  }} else if (mode === 'l1') {{
+    CATEGORIES.filter(c => c[3] === 1).forEach(c => enabledCats.add(c[0]));
+  }} else if (mode === 'pidana') {{
+    ['peraturan', 'pasal', 'versipasal', 'tindak_pidana', 'sanksi'].forEach(k => enabledCats.add(k));
+  }} else if (mode === 'wewenang') {{
+    ['peraturan', 'pasal', 'versipasal', 'hak', 'pihak'].forEach(k => enabledCats.add(k));
+  }} else if (mode === 'wajib') {{
+    ['peraturan', 'pasal', 'versipasal', 'kewajiban', 'larangan', 'pengecualian'].forEach(k => enabledCats.add(k));
+  }}
+  renderCategoryBar();
+  drawFiltered();
+}}
+
+function drawFiltered() {{
+  const isFull = currentKey === 'full_merged';
+  const filteredNodes = rawDataset.nodes.filter(n => enabledCats.has(normGroup(n.group)));
+  const keepIds = new Set(filteredNodes.map(n => n.id));
+  const filteredEdges = rawDataset.edges.filter(e => keepIds.has(e.from) && keepIds.has(e.to));
+  visibleNodes = filteredNodes;
+
+  document.getElementById('graphStats').textContent =
+    `${{filteredNodes.length.toLocaleString()}} / ${{rawDataset.nodes.length.toLocaleString()}} node | ${{filteredEdges.length.toLocaleString()}} relasi`;
 
   const container = document.getElementById('network');
-  if (network) {{
-    network.destroy();
-    network = null;
-  }}
+  if (network) {{ network.destroy(); network = null; }}
 
-  const data = {{
-    nodes: new vis.DataSet(nodesArr),
-    edges: new vis.DataSet(edgesArr),
-  }};
-  const options = {{
-    physics: isFull
-      ? {{ enabled: true, solver: 'forceAtlas2Based', stabilization: {{ iterations: 80, fit: true }} }}
-      : {{ enabled: true, solver: 'forceAtlas2Based', forceAtlas2Based: {{ gravitationalConstant: -60, springLength: 130 }}, stabilization: {{ iterations: 120, fit: true }} }},
-    interaction: {{ hover: true, navigationButtons: true, keyboard: true }},
-    edges: {{ arrows: 'to', smooth: {{ type: 'continuous' }}, font: {{ size: 10, color: '#94a3b8', strokeWidth: 0 }} }},
-    nodes: {{ font: {{ color: '#f8fafc', size: 12 }}, borderWidth: 1.5 }},
-  }};
-  network = new vis.Network(container, data, options);
+  network = new vis.Network(
+    container,
+    {{ nodes: new vis.DataSet(filteredNodes), edges: new vis.DataSet(filteredEdges) }},
+    {{
+      physics: isFull && filteredNodes.length > 500
+        ? {{ enabled: true, solver: 'forceAtlas2Based', stabilization: {{ iterations: 70, fit: true }} }}
+        : {{ enabled: true, solver: 'forceAtlas2Based', forceAtlas2Based: {{ gravitationalConstant: -55, springLength: 130 }}, stabilization: {{ iterations: 110, fit: true }} }},
+      interaction: {{ hover: true, navigationButtons: true, keyboard: true }},
+      edges: {{ arrows: 'to', smooth: {{ type: 'continuous' }}, font: {{ size: 10, color: '#94a3b8', strokeWidth: 0 }} }},
+      nodes: {{ font: {{ color: '#f8fafc', size: 11 }}, borderWidth: 1.5 }},
+    }}
+  );
   network.on('click', params => {{
     if (!params.nodes.length) return;
-    const nd = nodesArr.find(x => x.id === params.nodes[0]);
+    const nd = visibleNodes.find(x => x.id === params.nodes[0]);
     if (!nd) return;
-    const box = document.getElementById('detail');
-    box.innerHTML = `
+    document.getElementById('detail').innerHTML = `
       <div style="font-size:15px;font-weight:700;color:#38bdf8;margin-bottom:6px;">${{nd.full_name || nd.label}}</div>
       <div style="font-size:12px;color:#94a3b8;margin-bottom:6px;">
-        Tipe: <span class="badge b-info">${{nd.group}}</span>
+        Kategori: <span class="badge b-info">${{nd.group}}</span>
         &nbsp;|&nbsp; Lapisan: <span class="badge b-ok">${{nd.lapisan}}</span>
         ${{nd.eli_id ? `&nbsp;|&nbsp; ELI ID: <code>${{nd.eli_id}}</code>` : ''}}
       </div>
@@ -783,76 +944,64 @@ function renderGraph(nodesArr, edgesArr, isFull = false) {{
   }});
 }}
 
+function loadScriptOnce(src, onReady) {{
+  const s = document.createElement('script');
+  s.src = src;
+  s.onload = onReady;
+  s.onerror = () => {{ document.getElementById('graphStats').textContent = 'Gagal memuat ' + src; }};
+  document.body.appendChild(s);
+}}
+
 function applySelection() {{
-  const val = document.getElementById('uuSelect').value;
-  const warn = document.getElementById('fullWarn');
-  warn.style.display = val === 'full_merged' ? 'block' : 'none';
+  currentKey = document.getElementById('uuSelect').value;
+  document.getElementById('fullWarn').style.display = currentKey === 'full_merged' ? 'block' : 'none';
+  document.getElementById('graphStats').textContent = 'Memuat data regulasi...';
 
-  if (val === 'pair_uu31_45') {{
-    const keep = new Set();
-    L1_NODES.forEach(n => {{
-      if (matchReg(n, 'uu/2004/31') || matchReg(n, 'uu/2009/45')) keep.add(n.id);
-    }});
-    const ns = L1_NODES.filter(n => keep.has(n.id)).slice(0, 240);
-    const ids = new Set(ns.map(n => n.id));
-    renderGraph(ns, L1_EDGES.filter(e => ids.has(e.from) && ids.has(e.to)));
-  }} else if (val === 'all_peraturan') {{
-    const ns = L1_NODES.filter(n => n.group === 'peraturan' || n.group === 'peristiwaperubahan' || n.group === 'putusanpengadilan');
-    const ids = new Set(ns.map(n => n.id));
-    renderGraph(ns, L1_EDGES.filter(e => ids.has(e.from) && ids.has(e.to)));
-  }} else if (val.startsWith('reg:')) {{
-    const regKey = val.slice(4);
-    const coreIds = new Set();
-    L1_NODES.forEach(n => {{
-      if (matchReg(n, regKey)) coreIds.add(n.id);
-    }});
-    // Sertakan tetangga langsung tingkat Peraturan / PeristiwaPerubahan agar relasi antar-UU tetap terlihat
-    const neighborIds = new Set(coreIds);
-    L1_EDGES.forEach(e => {{
-      if (coreIds.has(e.from)) neighborIds.add(e.to);
-      if (coreIds.has(e.to)) neighborIds.add(e.from);
-    }});
-    const ns = L1_NODES.filter(n => neighborIds.has(n.id)).slice(0, 280);
-    const ids = new Set(ns.map(n => n.id));
-    renderGraph(ns, L1_EDGES.filter(e => ids.has(e.from) && ids.has(e.to)));
-  }} else if (val === 'full_merged') {{
-    document.getElementById('graphStats').textContent = 'Memuat graf gabungan penuh...';
-    if (fullLoaded && window.FULL_GRAPH_DATA) {{
-      renderGraph(window.FULL_GRAPH_DATA.nodes, window.FULL_GRAPH_DATA.edges, true);
-      return;
+  if (currentKey === 'full_merged') {{
+    if (window.FULL_GRAPH_DATA) {{
+      rawDataset = window.FULL_GRAPH_DATA;
+      renderCategoryBar();
+      drawFiltered();
+    }} else {{
+      loadScriptOnce(FULL_DATA_JS, () => {{
+        rawDataset = window.FULL_GRAPH_DATA;
+        renderCategoryBar();
+        drawFiltered();
+      }});
     }}
-    const s = document.createElement('script');
-    s.src = FULL_DATA_JS;
-    s.onload = () => {{
-      fullLoaded = true;
-      renderGraph(window.FULL_GRAPH_DATA.nodes, window.FULL_GRAPH_DATA.edges, true);
-    }};
-    s.onerror = () => {{
-      document.getElementById('graphStats').textContent = 'Gagal memuat file graf_gabungan_data.js';
-    }};
-    document.body.appendChild(s);
+    return;
   }}
+
+  if (window.GRAPH_DATASETS[currentKey]) {{
+    rawDataset = window.GRAPH_DATASETS[currentKey];
+    renderCategoryBar();
+    drawFiltered();
+    return;
+  }}
+
+  const meta = DATASETS_META.find(d => d.key === currentKey);
+  if (!meta) return;
+  loadScriptOnce(meta.file, () => {{
+    rawDataset = window.GRAPH_DATASETS[currentKey] || {{ nodes: [], edges: [] }};
+    renderCategoryBar();
+    drawFiltered();
+  }});
 }}
 
-function resetView() {{
-  if (network) network.fit({{ animation: true }});
-}}
+function resetView() {{ if (network) network.fit({{ animation: true }}); }}
 
 document.getElementById('uuSelect').addEventListener('change', applySelection);
 document.getElementById('nodeSearch').addEventListener('input', e => {{
   const q = e.target.value.trim().toLowerCase();
   if (!network || !q) return;
-  const hit = currentNodes.find(n => (n.full_name || '').toLowerCase().includes(q) || (n.eli_id || '').toLowerCase().includes(q));
-  if (hit) {{
-    network.selectNodes([hit.id]);
-    network.focus(hit.id, {{ scale: 1.2, animation: true }});
-  }}
+  const hit = visibleNodes.find(n => (n.full_name || '').toLowerCase().includes(q) || (n.eli_id || '').toLowerCase().includes(q));
+  if (hit) {{ network.selectNodes([hit.id]); network.focus(hit.id, {{ scale: 1.2, animation: true }}); }}
 }});
 
 applySelection();
 </script>
 """
-    return _nav_head("Graf Relasi Regulasi (Per-UU & Gabungan)", "uu", need_vis=True) + body + COMMON_FOOT
+    return _nav_head("Graf Regulasi Interaktif (Per-UU & Toggle Kategori)", "uu", need_vis=True) + body + COMMON_FOOT
 
 
 def build_thematic_per_uu_html(
@@ -1258,157 +1407,125 @@ def build_2lapis_vs_flat_html(root_dir: Path) -> str:
 
 
 def build_demo_lightrag_minirag_html() -> str:
-    """Visualisasi demo interaktif perbandingan alur proses LightRAG 2-Lapis vs MiniRAG (flowchart HTML/CSS rapi)."""
+    """Visualisasi ringkas, formal, dan padat perbandingan alur proses LightRAG 2-Lapis vs MiniRAG."""
     body = """
 <style>
-  .flow-col { display:flex; flex-direction:column; align-items:stretch; gap:0; margin-top:14px; }
+  .flow-col { display:flex; flex-direction:column; align-items:stretch; gap:0; margin-top:12px; }
   .flow-step {
-    position:relative;
     background:#0f172a;
     border:1.5px solid #334155;
     border-left:5px solid var(--accent, #38bdf8);
     border-radius:10px;
-    padding:12px 15px;
-    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+    padding:11px 14px;
+    transition:transform .15s ease, border-color .15s ease;
   }
-  .flow-step:hover { transform:translateY(-2px); background:#172236; border-color:var(--accent, #38bdf8); }
-  .flow-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px; }
+  .flow-step:hover { transform:translateY(-2px); border-color:var(--accent, #38bdf8); }
+  .flow-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; }
   .flow-num {
-    display:inline-flex; align-items:center; justify-content:center;
-    font-size:11px; font-weight:700; letter-spacing:.03em;
-    padding:2px 8px; border-radius:999px;
-    background:var(--accent, #38bdf8); color:#0f172a;
-    white-space:nowrap;
+    font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px;
+    background:var(--accent, #38bdf8); color:#0f172a; white-space:nowrap;
   }
   .flow-tag { font-size:11px; color:#94a3b8; font-weight:600; text-transform:uppercase; }
   .flow-title { font-size:14px; font-weight:700; color:#f8fafc; line-height:1.35; }
-  .flow-desc { font-size:12.5px; color:#cbd5e1; margin-top:4px; line-height:1.45; }
-  .flow-arrow {
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    padding:6px 0; color:#64748b; font-size:12px; font-weight:600;
-  }
-  .flow-arrow span.arr { font-size:18px; line-height:1; color:#94a3b8; }
+  .flow-desc { font-size:12.5px; color:#cbd5e1; margin-top:3px; line-height:1.45; }
+  .flow-arrow { text-align:center; padding:5px 0; color:#94a3b8; font-size:12px; font-weight:600; }
   .flow-split { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   @media (max-width:600px) { .flow-split { grid-template-columns:1fr; } }
-  .flow-branch-note { text-align:center; font-size:11.5px; color:#94a3b8; padding:4px 0 2px; }
 </style>
 
-<h1>Demo Proses Interaktif: LightRAG 2-Lapis vs MiniRAG</h1>
-<p class="sub">Simulasi visual alur kerja ketika sistem menerima pertanyaan skenario: <i>"Kalau saya nakhoda kapal asing dan beroperasi di ZEEI tanpa SIPI, dari pasal mana saja saya bisa dikenai pidana?"</i></p>
+<h1>Alur Kerja: LightRAG 2-Lapis vs MiniRAG</h1>
+<p class="sub">Ringkasan proses pencarian hingga penyusunan jawaban saat sistem menerima pertanyaan hukum (contoh: <i>sanksi pidana bagi kapal asing yang beroperasi di ZEEI tanpa SIPI</i>).</p>
 
 <div class="split">
   <div class="card">
-    <h2 style="margin-top:0;color:#38bdf8;">Alur LightRAG 2-Lapis Hirarki (Gemma 4:12B + BGE-M3)</h2>
+    <h2 style="margin-top:0;color:#38bdf8;">LightRAG 2-Lapis (Berbasis Hierarki Regulasi)</h2>
     <div class="flow-col">
       <div class="flow-step" style="--accent:#0284c7;">
-        <div class="flow-head"><span class="flow-num">Langkah 1</span><span class="flow-tag">Input</span></div>
-        <div class="flow-title">Pertanyaan Skenario + Latar Belakang</div>
-        <div class="flow-desc">Menggabungkan <i>Background Scenario</i> &amp; <i>Question</i> (kapal asing di ZEEI tanpa SIPI).</div>
+        <div class="flow-head"><span class="flow-num">1</span><span class="flow-tag">Masukan</span></div>
+        <div class="flow-title">Pertanyaan &amp; Skenario Kasus</div>
+        <div class="flow-desc">Sistem membaca kronologi kasus dan inti pertanyaan secara utuh.</div>
       </div>
-
-      <div class="flow-arrow"><span class="arr">&darr;</span><span>Ekstraksi kata kunci ganda</span></div>
-
+      <div class="flow-arrow">&darr;</div>
       <div class="flow-step" style="--accent:#6366f1;">
-        <div class="flow-head"><span class="flow-num">Langkah 2</span><span class="flow-tag">Keyword &amp; Embedding</span></div>
-        <div class="flow-title">Keyword Local + Global &amp; Vektor BGE-M3</div>
-        <div class="flow-desc">Memisahkan entitas spesifik (<i>SIPI, ZEEI, nakhoda</i>) dan tema hukum (<i>sanksi pidana perikanan</i>).</div>
+        <div class="flow-head"><span class="flow-num">2</span><span class="flow-tag">Analisis Kata Kunci</span></div>
+        <div class="flow-title">Pemisahan Istilah Khusus &amp; Tema Hukum</div>
+        <div class="flow-desc">Mengenali objek kasus (<i>kapal asing, ZEEI, SIPI</i>) sekaligus topik hukumnya (<i>sanksi pidana</i>).</div>
       </div>
-
-      <div class="flow-arrow"><span class="arr">&darr;</span><span>Mode <code>mix</code> (Graf 2-Lapis + Vektor Chunk)</span></div>
-
+      <div class="flow-arrow">&darr;</div>
       <div class="flow-split">
         <div class="flow-step" style="--accent:#e11d48;">
           <div class="flow-head"><span class="flow-num">3a</span><span class="flow-tag">Lapisan 1</span></div>
-          <div class="flow-title">Silsilah &amp; Versi Regulasi</div>
-          <div class="flow-desc">Mengunci <b>UU 31/2004 &rarr; UU 45/2009</b> &amp; <b>Pasal 93 ayat (2)</b> versi terbaru beserta <code>url_sumber</code> resmi.</div>
+          <div class="flow-title">Pengecekan Status &amp; Versi UU</div>
+          <div class="flow-desc">Memastikan pasal yang dipakai adalah versi terbaru yang masih berlaku (<b>UU 45/2009</b>).</div>
         </div>
         <div class="flow-step" style="--accent:#059669;">
-          <div class="flow-head"><span class="flow-num">3b</span><span class="flow-tag">Vektor Chunk</span></div>
-          <div class="flow-title">Pemilihan Chunk Asli</div>
-          <div class="flow-desc">Memilih chunk pasal relevan lewat <i>vector similarity</i> (0% fallback WEIGHT).</div>
+          <div class="flow-head"><span class="flow-num">3b</span><span class="flow-tag">Teks Pasal</span></div>
+          <div class="flow-title">Pengambilan Kutipan Resmi</div>
+          <div class="flow-desc">Mengambil potongan teks pasal paling relevan secara langsung dan terukur.</div>
         </div>
       </div>
-
-      <div class="flow-arrow"><span class="arr">&darr;</span><span>Penautan ke norma substantif</span></div>
-
+      <div class="flow-arrow">&darr;</div>
       <div class="flow-step" style="--accent:#dc2626;">
-        <div class="flow-head"><span class="flow-num">Langkah 4</span><span class="flow-tag">Lapisan 2</span></div>
-        <div class="flow-title">Tindak Pidana &amp; Ancaman Sanksi</div>
-        <div class="flow-desc">Menarik relasi kausal: <i>merumuskan pidana</i> (tanpa SIPI di ZEEI) &rarr; <i>mengancamkan sanksi</i> (penjara maks. 6 tahun / denda maks. Rp20 Miliar).</div>
+        <div class="flow-head"><span class="flow-num">4</span><span class="flow-tag">Lapisan 2</span></div>
+        <div class="flow-title">Penelusuran Pidana &amp; Sanksi</div>
+        <div class="flow-desc">Menghubungkan pelanggaran dengan pasal larangan dan ancaman hukumannya.</div>
       </div>
-
-      <div class="flow-arrow"><span class="arr">&darr;</span><span>Konteks padat &le; 7.000 token + <code>prompt_hukum.py</code></span></div>
-
+      <div class="flow-arrow">&darr;</div>
       <div class="flow-step" style="--accent:#10b981;">
-        <div class="flow-head"><span class="flow-num">Langkah 5</span><span class="flow-tag">Output Final</span></div>
-        <div class="flow-title">Jawaban Yuridis Terstruktur (4 Bagian)</div>
-        <div class="flow-desc"><b>Pasal 93 ayat (2) jo. Pasal 27 ayat (2) UU Nomor 45 Tahun 2009</b> lengkap dengan analisis, sanksi presisi, dan dasar hukum resmi.</div>
+        <div class="flow-head"><span class="flow-num">5</span><span class="flow-tag">Jawaban</span></div>
+        <div class="flow-title">Jawaban Hukum Terstruktur &amp; Akurat</div>
+        <div class="flow-desc">Menyajikan ringkasan, analisis norma, sanksi, dan dasar hukum resmi berbasis bukti.</div>
       </div>
     </div>
-    <p style="margin-top:12px;font-size:13px;color:#cbd5e1;">
-      <b>Keunggulan:</b> Konteks tetap fokus &amp; ringan (<b>&le; 7.000 token</b>), versi pasal selalu mutakhir (<i>Lex Posterior</i>), dan tingkat kesetiaan bukti (<i>Faithfulness</i>) mencapai <b>0.90–0.94</b>.
-    </p>
   </div>
 
   <div class="card">
-    <h2 style="margin-top:0;color:#fbbf24;">Alur MiniRAG Baseline (1-Lapis / Federated)</h2>
+    <h2 style="margin-top:0;color:#fbbf24;">MiniRAG (Pembanding 1-Lapis Datar)</h2>
     <div class="flow-col">
       <div class="flow-step" style="--accent:#0284c7;">
-        <div class="flow-head"><span class="flow-num">Langkah 1</span><span class="flow-tag">Input</span></div>
-        <div class="flow-title">Pertanyaan Skenario</div>
-        <div class="flow-desc">Menerima pertanyaan skenario yang sama tentang kapal asing di ZEEI tanpa SIPI.</div>
+        <div class="flow-head"><span class="flow-num">1</span><span class="flow-tag">Masukan</span></div>
+        <div class="flow-title">Pertanyaan &amp; Skenario Kasus</div>
+        <div class="flow-desc">Menerima pertanyaan hukum yang sama.</div>
       </div>
-
-      <div class="flow-arrow"><span class="arr">&darr;</span><span>Ekstraksi keyword tunggal</span></div>
-
+      <div class="flow-arrow">&darr;</div>
       <div class="flow-step" style="--accent:#64748b;">
-        <div class="flow-head"><span class="flow-num">Langkah 2</span><span class="flow-tag">Query2Kwd</span></div>
-        <div class="flow-title">Entity Pool Datar (Flat)</div>
-        <div class="flow-desc">Mencocokkan kata kunci ke satu kumpulan entitas tanpa pemisahan lapisan regulasi maupun versi pasal.</div>
+        <div class="flow-head"><span class="flow-num">2</span><span class="flow-tag">Pencarian Awal</span></div>
+        <div class="flow-title">Pencocokan Kata Kunci Tunggal</div>
+        <div class="flow-desc">Mencari entitas pada satu basis data datar tanpa pemisahan versi aturan.</div>
       </div>
-
-      <div class="flow-arrow"><span class="arr">&darr;</span><span>Graph Hop 1-Lapis</span></div>
-
+      <div class="flow-arrow">&darr;</div>
       <div class="flow-step" style="--accent:#d97706;">
-        <div class="flow-head"><span class="flow-num">Langkah 3</span><span class="flow-tag">Graf Tunggal</span></div>
-        <div class="flow-title">Graf 1-Lapis (Tanpa Hierarki Versi)</div>
-        <div class="flow-desc">Hubungan perubahan antar-UU tidak terpisah tegas; entitas lintas regulasi mudah tercampur (<i>noise</i>).</div>
+        <div class="flow-head"><span class="flow-num">3</span><span class="flow-tag">Graf 1-Lapis</span></div>
+        <div class="flow-title">Penelusuran Tanpa Hierarki Perubahan</div>
+        <div class="flow-desc">Hubungan perubahan antar-UU tidak terpisah tegas sehingga aturan lama dan baru mudah tercampur.</div>
       </div>
-
-      <div class="flow-arrow"><span class="arr">&darr;</span><span>Penarikan massal</span></div>
-
+      <div class="flow-arrow">&darr;</div>
       <div class="flow-step" style="--accent:#dc2626;">
-        <div class="flow-head"><span class="flow-num">Langkah 4</span><span class="flow-tag">Bottleneck Token</span></div>
-        <div class="flow-title">Konteks Sangat Panjang (~95 Chunk)</div>
-        <div class="flow-desc">Rata-rata <b>~152.000 karakter (~38.000 token)</b> — melampaui jendela konteks 8K–32K pada model LLM lokal.</div>
+        <div class="flow-head"><span class="flow-num">4</span><span class="flow-tag">Kendala Konteks</span></div>
+        <div class="flow-title">Konteks Terlalu Panjang (~95 Potongan)</div>
+        <div class="flow-desc">Teks bukti mencapai ~38.000 token sehingga melampaui batas kapasitas model lokal.</div>
       </div>
-
-      <div class="flow-arrow"><span class="arr">&darr;</span><span>Generasi jawaban</span></div>
-
+      <div class="flow-arrow">&darr;</div>
       <div class="flow-step" style="--accent:#f59e0b;">
-        <div class="flow-head"><span class="flow-num">Langkah 5</span><span class="flow-tag">Output Final</span></div>
-        <div class="flow-title">Jawaban LLM (Rawan Terpotong / Noise)</div>
-        <div class="flow-desc">Berisiko mencampur pasal dari regulasi/versi lama dan membutuhkan <i>Hybrid Verbatim / Map-Reduce</i> saat dievaluasi RAGAS.</div>
+        <div class="flow-head"><span class="flow-num">5</span><span class="flow-tag">Jawaban</span></div>
+        <div class="flow-title">Jawaban Rawan Tercampur Informasi</div>
+        <div class="flow-desc">Berisiko mengutip pasal yang kurang tepat atau terpotong saat diproses model bahasa.</div>
       </div>
     </div>
-    <p style="margin-top:12px;font-size:13px;color:#cbd5e1;">
-      <b>Tantangan:</b> Tanpa hierarki Lapisan 1 dan pembatasan token ketat, biaya komputasi tinggi dan evaluasi RAGAS memerlukan pemecahan batch konteks.
-    </p>
   </div>
 </div>
 
-<h2>Perbandingan Langkah demi Langkah</h2>
+<h2>Ringkasan Perbedaan Utama</h2>
 <table>
-  <thead><tr><th>Tahap Proses</th><th>LightRAG 2-Lapis Hirarki</th><th>MiniRAG Baseline (1-Lapis)</th></tr></thead>
+  <thead><tr><th>Aspek</th><th>LightRAG 2-Lapis</th><th>MiniRAG (1-Lapis)</th></tr></thead>
   <tbody>
-    <tr><td><b>1. Input &amp; Keyword</b></td><td>Menggabungkan Skenario + Pertanyaan; ekstraksi keyword <i>local</i> (entitas) &amp; <i>global</i> (tema hukum).</td><td>Ekstraksi keyword flat (<code>query2kwd</code>) dari pool entitas tanpa pemisahan versi regulasi.</td></tr>
-    <tr><td><b>2. Penelusuran Graf</b></td><td>Menelusuri Lapisan 1 (silsilah UU 31/2004 &rarr; UU 45/2009) lalu melompat ke norma &amp; sanksi Lapisan 2.</td><td>Menelusuri graf tunggal 1-lapis; hubungan perubahan antar-UU sering tidak terpisah tegas.</td></tr>
-    <tr><td><b>3. Ukuran Konteks</b></td><td>Terkendali ketat (<code>max_total_tokens=7000</code>, ~6 chunk + 15 entitas + 19 relasi).</td><td>Sangat panjang (~152K karakter / ~38K token), melampaui context window 8K–32K model lokal.</td></tr>
-    <tr><td><b>4. Hasil Jawaban</b></td><td>Presisi menyebutkan <b>Pasal 93 ayat (2) jo. Pasal 27 ayat (2) UU 45/2009</b> dengan format 4 bagian.</td><td>Cenderung tercampur rujukan pasal dari regulasi/versi lain bila tidak difilter ketat.</td></tr>
+    <tr><td><b>Struktur Regulasi</b></td><td>Memisahkan silsilah &amp; versi UU (Lapisan 1) dari isi norma (Lapisan 2).</td><td>Seluruh informasi digabung datar dalam satu lapisan.</td></tr>
+    <tr><td><b>Ukuran Bukti</b></td><td>Ringkas dan fokus (&le; 7.000 token), langsung muat di model lokal.</td><td>Sangat panjang (~38.000 token), perlu pemotongan konteks tambahan.</td></tr>
+    <tr><td><b>Ketepatan Jawaban</b></td><td>Konsisten merujuk pasal terbaru yang berlaku dengan halusinasi sangat rendah.</td><td>Lebih rentan tercampur pasal dari peraturan atau versi lain.</td></tr>
   </tbody>
 </table>
 """
-    return _nav_head("Demo Proses LightRAG vs MiniRAG", "demo", need_vis=False) + body + COMMON_FOOT
+    return _nav_head("Alur Kerja: LightRAG 2-Lapis vs MiniRAG", "demo", need_vis=False) + body + COMMON_FOOT
 
 
 def build_filtered_explorer_html(nodes: List[Dict], edges: List[Dict]) -> str:
@@ -1506,34 +1623,13 @@ def main() -> None:
     full_js_path.write_text(f"window.FULL_GRAPH_DATA = {full_payload};\n", encoding="utf-8")
     print(f"[OK] {full_js_name:<36} -> {full_js_path.stat().st_size / 1024:>6.1f} KB (lazy-load)")
 
+    # Ekspor dataset kecil per-UU (lazy-load) agar halaman graf interaktif super ringan (<30 KB)
+    per_uu_meta = export_per_uu_graph_datasets(nodes, edges, out_dir)
+    print(f"[OK] Diekspor {len(per_uu_meta)} file dataset kecil per-UU (lazy-load) ke {out_dir}")
+
     pages = {
         "index.html": build_index_html(nodes, edges, ragas_info),
-        "graf_relasi_uu31_uu45.html": build_uu31_uu45_html(nodes, edges, full_data_js=full_js_name),
-        "graf_pidana_sanksi.html": build_thematic_per_uu_html(
-            nodes,
-            edges,
-            title="Graf Tindak Pidana & Ancaman Sanksi (Filter Per-UU)",
-            subtitle="Menampilkan bagaimana Pasal/VersiPasal terhubung ke rumusan Tindak Pidana dan Ancaman Sanksi secara terpisah per regulasi agar ringan.",
-            active_key="pidana",
-            target_groups={"tindak_pidana", "tindakan_pidana", "sanksi"},
-        ),
-        "graf_kewenangan_lembaga.html": build_thematic_per_uu_html(
-            nodes,
-            edges,
-            title="Graf Kewenangan, Hak & Pihak/Lembaga (Filter Per-UU)",
-            subtitle="Menampilkan bagaimana Peraturan/Pasal terhubung ke Pihak/Lembaga dan Kewenangan/Hak secara terpisah per regulasi.",
-            active_key="wewenang",
-            target_groups={"hak", "pihak"},
-        ),
-        "graf_kewajiban_larangan.html": build_thematic_per_uu_html(
-            nodes,
-            edges,
-            title="Graf Kewajiban, Larangan & Pengecualian (Filter Per-UU)",
-            subtitle="Menampilkan keterhubungan Pasal/VersiPasal dengan norma Kewajiban, Larangan, dan Pengecualian secara terpisah per regulasi.",
-            active_key="wajib",
-            target_groups={"kewajiban", "larangan", "pengecualian"},
-        ),
-        "graf_pidana_kewenangan.html": build_pidana_kewenangan_html(nodes, edges),
+        "graf_relasi_uu31_uu45.html": build_uu31_uu45_html(per_uu_meta, full_data_js=full_js_name),
         "demo_proses_lightrag_minirag.html": build_demo_lightrag_minirag_html(),
         "perbandingan_2lapis_vs_flat.html": build_2lapis_vs_flat_html(Path(__file__).resolve().parent.parent.parent),
         "graf_eksplorasi_terfilter.html": build_filtered_explorer_html(nodes, edges),
